@@ -60,16 +60,16 @@
       link.addEventListener('click', e => {
         if (!standardClick(e)) return;
         e.preventDefault();
-        const film = link.classList.contains('film') ? link : document.querySelector('.film');
         audio.pause();
         reset();
-        nowPlaying.textContent = film.querySelector('h3').textContent;
-        video.setAttribute('aria-describedby', film.getAttribute('aria-describedby'));
+        nowPlaying.textContent = link.dataset.title || link.querySelector('h3').textContent;
+        player.querySelector('.film-note').textContent = link.dataset.note;
+        video.setAttribute('aria-describedby', link.getAttribute('aria-describedby'));
         video.hidden = false;
         error.hidden = true;
-        error.querySelector('a').href = film.href;
-        video.poster = film.querySelector('img').src;
-        video.src = film.href;
+        error.querySelector('a').href = link.href;
+        video.poster = link.dataset.poster || link.querySelector('img').src;
+        video.src = link.href;
         link.focus({preventScroll:true});
         player.showModal();
         video.play().catch(() => { /* Native controls are available if autoplay is blocked. */ });
@@ -82,7 +82,11 @@
     player.addEventListener('close', () => {
       video.pause();
       video.removeAttribute('src');
+      video.removeAttribute('poster');
       video.load();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && player.open) video.pause();
     });
     window.addEventListener('pagehide', () => { if (player.open) player.close(); });
   }
