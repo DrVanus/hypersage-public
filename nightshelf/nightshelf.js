@@ -200,57 +200,129 @@ update();
  document.addEventListener('pointerdown',event=>{if(menu?.open&&!menu.contains(event.target))menu.open=false;});
 })();
 
-// Living covers: muted loops of real app screens, laid over a still of their first frame.
-// Reduced motion, Save-Data and slow connections start with stills. A Play button
-// stays available. Loops pause off screen, in hidden tabs, and when the visitor asks.
+// Only the selected cover needs to load before playback. The five chapter
+// boundaries are keyframes in the same 22-second file as the studio player.
 (() => {
- const videos = [...document.querySelectorAll('video[data-living]')];
- const toggles = [...document.querySelectorAll('.living-toggle')];
- if (!videos.length) return;
+ const film = document.querySelector('video[data-living]');
+ if (!film) return;
+ const toggle = document.querySelector('.living-toggle');
+ const picks = [...document.querySelectorAll('[data-cover-start]')];
+ const still = document.querySelector('.living-frame img');
+ const dialog = document.querySelector('.motion-viewer');
  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
  const connection = navigator.connection;
- const saveData = () => connection?.saveData || ['slow-2g','2g','3g'].includes(connection?.effectiveType);
- let limited = saveData();
- let motion = !reduce.matches && !limited;
- const near = new Set();
- const render = () => toggles.forEach(button => {
-  button.hidden = false;
-  button.dataset.motion = motion ? 'on' : 'off';
-  button.setAttribute('aria-label', motion ? 'Pause cover motion' : 'Play cover motion');
- });
- const start = video => {
-  if (!video.getAttribute('src')) { video.src = video.dataset.src; video.preload = 'auto'; }
-  else if (video.error) video.load();
-  video.play().catch(error => {
-   if (error.name === 'AbortError') return;
-   // Autoplay refused (Low Power Mode, for one): keep the still and offer Play.
-   motion = false; render(); sync();
-  });
+ const limited = () => connection?.saveData || ['slow-2g','2g','3g'].includes(connection?.effectiveType);
+ let motion = !reduce.matches && !limited();
+ let visible = !('IntersectionObserver' in window);
+ let selected = 0;
+ let seekTo = null;
+ film.muted = true;
+ const mark = i => {
+  if (i === selected) return;
+  picks[selected].setAttribute('aria-pressed','false');
+  selected = i;
+  picks[i].setAttribute('aria-pressed','true');
  };
- const sync = () => videos.forEach(video => {
-  if (motion && !document.hidden && near.has(video)) { if (video.paused || video.error) start(video); }
-  else if (!video.paused) video.pause();
+ const showStill = () => {
+  const choice = picks[selected];
+  still.src = choice.dataset.still;
+  still.alt = choice.getAttribute('aria-label');
+  film.classList.remove('is-playing');
+ };
+ function render() {
+  toggle.dataset.motion = motion ? 'on' : 'off';
+  toggle.setAttribute('aria-label', motion ? 'Pause cover motion' : 'Play cover motion');
+ }
+ function seek() {
+  if (seekTo === null || !film.readyState) return;
+  film.currentTime = seekTo;
+  seekTo = null;
+ }
+ function sync() {
+  render();
+  if (!motion || !visible || document.hidden || dialog.open) { film.pause(); return; }
+  if (!film.getAttribute('src')) film.src = film.dataset.src;
+  else if (film.error) film.load();
+  seek();
+  film.play().catch(error => {
+   if (error.name !== 'AbortError') { motion = false; render(); showStill(); }
+  });
+ }
+ film.addEventListener('loadedmetadata', seek);
+ film.addEventListener('playing', () => film.classList.add('is-playing'));
+ film.addEventListener('error', () => { motion = false; render(); showStill(); });
+ film.addEventListener('timeupdate', () => {
+  if (seekTo !== null || film.seeking || film.paused) return;
+  let i = 0;
+  while (i+1 < picks.length && film.currentTime >= Number(picks[i+1].dataset.coverStart)) ++i;
+  mark(i);
  });
- videos.forEach(video => {
-  video.muted = true; // Inline autoplay needs the property as well as the attribute.
-  video.addEventListener('playing', () => video.classList.add('is-playing'));
-  video.addEventListener('error', () => video.classList.remove('is-playing'));
- });
- if ('IntersectionObserver' in window) {
+ picks.forEach((pick,i) => pick.addEventListener('click', () => {
+  mark(i);
+  seekTo = Number(pick.dataset.coverStart) + .005;
+  if (!motion || !film.readyState) showStill();
+  sync();
+ }));
+ toggle.addEventListener('click', () => { motion = !motion; sync(); });
+ toggle.hidden = false;
+ document.querySelector('.cover-picks').hidden = false;
+ if (!visible) {
   const watcher = new IntersectionObserver(entries => {
-   entries.forEach(entry => entry.isIntersecting ? near.add(entry.target) : near.delete(entry.target));
+   visible = entries[entries.length - 1].isIntersecting;
    sync();
-  }, {rootMargin: '150px 0px'});
-  videos.forEach(video => watcher.observe(video));
- } else videos.forEach(video => near.add(video));
- toggles.forEach(button => button.addEventListener('click', () => { motion = !motion; render(); sync(); }));
- connection?.addEventListener?.('change', () => {
-  const current = saveData();
-  if (current && !limited) { motion = false; render(); sync(); }
-  limited = current;
+  });
+  watcher.observe(film);
+ }
+ connection?.addEventListener?.('change', () => { if (limited()) { motion=false; sync(); } });
+ const onReduce = () => { if (reduce.matches) { motion = false; sync(); } };
+ if (reduce.addEventListener) reduce.addEventListener('change', onReduce);
+ else reduce.addListener?.(onReduce);
+ document.addEventListener('visibilitychange',sync);
+ sync();
+
+ // Enlarge the moving artwork or open the separate recording of the app.
+ // Both links go directly to their MP4s when dialogs aren't supported.
+ if (!dialog.showModal) return;
+ const stage = dialog.querySelector('.motion-stage');
+ let opener, player;
+ document.querySelectorAll('[data-motion-view]').forEach(link => {
+  link.setAttribute('aria-haspopup','dialog');
+  link.addEventListener('click', e => {
+   if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+   e.preventDefault();
+   opener = link;
+   const covers = link.classList.contains('living-frame');
+   const start = covers ? (seekTo ?? film.currentTime) : 0;
+   dialog.toggleAttribute('data-phone', !covers);
+   dialog.querySelector('h3').textContent = link.dataset.motionView;
+   dialog.querySelector('a').href = link.href;
+   const video = document.createElement('video');
+   video.setAttribute('aria-label', link.getAttribute('aria-label'));
+   video.muted = true;
+   video.playsInline = true;
+   video.controls = true;
+   if (start) video.addEventListener('loadedmetadata', () => { video.currentTime = start; }, {once:true});
+   player = video;
+   stage.replaceChildren(video);
+   dialog.showModal();
+   sync();
+   video.src = link.href;
+   video.play().catch(() => {}); // Native play and direct file link remain available.
+  });
  });
- const onReduce = () => { if (reduce.matches) motion = false; render(); sync(); };
- if (reduce.addEventListener) reduce.addEventListener('change', onReduce); else reduce.addListener?.(onReduce);
- document.addEventListener('visibilitychange', sync);
- render(); sync();
+ dialog.querySelector('button').addEventListener('click', () => dialog.close());
+ dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+ dialog.addEventListener('close', () => {
+  if (!player) return;
+  if (opener.classList.contains('living-frame') && player.readyState && motion) {
+   seekTo = player.ended ? 0 : player.currentTime;
+  }
+  player.pause();
+  player.removeAttribute('src');
+  player.load();
+  stage.replaceChildren();
+  player = null;
+  opener.focus({preventScroll:true});
+  sync();
+ });
 })();

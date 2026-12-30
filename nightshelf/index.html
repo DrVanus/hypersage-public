@@ -125,7 +125,7 @@
 }
 </script>
   <script src="/v.js" defer></script>
-<link rel="stylesheet" href="nightshelf.css?v=20261229zoom">
+<link rel="stylesheet" href="nightshelf.css?v=09b58cde0ac6">
 <link rel="stylesheet" href="/assets/preview.css?v=20261230map">
 <script src="/assets/preview.js?v=20261230map" defer></script>
 <style>
@@ -134,15 +134,13 @@
   .site-nav .brand img.app-mark { width:29px; height:29px; }
   .site-nav .brand img.wordmark { width:clamp(96px,26vw,125px); }
 }
-.living-frame .living-video { object-fit:contain; }
-.library-art .living-toggle { min-width:44px; min-height:44px; }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Main navigation"><div class="container nav-inner">
 <a class="brand" href="#top"><img class="app-mark" src="app-icon-192.png?v=5fb0c91ad044" width="38" height="38" alt=""><img class="wordmark" src="Nightshelf.svg" width="470" height="110" alt="Nightshelf"></a>
-<div class="nav-links"><a href="#library">The library</a><a href="#screens">Inside the app</a><a href="#sound">Take a listen</a><a href="#family">Family Mode</a></div><details class="mobile-nav"><summary aria-label="Explore Nightshelf">Explore <span aria-hidden="true">⌄</span></summary><div><a href="#library">The library</a><a href="#screens">Inside the app</a><a href="#sound">Take a listen</a><a href="#family">Family Mode</a><a href="#features">Free &amp; Pro</a><a href="#faq">Questions</a></div></details>
+<div class="nav-links"><a href="#library">Living covers</a><a href="#screens">Inside the app</a><a href="#sound">Take a listen</a><a href="#family">Family Mode</a></div><details class="mobile-nav"><summary aria-label="Explore Nightshelf">Explore <span aria-hidden="true">⌄</span></summary><div><a href="#library">Living covers</a><a href="#screens">Inside the app</a><a href="#sound">Take a listen</a><a href="#family">Family Mode</a><a href="#features">Free &amp; Pro</a><a href="#faq">Questions</a></div></details>
 <a class="nav-download" href="https://apps.apple.com/app/id6792761643">Get Nightshelf <span aria-hidden="true">↗</span></a>
 </div></nav>
   <section class="shared-book" id="shared-book" aria-labelledby="shared-book-title" hidden>
@@ -190,17 +188,48 @@
 </header>
 
 <section class="library section" id="library" aria-labelledby="living-title"><div class="container editorial-grid">
-<div class="library-art"><span class="library-constellation" aria-hidden="true">✧ &nbsp; · &nbsp; ☾ &nbsp; · &nbsp; ✧</span><div class="device library-device living-device"><a class="living-frame" data-preview="Living covers · Saved for Later" data-preview-note="NightShelf · iPhone 1.9.42" href="shots/137/saved.webp" target="_blank" rel="noopener" aria-label="Enlarge screenshot of Saved for Later with Alice’s Adventures in Wonderland, Little Women, Treasure Island and Anne of Green Gables."><picture><source type="image/webp" srcset="shots/137/saved-sm.webp 480w, shots/137/saved.webp 1320w" sizes="(max-width: 600px) 75vw, 310px"><img src="shots/137/saved.webp" alt="Saved for Later with Alice’s Adventures in Wonderland, Little Women, Treasure Island and Anne of Green Gables." width="1320" height="2868" loading="lazy" decoding="async"></picture><video class="living-video" data-living data-src="shots/137/saved.mp4" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video></a><button type="button" class="living-toggle" aria-label="Pause cover motion" hidden><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path class="lc-pause" d="M3 2h2.2v8H3zM6.8 2H9v8H6.8z"/><path class="lc-play" d="M3.5 1.8v8.4L10 6z"/></svg></button></div></div>
+<div class="library-art" id="living-covers">
+  <span class="library-constellation" aria-hidden="true">✧ &nbsp; · &nbsp; ☾ &nbsp; · &nbsp; ✧</span>
+  <div class="cover-folio">
+    <div class="cover-canvas">
+      <a class="living-frame" href="shots/137/living-covers.mp4" data-motion-view="Living covers" aria-label="Watch five living covers at full size, 22 seconds">
+        <img src="shots/137/living-1.webp" width="600" height="900" loading="lazy" decoding="async" alt="A winged horse soars over a valley of clouds toward the City of Never.">
+        <video class="living-video" data-living data-src="shots/137/living-covers.mp4" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+        <span class="cover-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6m-6 0 6-6M4 14v6h6m0-6-6 6"/></svg></span>
+      </a>
+      <button type="button" class="living-toggle" aria-label="Pause cover motion" hidden><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path class="lc-pause" d="M3 2h2.2v8H3zM6.8 2H9v8H6.8z"/><path class="lc-play" d="M3.5 1.8v8.4L10 6z"/></svg></button>
+    </div>
+    <div class="cover-picks" role="group" aria-label="Choose a living cover" hidden>
+    <button type="button" data-cover-start="0" data-still="shots/137/living-1.webp" aria-label="How One Came, As Was Foretold, to the City of Never" aria-pressed="true" title="How One Came, As Was Foretold, to the City of Never"><img src="shots/137/living-1-sm.webp" loading="lazy" width="112" height="168" alt=""></button>
+    <button type="button" data-cover-start="4.533333" data-still="shots/137/living-2.webp" aria-label="The Book of Dragons" aria-pressed="false" title="The Book of Dragons"><img src="shots/137/living-2-sm.webp" loading="lazy" width="112" height="168" alt=""></button>
+    <button type="button" data-cover-start="9.075" data-still="shots/137/living-3.webp" aria-label="Urashima Taro" aria-pressed="false" title="Urashima Taro"><img src="shots/137/living-3-sm.webp" loading="lazy" width="112" height="168" alt=""></button>
+    <button type="button" data-cover-start="13.608333" data-still="shots/137/living-4.webp" aria-label="Ozma of Oz" aria-pressed="false" title="Ozma of Oz"><img src="shots/137/living-4-sm.webp" loading="lazy" width="112" height="168" alt=""></button>
+    <button type="button" data-cover-start="17.475" data-still="shots/137/living-5.webp" aria-label="Connla and the Fairy Maiden" aria-pressed="false" title="Connla and the Fairy Maiden"><img src="shots/137/living-5-sm.webp" loading="lazy" width="112" height="168" alt=""></button>
+    </div>
+  </div>
+</div>
 <div class="editorial-copy" id="living">
 <p class="eyebrow">Living covers · NightShelf 1.9.42</p>
-<h2 id="living-title">Pick a story<br>for tonight.</h2>
-<p>Watch the fire flicker in <em>Little Women</em> and the lantern glow in <em>Treasure Island</em>. Both covers come to life in Saved for Later.</p>
+<h2 id="living-title">Watch the covers<br><em>come to life.</em></h2>
+<p>Follow a winged horse through the clouds, then watch a little dragon curl its tail across an open book. Pick a cover to see it move.</p>
+<div class="shelf-actions">
+  <a class="shelf-film" data-motion-view="Saved for Later · iPhone" href="shots/137/saved.mp4" aria-label="Watch the bookshelf in NightShelf, 10 seconds">
+    <img src="shots/137/saved-sm.webp" width="480" height="1043" loading="lazy" alt="">
+    <span>See the covers in the app<small>Saved for Later · 0:10</small></span><span aria-hidden="true">▶</span>
+  </a>
+  <a class="shelf-still text-link" data-preview="Saved for Later" data-preview-note="NightShelf · iPhone 1.9.42" href="shots/137/saved.webp">View screenshot <span aria-hidden="true">↗</span></a>
+</div>
 <ul class="quiet-list">
 <li><div><h3>One story before bed</h3><p>Open Short Listens for a tale that fits the time you have.</p></div></li>
 <li><div><h3>Find the last line you remember</h3><p>If you fell asleep mid-chapter, preview a passage from just before the timer faded. Pick up from there.</p></div></li>
 <li><div><h3>Still, whenever you like</h3><p>In Settings, open Living covers and turn off Animate artwork. Covers on shelves beyond Home require a subscription.</p></div></li>
 </ul>
 <a class="text-link" href="#screens">See the reading controls <span aria-hidden="true">↗</span></a>
+<dialog class="motion-viewer" aria-labelledby="motion-heading">
+  <header><h3 id="motion-heading">Living covers</h3><button type="button" autofocus>Close</button></header>
+  <div class="motion-stage"></div>
+  <a class="text-link" href="shots/137/living-covers.mp4">Open video ↗</a>
+</dialog>
 </div></div></section>
 
 <section class="experience section" id="screens"><div class="container"><div class="section-header"><div><p class="eyebrow">Inside the iPhone app</p><h2>Read along.<br>Or just listen.</h2></div><p>Set a sleep timer and let the story fade as you drift off. Choose whether the rain fades too or keeps falling.</p></div>
@@ -367,5 +396,5 @@
 <section class="closing section" id="get"><div class="container"><span class="closing-moon" aria-hidden="true">☾</span><p class="eyebrow">The day can end here</p><h2>A good story.<br>A softer goodnight.</h2><p>Choose a story for tonight on your iPhone with iOS 26.2 or later.</p><a class="button primary" href="https://apps.apple.com/app/id6792761643">Get Nightshelf for iPhone <span aria-hidden="true">↗</span></a></div></section>
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-top"><a class="brand" href="#top"><img class="app-mark" src="app-icon-192.png?v=5fb0c91ad044" width="38" height="38" alt=""><img class="wordmark" src="Nightshelf.svg" width="470" height="110" alt="Nightshelf"></a><p>Made for quiet evenings<br>and soft goodnights.</p><nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="#faq">Questions</a><a href="https://www.instagram.com/nightshelfapp/" rel="me noreferrer" aria-label="Instagram for Nightshelf">Instagram</a><a href="https://www.tiktok.com/@nightshelfapp" rel="me noreferrer" aria-label="TikTok for Nightshelf">TikTok</a></nav></div><div class="credits">Field recordings: rain by chromakei, fireplace by BonnyOrbit, thunder by TRP and bastipictures, wind by barkenov, ocean by jackmichaelking, stream by Tom_Kaszuba, night crickets by OwlStorm, forest leaves by bone666138 — shared on <a href="https://freesound.org/" target="_blank" rel="noopener">Freesound</a> under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> and edited into Nightshelf's soundscapes. Moonlit Piano, Evening Strings, Starlit Harp and Bamboo Flute were created for Nightshelf with Lyria 3 Pro through Runway, then edited and mastered as quiet instrumental loops. The brown, pink and white noise and the fan are generated by the app itself.</div><div class="copyright"><span>© 2026 <a href="https://hypersage.ai/">HyperSage AI Labs LLC</a></span><span>Good stories. Goodnight.</span></div></div></footer>
-<script src="nightshelf.js?v=20261229zoom" defer></script>
+<script src="nightshelf.js?v=e2436e156a7b" defer></script>
 </body></html>

@@ -1632,7 +1632,7 @@
       background: linear-gradient(90deg,#170e1df2,#1e0e15b8), url('hexhunter/media/17/bridge-sm.webp') center / cover;
     }
     .hunt-preview svg { color: #ffca77; }
-    #product-nightshelf .hunt-preview a { background: linear-gradient(90deg,#161522ed,#0b07119e),url("nightshelf/shots/137/saved-sm.webp") 10% 43% / cover; }
+    #product-nightshelf .hunt-preview a { background: linear-gradient(90deg,#161522ed,#0b07119e),url("nightshelf/shots/137/living-1-sm.webp") 50% 56% / cover; }
     #product-wingmate .hunt-preview a { background: linear-gradient(90deg,#15172df2,#251728c9),url("wingmate/assets/keyboard163/replies-poster.webp") center / cover; }
     .hunt-preview a:is(:hover,:focus-visible), [data-hunt-video]:is(:hover, :focus-visible) { border-color: #ffcd81; box-shadow: 0 0 0 2px #ffc27829; }
     html:has(#hunt-player[open]) { overflow: hidden; }
@@ -1648,6 +1648,8 @@
     #hunt-player button, #hunt-player a { display: inline-flex; align-items: center; min-height: 44px; color: var(--fg); font: inherit; font-size: .86rem; white-space: nowrap; }
     #hunt-player button { padding: 0 12px; background: #ffffff0c; border: 1px solid #ffffff38; border-radius: 10px; cursor: pointer; }
     #hunt-player video { display: block; margin: 0 auto; width: 100%; height: min(68vh, 728px); height: min(96dvh - 146px, 208vw, 810px); min-height: 145px; object-fit: contain; background: black; }
+    #hunt-player:has(video[src$="living-covers.mp4"]) { width: min(96vw, 600px, max(315px, 64dvh - 94px)); }
+    #hunt-player video[src$="living-covers.mp4"] { height: auto; aspect-ratio: 2/3; max-height: calc(96dvh - 140px); }
     #hunt-player .film-notes { color: #c9bed6; font-size: .78rem; line-height: 1.4; }
     #hunt-player a { color: #ffda9f; text-decoration: underline; text-underline-offset: 4px; }
 
@@ -1898,7 +1900,7 @@
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="6" y="3" width="15" height="15" rx="3"/><circle cx="11" cy="8" r="1.2"/><path d="m6 16 5-4 3 2 3-4 4 5M3 7v11a3 3 0 0 0 3 3h11"/></svg>
               Screenshots
             </a>
-            <div class="hunt-preview"><a href="nightshelf/shots/137/saved.mp4" data-studio-film data-poster="nightshelf/shots/137/saved-sm.webp" data-title="NightShelf 1.9.42 · Saved for Later" data-note="iPhone app · Captured in the simulator" data-description="Firelight flickers in Little Women beside the glowing entrance to Wonderland." title="Watch the covers move, 10 seconds" aria-label="Watch the covers move, 10 seconds"><svg aria-hidden="true" width="15" height="17" viewBox="0 0 15 17" fill="currentColor"><path d="M2 1v15l12-7.5Z"/></svg><span>0:10</span></a></div>
+            <div class="hunt-preview"><a href="nightshelf/shots/137/living-covers.mp4" data-studio-film data-poster="nightshelf/shots/137/living-1.webp" data-title="NightShelf · Living covers" data-note="Five covers from NightShelf 1.9.42" data-description="A winged horse, a small dragon, a sea turtle, Ozma of Oz and a glowing boat on the waves." title="Watch five living covers, 22 seconds" aria-label="Watch five living covers, 22 seconds"><svg aria-hidden="true" width="15" height="17" viewBox="0 0 15 17" fill="currentColor"><path d="M2 1v15l12-7.5Z"/></svg><span>0:22</span></a></div>
           </div>
           <div class="foot">
             <a class="app-store" aria-label="Download on the App Store: Nightshelf (opens in a new tab)" href="https://apps.apple.com/app/id6792761643" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
