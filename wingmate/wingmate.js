@@ -55,14 +55,15 @@
     });
     const error = player.querySelector('[role=status]');
     const nowPlaying = document.getElementById('now-playing');
-    for (const link of document.querySelectorAll('.film, [data-first]')) {
+    for (const link of document.querySelectorAll('.film, [data-first], [data-recording]')) {
       link.setAttribute('aria-haspopup', 'dialog');
       link.addEventListener('click', e => {
         if (!standardClick(e)) return;
         e.preventDefault();
         audio.pause();
         reset();
-        nowPlaying.textContent = link.dataset.title || link.querySelector('h3').textContent;
+        player.toggleAttribute('data-recording', link.hasAttribute('data-recording'));
+        nowPlaying.textContent = link.dataset.title || link.getAttribute('aria-label').replace(/^Play /, '').split(',')[0];
         player.querySelector('.film-note').textContent = link.dataset.note;
         video.setAttribute('aria-describedby', link.getAttribute('aria-describedby'));
         video.hidden = false;

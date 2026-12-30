@@ -281,7 +281,7 @@ update();
  sync();
 
  // Enlarge the moving artwork or open the separate recording of the app.
- // Both links go directly to their MP4s when dialogs aren't supported.
+ // Keep real MP4 links as the fallback for all three films.
  if (!dialog.showModal) return;
  const stage = dialog.querySelector('.motion-stage');
  let opener, player;
@@ -293,12 +293,16 @@ update();
    opener = link;
    const covers = link.classList.contains('living-frame');
    const start = covers ? (seekTo ?? film.currentTime) : 0;
-   dialog.toggleAttribute('data-phone', !covers);
+   const bedtime = link.classList.contains('hero-film');
+   dialog.toggleAttribute('data-phone', !covers && !bedtime);
+   dialog.toggleAttribute('data-bedtime', bedtime);
+   if (bedtime) document.querySelectorAll('audio').forEach(audio => audio.pause());
    dialog.querySelector('h3').textContent = link.dataset.motionView;
    dialog.querySelector('a').href = link.href;
    const video = document.createElement('video');
    video.setAttribute('aria-label', link.getAttribute('aria-label'));
-   video.muted = true;
+   video.muted = !bedtime;
+   if (link.dataset.poster) video.poster = link.dataset.poster;
    video.playsInline = true;
    video.controls = true;
    if (start) video.addEventListener('loadedmetadata', () => { video.currentTime = start; }, {once:true});
@@ -310,6 +314,7 @@ update();
    video.play().catch(() => {}); // Native play and direct file link remain available.
   });
  });
+ document.addEventListener('visibilitychange', () => { if (document.hidden) player?.pause(); });
  dialog.querySelector('button').addEventListener('click', () => dialog.close());
  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
  dialog.addEventListener('close', () => {
