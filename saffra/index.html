@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-itunes-app" content="app-id=6792760857">
+  <title>Saffra — AI recipe app that adapts to your pantry</title>
+
+  <meta name="description" content="Snap a photo of your fridge and find recipes that fit your pantry, equipment and schedule. Cook hands-free with spoken steps and voice timers on iPhone.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://hypersage.ai/saffra/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Saffra — Cook with what you have">
+  <meta property="og:description" content="Snap a photo of your fridge and find recipes that fit your pantry, equipment and schedule. Cook hands-free with spoken steps and voice timers on iPhone.">
+  <meta property="og:url" content="https://hypersage.ai/saffra/">
+  <meta property="og:site_name" content="Saffra">
+  <meta property="og:image" content="https://hypersage.ai/saffra/og-image.png?v=20261213a">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Saffra — your kitchen, understood: Saffra the AI chef">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ChefSaffra">
+  <meta name="twitter:creator" content="@ChefSaffra">
+  <meta name="twitter:title" content="Saffra — Cook with what you have">
+  <meta name="twitter:description" content="Snap a photo of your fridge and find recipes that fit your pantry, equipment and schedule. Cook hands-free with spoken steps and voice timers on iPhone.">
+  <meta name="twitter:image" content="https://hypersage.ai/saffra/og-image.png?v=20261213a">
+  <meta name="twitter:image:alt" content="Saffra — your kitchen, understood: Saffra the AI chef">
+
+  <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211c">
+  <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211c">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet"></noscript>
+  
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0E0C0A;
+      --action: linear-gradient(135deg, #F09848, #CF7726);
+      --fg: #F5EFE5;
+      --card: #1A1612;
+      --card-fg: #F5EFE5;
+      --primary: #E08230;
+      --primary-fg: #ffffff;
+      --primary-dark: #B8651C;
+      --primary-light: #F5C088;
+      --secondary: #5BA15F;
+      --secondary-dark: #3B7A3F;
+      --muted: #1A1612;
+      --muted-fg: #9A8E80;
+      --accent: #2A1A0E;
+      --accent-fg: #F5EFE5;
+      --warm-cream: #F5C088;
+      --border: rgba(224,130,48,0.14);
+      --primary-glow: rgba(224,130,48,0.10);
+      --radius: 0.625rem;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; overflow-x: hidden; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { text-wrap: balance; }
+    .section-desc, .stat-label, .fd-shot-caption { text-wrap: balance; }
+
+    /* padding-bottom on all background-clip:text spans keeps descenders
+       (g, y, p) inside the paint box — without it they clip at the baseline. */
+    .gradient-text-warm {
+      display: inline-block;
+      background: linear-gradient(135deg, #F5C088 0%, #E08230 50%, #B8651C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      padding-bottom: 0.16em; margin-bottom: -0.16em;
+    }
+    .gradient-text-green {
+      display: inline-block;
+      background: linear-gradient(135deg, #8FCB93 0%, #5BA15F 50%, #3B7A3F 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      padding-bottom: 0.16em; margin-bottom: -0.16em;
+    }
+    .italic-anything {
+      display: inline-block;
+      font-family: 'Playfair Display', 'Inter', serif;
+      font-style: italic;
+      font-weight: 600;
+      background: linear-gradient(135deg, #F5C088 0%, #E08230 50%, #B8651C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      padding-bottom: 0.16em; margin-bottom: -0.16em;
+      /* Italic Playfair overhangs its right edge — keep the final letter +
+         period from clipping against the inline-block boundary. */
+      padding-right: 0.08em;
+    }
+
+    .btn-warm {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px;
+      background: var(--action);
+      color: #0E0C0A;
+      font-weight: 700; font-size: 0.9rem; font-family: inherit;
+      border-radius: 12px; border: none; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(224,130,48,0.25);
+      transition: all 0.2s ease;
+      letter-spacing: 0.01em;
+    }
+    .btn-warm:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(224,130,48,0.4); background: linear-gradient(135deg, #F09848, #C97520); }
+    .btn-warm svg { width: 16px; height: 16px; }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px;
+      background: rgba(224,130,48,0.05);
+      color: #F5C088;
+      font-weight: 600; font-size: 0.9rem; font-family: inherit;
+      border-radius: 12px; border: 1px solid var(--border); cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-outline:hover { background: rgba(224,130,48,0.1); border-color: rgba(224,130,48,0.3); }
+
+    .section-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--primary); margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 2.5rem; font-weight: 800; line-height: 1.2; padding-bottom: 0.08em;
+      letter-spacing: -0.03em;
+    }
+
+    .section-desc {
+      font-size: 1.05rem; color: var(--muted-fg);
+      max-width: 600px; margin-top: 14px; line-height: 1.65;
+    }
+
+    section { padding: 96px 0; }
+
+    .section-divider {
+      height: 1px; max-width: 768px; margin: 0 auto;
+      background: linear-gradient(90deg, transparent, rgba(224,130,48,0.2), transparent);
+      position: relative;
+    }
+    .section-divider::after {
+      content: ''; position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+      width: 200px; height: 16px;
+      background: radial-gradient(ellipse closest-side, rgba(224,130,48,0.1), transparent);
+    }
+
+    /* Icons */
+    .icon-box {
+      width: 42px; height: 42px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(224,130,48,0.08);
+      border: 1px solid var(--border);
+      border-radius: 10px; flex-shrink: 0;
+    }
+    .icon-box svg { width: 20px; height: 20px; color: var(--primary); stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-box.green { background: rgba(91,161,95,0.10); border-color: rgba(91,161,95,0.18); }
+    .icon-box.green svg { color: var(--secondary); }
+
+    /* Animations */
+    @keyframes fade-in-up {
+      from { opacity: 0; transform: translateY(32px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* The hide-then-reveal rule is gated on `.js`, which the inline script in
+       <head> stamps on <html>. Ungated, this rule hid 56 elements — measured,
+       62% of the page's text — from anyone with JavaScript off or blocked, and
+       from any reader that runs the CSS but not the script. Never write bare
+       `.anim { opacity: 0 }` here: the reveal has no no-JS path. */
+    .js .anim { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease-out, transform 0.7s ease-out; }
+    .anim.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .js .anim { opacity: 1; transform: none; transition: none; }
+    }
+    .anim-d1 { transition-delay: 0.1s; }
+    .anim-d2 { transition-delay: 0.2s; }
+    .anim-d3 { transition-delay: 0.3s; }
+    .anim-d4 { transition-delay: 0.4s; }
+    .anim-d5 { transition-delay: 0.5s; }
+    .anim-d6 { transition-delay: 0.6s; }
+    .anim-d7 { transition-delay: 0.7s; }
+
+    /* Shimmer on gradient text */
+    .shimmer-text {
+      background: linear-gradient(90deg, #F5C088 0%, #E08230 40%, #F5C088 60%, #E08230 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Platform badge */
+    .platform-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 16px; border-radius: 20px;
+      background: rgba(224,130,48,0.05);
+      border: 1px solid var(--border);
+      font-size: 0.78rem; font-weight: 500; color: var(--muted-fg);
+      margin-bottom: 20px;
+      animation: fade-in-up 0.8s ease both;
+    }
+    .platform-badge span { color: #F5C088; }
+
+    /* Scroll to top */
+    .scroll-top {
+      position: fixed; bottom: 24px; right: 24px; z-index: 50;
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(224,130,48,0.15); border: 1px solid var(--border);
+      border-radius: 10px; cursor: pointer;
+      opacity: 0; transform: translateY(10px);
+      transition: all 0.3s ease; pointer-events: none;
+    }
+    .scroll-top:not(.show) { visibility: hidden; }
+    .scroll-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    /* Keep a floating control out of the phone previews and their controls. */
+    @media (max-width: 767px) { .scroll-top { display: none; } }
+    .scroll-top:hover { background: rgba(224,130,48,0.25); }
+    .scroll-top svg { width: 18px; height: 18px; color: var(--primary); stroke: currentColor; fill: none; stroke-width: 2.5; }
+
+    /* Pricing toggle */
+    .pricing-toggle {
+      max-width: 100%; flex-wrap: wrap;
+      display: inline-flex; gap: 4px; justify-content: center; margin-top: 20px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 4px;
+    }
+    .pricing-toggle-wrap { text-align: center; margin-top: 20px; }
+    .toggle-btn {
+      padding: 8px 20px; border-radius: 8px; border: none;
+      background: transparent; color: var(--muted-fg);
+      font-size: 0.85rem; font-weight: 600; font-family: inherit;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .toggle-btn { min-height: 44px; }
+    .toggle-btn.active { background: var(--action); color: var(--bg); }
+    .toggle-btn.active .toggle-save { color: inherit; opacity: 1; }
+    .toggle-save { font-size: 0.7rem; color: #F5C088; font-weight: 600; opacity: 0.85; }
+
+    .skip-link {
+      position: fixed; top: 8px; left: 8px; z-index: 101;
+      padding: 10px 16px; background: var(--card); border-radius: 8px;
+      transform: translateY(-180%);
+    }
+    .skip-link:focus { transform: none; }
+    :is(a, button):focus-visible { outline: 2px solid #F5C088; outline-offset: 3px; }
+    main:focus { outline: none; }
+    main, footer { overflow-wrap: anywhere; }
+    /* Navbar */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(14,12,10,0.96);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar .container { container: navbar / inline-size; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; }
+    .nav-logo .logo-mark {
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, rgba(245,192,136,0.15), rgba(184,101,28,0.05));
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(224,130,48,0.20);
+      overflow: hidden;
+    }
+    .nav-logo .logo-mark img { width: 100%; height: 100%; object-fit: cover; }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a { font-size: 0.85rem; color: var(--muted-fg); transition: color 0.2s; font-weight: 500; }
+    .nav-links a:hover { color: var(--fg); }
+    .nav-links a.nav-cta {
+      padding: 8px 18px; background: var(--action);
+      color: var(--bg); font-weight: 700; font-size: 0.8rem;
+      border-radius: 8px; transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(224,130,48,0.3);
+    }
+    .nav-links a.nav-cta:hover { box-shadow: 0 4px 16px rgba(224,130,48,0.4); background: linear-gradient(135deg, #F09848, #C97520); }
+    .nav-toggle { display: none; width: 44px; height: 44px; background: none; border: 1px solid var(--border); border-radius: 10px; color: var(--fg); cursor: pointer; padding: 0; }
+    .nav-toggle svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+    /* Hero */
+    .hero {
+      padding: 140px 0 80px; text-align: center; position: relative; overflow: hidden;
+      isolation: isolate; background: #1d120e;
+    }
+    .hero-layout {
+      display: flex; flex-direction: column; align-items: center;
+    }
+    @media (min-width: 720px) {
+      .hero-layout {
+        flex-direction: row; align-items: center; gap: 56px; text-align: left;
+      }
+      .hero-text { flex: 1; min-width: 0; }
+      .hero-screenshot { margin-top: 0 !important; flex-shrink: 0; }
+      .hero .hero-text h1 { margin: 0; }
+      .hero .hero-text .subtitle { margin: 20px 0 0; }
+      .hero .hero-buttons { justify-content: flex-start; }
+      .hero .platform-badge { display: inline-flex; }
+    }
+    @media (min-width: 1100px) and (max-width: 1250px) {
+      .hero h1 { font-size: 2.8rem; }
+      .hero-layout { gap: 40px; }
+    }
+    /* Keep the worktop behind the text and device, including during slide changes. */
+    .hero::before {
+      content: ''; position: absolute; inset: 64px 0 0; z-index: -1; pointer-events: none;
+      background:
+        linear-gradient(0deg, #0e0c0a, #100c09ce 12%, transparent 31%),
+        linear-gradient(92deg, #130c08b8 0%, #170c07a8 39%, #190f082b 77%, #1b0d0724),
+        url("walnut.avif") right 36% / cover no-repeat;
+    }
+    @media (min-width: 900px) {
+      .hero-screenshot { margin-right: clamp(0px, 27vw - 238px, 94px); }
+    }
+    .hero .platform-badge, .hero .chef-link { background-color: #21160fed; border-color: #edb47350; }
+    .hero .italic-anything {
+      background-image: linear-gradient(114deg, #ffdaae, #ffa64d 75%);
+    }
+    @media (max-width: 719px) {
+      .hero::before {
+        background:
+          linear-gradient(0deg, #0e0c0a, #130d0ad9 8%, transparent 21%),
+          linear-gradient(180deg, #1a0e0744, #140c09d9 11%, #1a0f0ce0 32%, #1a0d0861 55%),
+          url("walnut.avif") 89% top / auto 100% no-repeat;
+      }
+    }
+    .hero h1 {
+      font-size: 3.5rem; font-weight: 800; line-height: 1.2; padding-bottom: 0.08em;
+      letter-spacing: -0.03em; max-width: 800px; margin: 0 auto;
+      animation: fade-in-up 0.8s ease both;
+      position: relative;
+    }
+    .hero .subtitle {
+      font-size: 1.1rem; color: #e6d9ca; max-width: 580px;
+      margin: 20px auto 0; line-height: 1.7; text-wrap: balance;
+      animation: fade-in-up 0.8s ease 0.15s both;
+      position: relative;
+    }
+    .hero-buttons {
+      display: flex; gap: 14px; justify-content: center; margin-top: 32px; flex-wrap: wrap;
+      animation: fade-in-up 0.8s ease 0.3s both;
+      position: relative;
+    }
+    .hero .chef-link { padding: 5px 16px 5px 10px; min-height: 49px; }
+    .chef-link img { object-fit: contain; }
+    .hero-screenshot {
+      width: min(100%, 348px);
+      margin-top: 56px; display: flex; justify-content: center;
+      position: relative;
+    }
+    .hero-phone-wrap {
+      position: relative; display: inline-block; width: min(100%, 348px);
+    }
+    .hero-phone-wrap::before {
+      content: ''; position: absolute; inset: -32px;
+      border-radius: 3rem;
+      background: radial-gradient(ellipse, rgba(224,130,48,0.16), transparent 70%);
+      pointer-events: none;
+    }
+    /* The first image sets the phone height. Only the screens change. */
+    [data-walkthrough] { --step-color: #F2AD69; --dot-width: 252px; }
+    .hero-phone-frame { position: relative; isolation: isolate; max-width: 280px; margin-inline: auto; }
+    .hero-phone-img { display: block; position: absolute; inset: 0; width: 100%; height: auto; opacity: 0; }
+    .hero-phone-frame { aspect-ratio:417 / 906; }
+    .hero-phone-frame .hero-phone-img { margin-block:auto; max-height:100%; object-fit:contain; }
+    .hero-phone-img[data-current] { opacity: 1; z-index: 1; }
+    .hero [data-controls] { background: #160e09ca; border-radius: 32px; }
+    .hero-rotator-caption {
+      position: relative; margin: 10px auto 0; text-align: center; text-wrap: balance;
+      color: #eddace; font-size: .84rem;
+    }
+
+    /* Stats */
+    .stats {
+      padding: 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(90deg, rgba(224,130,48,0.03), transparent, rgba(91,161,95,0.03));
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat-item {
+      padding: 40px 16px; text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+    .stat-label {
+      font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--muted-fg); margin-top: 6px;
+    }
+
+    /* Concept Section */
+    .concept-section {
+      position: relative;
+      background-image: radial-gradient(rgba(224,130,48,0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .concept-section::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 20% 50%, rgba(224,130,48,0.06), transparent 55%);
+      pointer-events: none;
+    }
+    .concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-top: 48px; }
+    .concept-features { display: flex; flex-direction: column; gap: 28px; }
+    .concept-feature { display: flex; gap: 16px; align-items: flex-start; }
+    .concept-feature h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 5px; }
+    .concept-feature p { font-size: 0.85rem; color: var(--muted-fg); line-height: 1.55; }
+
+    .chat-preview {
+      background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; position: relative;
+      box-shadow: 0 16px 60px rgba(0,0,0,0.4), 0 0 40px rgba(224,130,48,0.06);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .cooking-sample { margin-top: 16px; font-size: .85rem; }
+    .cooking-sample [data-sample] {
+      display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; padding: 10px 12px;
+      border: 1px solid var(--border); border-radius: 12px; font: inherit; color: var(--fg); cursor: pointer;
+      background: linear-gradient(var(--primary-light) 0 0) left bottom / var(--elapsed, 0%) 3px no-repeat, var(--primary-glow);
+    }
+    .cooking-sample [data-sample]:hover { border-color: var(--primary-light); }
+    .cooking-sample [data-sample]::before {
+      content: ''; flex: none; width: 13px; height: 16px; margin: 9px 8px; background: var(--primary-light);
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+    .cooking-sample :is([data-state=playing], [data-state=loading])::before {
+      border-inline: 4px solid var(--primary-light); background: transparent; clip-path: none;
+    }
+    .cooking-sample [data-state=loading]::before { opacity: .65; }
+    .cooking-sample small { color: var(--primary-light); margin-left: auto; white-space: nowrap; }
+    .cooking-sample summary { cursor: pointer; width: fit-content; padding: 12px 0; color: var(--primary-light); }
+    .cooking-sample p, .cooking-sample [role=status] { color: #C7B9AA; }
+    .chat-label {
+      font-size: 0.65rem; color: var(--muted-fg); text-transform: uppercase;
+      letter-spacing: 0.12em; margin-bottom: 16px; font-weight: 600;
+      opacity: 0.7;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .chat-label::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 8px var(--primary);
+    }
+    .chat-bubble {
+      padding: 12px 16px; border-radius: 12px; font-size: 0.85rem;
+      line-height: 1.55; margin-bottom: 10px; max-width: 88%;
+    }
+    .chat-user {
+      background: rgba(224,130,48,0.12); border: 1px solid var(--border);
+      margin-left: auto; color: #F5C088;
+    }
+    .chat-chef {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+    }
+    .chat-tool {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; margin: 6px 0;
+      border-radius: 8px;
+      background: rgba(91,161,95,0.10); border: 1px solid rgba(91,161,95,0.20);
+      font-size: 0.7rem; color: #8FCB93; font-weight: 600;
+    }
+    .chat-tool::before {
+      content: ''; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--secondary);
+    }
+
+    /* Adaptation flow — the concept intro's closing line ("Then she rewrites
+       it for you") drawn as a flow: one catalog recipe, read against your
+       kitchen, out comes your version. Every label restates copy that already
+       appears elsewhere on this page — add no new claims here. */
+    .adapt-flow {
+      margin-top: 56px;
+      background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+      border-radius: 16px; padding: 26px 28px;
+      box-shadow: 0 16px 60px rgba(0,0,0,0.4), 0 0 40px rgba(224,130,48,0.06);
+    }
+    .adapt-track {
+      display: grid; grid-template-columns: 1fr auto 1.15fr auto 1fr;
+      gap: 18px; align-items: center; margin-top: 6px;
+    }
+    .adapt-stage-label {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted-fg); margin-bottom: 10px;
+    }
+    .adapt-card {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px; padding: 14px 16px;
+    }
+    .adapt-card h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 5px; }
+    .adapt-card p { font-size: 0.8rem; color: var(--muted-fg); line-height: 1.55; }
+    .adapt-result { background: rgba(224,130,48,0.05); border-color: rgba(224,130,48,0.3); }
+    .adapt-result h3 { font-size: 1.15rem; }
+    .adapt-chips { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+    .adapt-arrow { width: 34px; height: 24px; color: var(--primary); opacity: 0.8; flex-shrink: 0; }
+    .adapt-arrow path { stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .adapt-arrow .adapt-flow-dash { stroke-dasharray: 4 6; animation: adapt-dash 1.4s linear infinite; }
+    @keyframes adapt-dash { to { stroke-dashoffset: -10; } }
+    @media (prefers-reduced-motion: reduce) {
+      .adapt-arrow .adapt-flow-dash { animation: none; }
+    }
+    @media (max-width: 900px) {
+      .adapt-flow { padding: 22px 20px; }
+      .adapt-track { grid-template-columns: 1fr; gap: 14px; }
+      .adapt-arrow { transform: rotate(90deg); margin: -2px auto; }
+    }
+
+    /* Follow the same aglio e olio recipe shown in Cooking Mode below. */
+    .build-track {
+      display: grid; grid-template-columns: 1fr 34px 1fr 44px 1.05fr 44px 1.2fr;
+      gap: 14px; align-items: center; margin-top: 6px;
+    }
+    .build-note { font-size: .68rem; color: var(--muted-fg); margin-top: 10px; line-height: 1.45; }
+    .build-chips { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
+    .build-chip {
+      display: inline-flex; padding: 5px 12px; border-radius: 14px;
+      background: rgba(224,130,48,0.06); border: 1px solid var(--border);
+      font-size: .72rem; font-weight: 600; color: #F5C088;
+    }
+    .build-chip.core { background: rgba(91,161,95,0.10); border-color: rgba(91,161,95,0.22); color: #8FCB93; }
+    .build-fan { width: 44px; height: 88px; color: var(--primary); opacity: .8; }
+    .build-fan path { stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .build-fan .adapt-flow-dash { stroke-dasharray: 4 6; animation: adapt-dash 1.4s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .build-fan .adapt-flow-dash { animation: none; }
+    }
+    @media (max-width: 900px) {
+      .build-track { grid-template-columns: 1fr; gap: 12px; }
+      .build-fan { transform: rotate(90deg); margin: -20px auto; }
+    }
+
+    /* Intelligence section — the "why she's actually a chef" credibility layer */
+    .intelligence-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 48px;
+    }
+    .intelligence-card {
+      background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+      border-radius: 16px; padding: 26px 24px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .intelligence-card:hover {
+      border-color: rgba(224,130,48,0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(224,130,48,0.06), 0 0 60px rgba(224,130,48,0.04);
+    }
+    .intelligence-card .icon-box { margin-bottom: 16px; width: 48px; height: 48px; }
+    .intelligence-card .icon-box svg { width: 22px; height: 22px; }
+    .intelligence-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; line-height: 1.3; letter-spacing: -0.01em; }
+    .intelligence-card p { font-size: 0.88rem; color: var(--muted-fg); line-height: 1.65; }
+    .intelligence-card p strong { color: var(--primary-light); font-weight: 600; }
+    .intel-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      margin-top: 32px;
+    }
+    .intel-stat {
+      background: rgba(224,130,48,0.04); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; text-align: center;
+    }
+    .intel-stat-num { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+    .intel-stat-label {
+      font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--muted-fg); margin-top: 4px;
+    }
+
+    @media (max-width: 900px) {
+      .intelligence-grid { grid-template-columns: 1fr; }
+      .intel-stats { grid-template-columns: 1fr; }
+    }
+
+    /* Features */
+    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; }
+    .feature-card {
+      background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px 20px;
+      transition: all 0.3s ease;
+      position: relative;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .feature-card::before {
+      content: ''; position: absolute; inset: -1px; border-radius: 17px;
+      background: linear-gradient(135deg, rgba(224,130,48,0.25), transparent 50%, rgba(224,130,48,0.15));
+      opacity: 0; transition: opacity 0.3s; z-index: -1;
+    }
+    .feature-card:hover { border-color: rgba(224,130,48,0.3); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(224,130,48,0.08), 0 0 60px rgba(224,130,48,0.04); }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-card .icon-box { margin-bottom: 14px; }
+    .feature-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .feature-card p { font-size: 0.82rem; color: var(--muted-fg); line-height: 1.55; }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; }
+    .step { text-align: center; }
+    .step-num {
+      width: 44px; height: 44px; margin: 0 auto 16px;
+      background: var(--action);
+      color: var(--bg); font-weight: 800; font-size: 1rem;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(224,130,48,0.30);
+    }
+    .step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .step p { font-size: 0.85rem; color: var(--muted-fg); max-width: 240px; margin: 0 auto; line-height: 1.55; }
+
+    /* Pricing */
+    /* TWO cards since 2026-08-19 — the Lifetime tier was removed because no
+       non-consumable exists in StoreKit. Was repeat(3, 1fr); leaving it at 3
+       stranded an empty column to the right of Pro. */
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 40px;
+      align-items: stretch; max-width: 760px; margin-left: auto; margin-right: auto;
+    }
+    .price-card {
+      min-width: 0;
+      background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px 24px; position: relative;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+      /* Flex column so the bullet list can grow to fill remaining vertical
+         space and the CTA button pins to the bottom. Without this, cards
+         with fewer bullets (Lifetime) sit their button mid-card while the
+         taller Pro card's button anchors lower — visually misaligned. */
+      display: flex; flex-direction: column;
+    }
+    .price-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+    .price-card.featured {
+      border-color: var(--primary);
+      box-shadow: 0 0 50px rgba(224,130,48,0.10), 0 0 100px rgba(224,130,48,0.04);
+      background: linear-gradient(180deg, rgba(224,130,48,0.06), rgba(255,255,255,0.02) 40%);
+      transform: scale(1.02);
+    }
+    .price-card.featured:hover { transform: scale(1.02) translateY(-4px); box-shadow: 0 0 60px rgba(224,130,48,0.15), 0 12px 40px rgba(0,0,0,0.3); }
+    .price-badge {
+      width: max-content; max-width: 94%; text-align: center;
+      position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+      padding: 4px 14px; background: var(--action);
+      color: var(--bg); font-size: 0.65rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em; border-radius: 20px;
+    }
+    .price-card h3 { font-size: 1.15rem; font-weight: 700; }
+    .price-card .price-sub { font-size: 0.8rem; color: var(--muted-fg); margin-top: 4px; }
+    .price-amount { font-size: min(2.5rem, 16vw); font-weight: 800; margin: 20px 0 2px; letter-spacing: -0.02em; }
+    .price-period { font-size: 0.8rem; color: var(--muted-fg); }
+    .price-features {
+      list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 10px;
+      flex: 1;  /* Pushes the CTA button to the bottom across all 3 cards. */
+    }
+    .price-features li {
+      font-size: 0.82rem; color: var(--muted-fg);
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .price-features li::before { content: '\2713'; color: var(--primary); font-weight: 700; flex-shrink: 0; }
+    /* The two lines Free does NOT include are the ones a buyer reads hardest.
+       The strike-through and the ✕ carry "not included"; the ink stays at a
+       readable 4.5:1 instead of fading the limit out of the card. */
+    .price-features li.off { color: rgba(154,142,128,0.85); text-decoration: line-through; }
+    .price-features li.off::before { content: '\2715'; color: rgba(154,142,128,0.75); }
+    .price-card .btn-warm, .price-card .btn-outline { width: 100%; justify-content: center; margin-top: 24px; }
+    @media (max-width: 340px) { .price-card .btn-warm, .price-card .btn-outline { text-align: center; padding-left: 12px; padding-right: 12px; font-size: .9rem; } }
+
+    /* FAQ */
+    .faq-list { max-width: 680px; margin: 40px auto 0; }
+    .faq-item { border-bottom: 1px solid var(--border); transition: background 0.2s; }
+    .faq-item:hover { background: rgba(224,130,48,0.02); }
+    .faq-q {
+      width: 100%; background: none; border: none; color: var(--fg);
+      font-size: 0.95rem; font-weight: 600; text-align: left;
+      padding: 20px 0; cursor: pointer; display: flex;
+      justify-content: space-between; align-items: center; font-family: inherit;
+      text-wrap: balance;
+    }
+    .faq-q .faq-icon { flex-shrink: 0; margin-left: 16px; color: var(--primary); font-size: 1.2rem; transition: transform 0.2s; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    /* Size answers to their text so larger type never clips a paragraph. */
+    .js .faq-item:not(.open) .faq-a { display: none; }
+    html:not(.js) :is(.faq-icon, .pricing-toggle-wrap, .nav-toggle) { display: none; }
+    html:not(.js) .faq-q { cursor: auto; }
+    .faq-a p { padding: 0 0 20px; font-size: 0.88rem; color: var(--muted-fg); line-height: 1.65; }
+
+    /* CTA */
+    .cta-section { text-align: center; position: relative; overflow: hidden; }
+    .cta-section::after {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%); width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(224,130,48,0.10), transparent 60%);
+      pointer-events: none;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%); width: 500px; height: 300px;
+      background: radial-gradient(ellipse, rgba(91,161,95,0.06), transparent 70%);
+      pointer-events: none;
+    }
+    .signup-form { display: flex; gap: 10px; justify-content: center; margin-top: 28px; flex-wrap: wrap; position: relative; z-index: 1; }
+    .signup-form input {
+      padding: 12px 18px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; color: var(--fg); font-size: 0.9rem; font-family: inherit;
+      width: 300px; outline: none; transition: border-color 0.2s;
+    }
+    .signup-form input:focus { border-color: var(--primary); }
+    .signup-form input::placeholder { color: rgba(154,142,128,0.5); }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 48px 0; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+    .footer-brand p { font-size: 0.82rem; color: var(--muted-fg); margin-top: 12px; max-width: 280px; line-height: 1.55; }
+    .footer-col h2 { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(154,142,128,0.85); margin-bottom: 14px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0; }
+    .footer-col a { display: inline-block; padding: 6px 0; font-size: 0.82rem; color: var(--muted-fg); transition: color 0.2s; }
+    .footer-col a:hover { color: #F5C088; }
+    .footer-bottom {
+      margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; flex-wrap: wrap;
+      font-size: 0.8rem; color: rgba(154,142,128,0.85);
+    }
+    /* Fine print, but the food-safety line is the one sentence in the footer
+       that has to be readable. Full --muted-fg (6.1:1 on the page ground). */
+    .footer-bottom .safety-note { color: var(--muted-fg); }
+
+    /* Feature-detail sections — one section per major feature, CryptoSage
+       style: copy on one side, real device screenshots on the other,
+       alternating direction section to section (.fd-flip). */
+    .fd-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+      align-items: center; margin-top: 48px;
+    }
+    .fd-copy .section-label { margin-bottom: 10px; }
+    .fd-copy h2 { font-size: 2.1rem; font-weight: 800; line-height: 1.22; letter-spacing: -0.025em; padding-bottom: 0.1em; }
+    .fd-copy > p { font-size: 0.98rem; color: var(--muted-fg); line-height: 1.7; margin-top: 14px; }
+    .fd-points { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .fd-points li { display: flex; gap: 14px; align-items: flex-start; }
+    .fd-points .icon-box { width: 38px; height: 38px; border-radius: 9px; }
+    .fd-points .icon-box svg { width: 18px; height: 18px; }
+    .fd-points h3 { font-size: 0.92rem; font-weight: 700; margin-bottom: 3px; }
+    .fd-points p { font-size: 0.84rem; color: var(--muted-fg); line-height: 1.55; }
+    .fd-shots {
+      display: flex; gap: 22px; justify-content: center; align-items: flex-end;
+      position: relative;
+    }
+    .fd-shots::before {
+      content: ''; position: absolute; inset: -24px;
+      border-radius: 3rem;
+      background: radial-gradient(ellipse, rgba(224,130,48,0.14), transparent 68%);
+      pointer-events: none;
+    }
+    .fd-shot { position: relative; text-align: center; }
+    .cook-player-fig { max-width: 320px; margin: 0 auto; }
+    .cook-player { position: relative; width: fit-content; margin: 0 auto; isolation: isolate; }
+    .fd-shot .cook-player img {
+      position: absolute; inset: 0; display: block; opacity: 0; transition: none; transform: none;
+    }
+    .fd-shot .cook-player img:first-child { position: relative; }
+    .fd-shot .cook-player img[data-current] { opacity: 1; z-index: 1; }
+    .fd-shot.cook-player-fig .fd-shot-caption { min-height: 3.2em; font-size: .84rem; color: #D2BEA8; }
+
+    /* Device frame. The screenshots are now clean 968x2088 captures (iPhone
+       1:2.157) with no baked-in bezel, so the phone is drawn here instead of
+       being painted into the PNG — no amber halo, correct proportions, and one
+       consistent look across every shot. Radius tracks Apple's ~9% of width. */
+    .fd-shot img, .hero-phone-img, .time-card img {
+      border-radius: 9%/4.2%;
+      background: #000;
+      box-shadow:
+        0 0 0 2px rgba(255,255,255,0.07),
+        0 0 0 7px rgba(20,14,10,0.95),
+        0 22px 48px rgba(0,0,0,0.55);
+    }
+    .fd-shot img {
+      width: 250px; height: auto; object-fit: contain;
+      transition: transform 0.4s ease;
+    }
+    .fd-shot:hover img { transform: translateY(-4px); }
+    .fd-shot .fd-shot-caption {
+      position: relative; z-index: 1; /* above the phone's drop shadow */
+      margin-top: 12px; font-size: 0.75rem; font-weight: 600;
+      color: var(--muted-fg); letter-spacing: 0.02em;
+    }
+    /* Two-shot layouts: stagger the pair so it reads as a moment in time,
+       not a static grid. */
+    .fd-shots.pair .fd-shot:first-child { margin-bottom: 40px; }
+    .fd-grid.fd-flip .fd-copy { order: 2; }
+    .fd-grid.fd-flip .fd-shots { order: 1; }
+
+    /* Time-of-day strip — four phones, one per meal slot. */
+    .time-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 20px;
+      margin-top: 52px;
+    }
+    .time-card { text-align: center; }
+    .time-card .time-tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 14px; border-radius: 16px; margin-bottom: 16px;
+      background: rgba(224,130,48,0.07); border: 1px solid var(--border);
+      font-size: 0.74rem; font-weight: 700; color: #F5C088;
+      letter-spacing: 0.04em;
+    }
+    .time-card .time-tag svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .time-card .shot-wrap { position: relative; margin-bottom: 16px; }
+    .time-card .shot-wrap::before {
+      content: ''; position: absolute; inset: -14px;
+      border-radius: 2.5rem;
+      background: radial-gradient(ellipse, rgba(224,130,48,0.16), transparent 65%);
+      pointer-events: none;
+    }
+    .time-card img {
+      position: relative; width: 100%; height: auto; object-fit: contain;
+      transition: transform 0.4s ease;
+    }
+    .time-card:hover img { transform: translateY(-4px); }
+    .time-card h3 { position: relative; z-index: 1; font-size: 0.95rem; font-weight: 700; margin-bottom: 5px; letter-spacing: -0.01em; }
+    .time-card p { font-size: 0.8rem; color: var(--muted-fg); line-height: 1.5; max-width: 230px; margin: 0 auto; }
+
+    /* Cooking-mode flow strip — how a cook actually plays out. */
+    .cook-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 56px; }
+    .cook-flow-step {
+      background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 18px;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .cook-flow-step .cf-num {
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em;
+      color: var(--primary); text-transform: uppercase; margin-bottom: 10px;
+    }
+    .cook-flow-step h3 { font-size: 0.92rem; font-weight: 700; margin-bottom: 6px; }
+    .cook-flow-step p { font-size: 0.8rem; color: var(--muted-fg); line-height: 1.55; }
+
+    /* "What she can see" context chips in the AI section. */
+    .context-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .context-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 15px; border-radius: 20px;
+      background: rgba(224,130,48,0.06); border: 1px solid var(--border);
+      font-size: 0.78rem; font-weight: 600; color: #F5C088;
+    }
+    .context-chip svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .context-chip.green { background: rgba(91,161,95,0.08); border-color: rgba(91,161,95,0.2); color: #8FCB93; }
+
+    @media (max-width: 1099px) {
+      .time-strip { grid-template-columns: repeat(2, 1fr); max-width: 560px; margin-left: auto; margin-right: auto; }
+      .cook-flow { grid-template-columns: repeat(2, 1fr); }
+      .fd-grid { gap: 44px; }
+      .fd-shot img { width: 220px; }
+    }
+    @media (max-width: 900px) {
+      .fd-grid { grid-template-columns: 1fr; gap: 40px; }
+      .fd-grid.fd-flip .fd-copy { order: 1; }
+      .fd-grid.fd-flip .fd-shots { order: 2; }
+      .fd-shots.pair .fd-shot:first-child { margin-bottom: 0; }
+      .fd-copy h2 { font-size: 1.8rem; }
+    }
+    @media (max-width: 600px) {
+      .time-strip { grid-template-columns: 1fr; max-width: 300px; }
+      .cook-flow { grid-template-columns: 1fr; }
+      .fd-shots { flex-wrap: wrap; gap: 28px; }
+      .fd-shot img { width: min(250px, 78vw); }
+    }
+
+    /* Responsive */
+    @media (max-width: 1099px) {
+      .section-title { font-size: 2.15rem; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: repeat(2, 1fr); }
+      .concept-grid { gap: 40px; }
+      section { padding: 72px 0; }
+      .nav-links { gap: 20px; }
+      .nav-links a { font-size: 0.8rem; }
+    }
+
+    @container navbar (max-width: 53rem) {
+      .nav-links { display: none; }
+      /* The same solid panel as the other product pages, so the page never reads through the links. */
+      .nav-links.open {
+        max-width: calc(100vw - 48px); overflow-wrap: anywhere;
+        display: flex; flex-direction: column; align-items: stretch; gap: 2px;
+        position: absolute; top: calc(100% + 8px); right: 24px; min-width: 210px;
+        max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
+        padding: 8px; background: #17130F; border: 1px solid rgba(224,130,48,0.26);
+        border-radius: 14px; box-shadow: 0 24px 56px rgba(0,0,0,0.55);
+      }
+      .nav-links.open a { flex-shrink: 0; padding: 12px 14px; border-radius: 10px; font-size: 0.94rem; line-height: 1.4; color: var(--fg); }
+      .nav-links.open a:hover { background: rgba(224,130,48,0.12); }
+      .nav-links.open a.nav-cta { margin-top: 6px; font-size: 0.94rem; text-align: center; color: var(--bg); background: var(--action); }
+      .nav-toggle { display: grid; place-items: center; }
+    }
+    @media (max-width: 900px) {
+      .hero h1 { font-size: 2.5rem; }
+      .hero .subtitle { font-size: 1rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .concept-grid { grid-template-columns: 1fr; gap: 32px; }
+      .chat-preview { order: -1; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: 1fr; gap: 24px; }
+      .pricing-grid { grid-template-columns: 1fr; gap: 36px; max-width: 420px; margin-left: auto; margin-right: auto; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .section-title { font-size: 1.85rem; }
+      section { padding: 64px 0; }
+    }
+
+    @media (max-width: 767px) {
+      .hero h1 { font-size: 2.1rem; }
+      .hero { padding: 120px 0 60px; }
+      .pricing-grid { max-width: 380px; }
+      .stat-number { font-size: 1.55rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Keep the walkthrough and its controls together on tablets. */
+    @media (min-width: 720px) and (max-width: 1099px) {
+      .hero-layout { gap: 24px; }
+      .hero .hero-screenshot { width: min(43%, 348px); }
+      .hero h1 { font-size: clamp(2.35rem, 5.25vw, 3.1rem); }
+      .hero .subtitle { text-wrap: pretty; }
+    }
+    @media (min-width: 720px) and (max-height: 880px) {
+      .hero { padding: 92px 0 36px; }
+      .hero-phone-frame { max-width: clamp(215px, calc(46svh - 98px), 280px); }
+    }
+
+    @media (max-width: 480px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .signup-form { flex-direction: column; align-items: center; }
+      .signup-form input { width: 100%; }
+      .hero h1 { font-size: clamp(2rem,10vw,2.6rem); }
+      .hero .subtitle { margin-top: 16px; }
+      .hero .hero-buttons { margin-top: 24px; }
+      .hero-screenshot { margin-top: 40px; }
+      .hero { padding: 100px 0 48px; }
+      .container { padding: 0 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .anim { opacity: 1; transform: none; }
+    }
+    @media (forced-colors: active) {
+      .hero::before { display: none; }
+      .shimmer-text, .gradient-text-warm, .italic-anything {
+        color: CanvasText; background: none; -webkit-text-fill-color: CanvasText;
+      }
+      .btn-warm, .btn-outline {
+        color: ButtonText; background: ButtonFace; border: 1px solid ButtonText; box-shadow: none;
+      }
+    }
+
+    .stats .container { container: stats / inline-size; }
+    @container stats (max-width: 17rem) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; padding: 22px 12px; }
+    }
+    @media (forced-colors: active) {
+      .toggle-btn.active { outline: 2px solid Highlight; }
+    }
+
+    /* Sibling-product strip. Carries .footer-col so the heading, link size,
+       colour and hover all come from the existing footer rules above — these
+       rules only add the full-width separator and the wrapping row layout. */
+    .hsx-more { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .hsx-more ul { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+    .hsx-more li { margin-bottom: 0; }
+    @media (max-width: 767px) {
+      .hsx-more { margin-top: 32px; padding-top: 20px; }
+      .hsx-more ul { gap: 10px 20px; }
+    }
+  </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Saffra",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "iOS",
+  "description": "Snap a photo of your fridge and find recipes that fit your pantry, equipment and schedule. Cook hands-free with spoken steps and voice timers on iPhone.",
+  "url": "https://hypersage.ai/saffra/",
+  "sameAs": [
+    "https://x.com/ChefSaffra",
+    "https://www.instagram.com/chefsaffra/"
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "HyperSage AI Labs LLC",
+    "url": "https://hypersage.ai/"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is Saffra different from a recipe site or a general chatbot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Saffra starts with a library of recipes written in advance. She looks at your pantry, equipment and available time before suggesting a dish. In Cooking Mode you can ask questions about the step you’re on, request a swap or start a timer with your voice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Saffra use AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With AI sharing on, ask Saffra to suggest a dinner, adapt a recipe or explain a cooking step. She can also help interpret a pantry photo or the text your iPhone reads from a receipt. With sharing off, you can still search by title or ingredient, browse recipes, manage lists and set timers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is the cooking advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Saffra searches her recipe catalog and uses dedicated tools for techniques and substitutions. She can still make mistakes. Check ingredient labels, allergens and cooking temperatures yourself."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How broad is the recipe coverage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Saffra covers cuisines including Thai, Mexican regional, Korean, Vietnamese, French, Italian regional, Chinese regional, West African, Levantine, and Peruvian, and dietary needs including vegan, keto, halal, kosher, FODMAP, Whole30, and celiac. She cooks for first-timers and technique-focused home cooks alike, in kitchens from induction-only or no-oven setups to fully equipped ones. For dishes outside the catalog, she draws on regional and technique knowledge and tells you when she's unsure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will she remember what I've cooked?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Saffra saves your conversations, tracks your pantry and uses your cooking history and four- or five-star ratings to suggest new dishes. In a long conversation, she summarizes earlier messages to keep track of what you discussed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does she know what's in my pantry?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You tell her, and it's quick. Snap a grocery receipt and your phone reads the lines, then a lightweight AI model turns them into clean items (the photo never leaves your phone). Scan a barcode and she looks it up in Open Food Facts, so the item lands in your pantry pre-tagged with category, expiration, and allergen flags. Photograph a shelf and she names what she sees. That photo does go to our server, where a vision model reads it before you confirm the list, and it isn't stored. Or just type things in. As you cook, she tracks what's used and what's running low, and anything going off gets pitched for tonight's dinner instead of the trash."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to use voice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You can use text chat or turn on voice for a session. The “Hey Saffra” wake phrase works only in Cooking Mode. Set timers by voice and follow them on the Lock Screen and, on supported iPhones, in the Dynamic Island. A free account includes one hands-free cooking session. Pro lets you keep cooking hands-free. If you switch off Premium voice or reach its daily allowance, the iOS voice reads the steps instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about allergies and food safety?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Allergies you declare are hard rules. Saffra either names a substitution or declines the recipe and offers an alternative. For serious allergies (peanut, tree nut, shellfish, sesame, and gluten for celiac users), it also flags cross-contamination risks in shared oils, fryers, and cutting boards. Adapted recipes carry a persistent allergen notice, and recipes include target internal temperatures where appropriate. Saffra is an AI, so always verify allergens and cooking temperatures yourself, and don't treat it as medical or dietary advice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What’s included for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Try a sample kitchen before signing in. A free Apple or Google sign-in gives you access to the recipe library, saved recipes, pantry, grocery list and meal planner. You get 10 chef messages in total, one recipe adaptation, one voice cooking session and the same allergen flags as Pro. Each month you can scan five barcodes and take three fridge photos. Pro lifts the starter limits on chat, voice cooking and recipe adaptations, and the monthly limits on barcode and fridge scans. It adds receipt scanning, weekly meal planning by Saffra and recipe imports from supported websites, cookbook photos or pasted text. Chat and the premium voice have daily limits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are Saffra's flagship recipes made?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The recipes are written in advance. In aglio e olio, for example, the instructions tell you to slice the garlic thinly and cook it until it turns pale gold. To try an illustrated recipe, choose “Try Saffra,” search for Guava Duff and tap “Let’s cook.” The sample kitchen includes 760 step illustrations across 200 recipes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Saffra available now?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Saffra is out now on the App Store for iPhone and needs iOS 18.6 or later. No timing has been announced for other platforms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about my data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Try a sample kitchen without signing in. In your own kitchen, you can search by title or ingredient and manage lists with AI sharing off. If you allow sharing, our server sends OpenAI the content needed for the feature, such as chef messages, pantry details, selected photos or reviewed cookbook text. In 1.5, speech recognition and premium narration are separate choices that start off. Apple may process microphone audio. OpenAI also transcribes cooking questions and unclear commands. Premium narration sends text to ElevenLabs or OpenAI. Turn off AI sharing in Me → Settings → Privacy & Data. Read the full Privacy Policy."
+      }
+    }
+  ]
+}
+</script>
+  <script src="/v.js" defer></script>
+  <link rel="stylesheet" href="/assets/walkthrough.css?v=20261212b">
+  <script src="/assets/walkthrough.js?v=20261212b" defer></script>
+  <script src="/assets/voice-preview.js?v=20261213" defer></script>
+<link rel="stylesheet" href="/assets/preview.css?v=20261230map">
+<script defer src="/assets/preview.js?v=20261230read"></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<nav class="navbar" aria-label="Main navigation">
+  <div class="container">
+    <a href="#" class="nav-logo">
+      <div class="logo-mark"><img src="app-icon-192.png?v=20261211c" width="576" height="576" alt=""></div>
+      <span>Saffra</span>
+    </a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#concept">Inside</a>
+      <a href="#time-aware">Meal ideas</a>
+      <a href="#intelligence">The AI</a>
+      <a href="#cooking-mode">Cooking Mode</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://apps.apple.com/app/id6792760857" class="nav-cta" target="_blank" rel="noopener">Download</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+<section class="hero">
+  <div class="container">
+    <div class="hero-layout">
+      <div class="hero-text">
+        <div class="platform-badge">AI cooking assistant <span>for</span> iPhone</div>
+        <h1>Your kitchen,<br><span class="italic-anything">understood.</span></h1>
+        <p class="subtitle">Snap a photo of your fridge and tell Saffra how much time you have. She finds recipes that fit and talks you through each step, hands-free.</p>
+        <div class="hero-buttons">
+          <a href="https://apps.apple.com/app/id6792760857" class="btn-warm" target="_blank" rel="noopener">Download on the App Store <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="#kitchen-chat" class="btn-outline chef-link">
+            <img src="audio-art/saffra-20261031.webp" width="36" height="36" alt="">
+            Hear Saffra <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-screenshot">
+        <div class="hero-phone-wrap" data-walkthrough="gallery">
+          
+          <div class="hero-phone-frame" id="heroRotator" role="group" data-frames aria-roledescription="carousel" aria-label="Saffra app walkthrough">
+            <img class="hero-phone-img" data-current fetchpriority="high"
+                 src="/saffra/screens/53/salmon-sm.webp" data-full="/saffra/screens/53/salmon.webp" width="430" height="935" decoding="async"
+                 data-caption="Pan-seared salmon in 20 minutes" alt="Pan-seared salmon with beurre noisette is tonight’s pick, above quick dinner ideas.">
+            <img class="hero-phone-img" aria-hidden="true"
+                 src="/saffra/screens/53/lemon-sm.webp" data-full="/saffra/screens/53/lemon.webp" width="430" height="935" loading="lazy" decoding="async"
+                 data-caption="Make lemon pasta in 20 minutes" alt="Saffra lists the ingredients for lemon pasta, with two short steps and a tip for adding the lemon.">
+            <img class="hero-phone-img" aria-hidden="true"
+                 src="/saffra/screens/53/cook-toss-sm.webp" data-full="/saffra/screens/53/cook-toss.webp" width="430" height="935" loading="lazy" decoding="async"
+                 data-caption="Follow each step as you cook" data-allow-duplicate="true"
+                 alt="Step 3 shows the pasta in the skillet with instructions for thickening the sauce and a one-minute timer.">
+            <img class="hero-phone-img" aria-hidden="true" loading="lazy"
+                 src="/saffra/screens/53/steps-sm.webp" data-full="/saffra/screens/53/steps.webp" width="430" height="935" decoding="async"
+                 data-caption="See where you are in the recipe" alt="The full recipe, with the pasta and garlic steps complete and the current step highlighted.">
+            <img class="hero-phone-img" aria-hidden="true"
+                 src="/saffra/screens/53/search-sm.webp" data-full="/saffra/screens/53/search.webp" width="430" height="935" loading="lazy" decoding="async" data-allow-duplicate="true" data-caption="Browse by dish, time or cuisine"
+               alt="Search with time and cuisine filters above collections for pasta, soups, chicken and desserts.">
+          </div>
+          <div data-controls role="group" aria-label="Choose a Saffra screen" hidden>
+            <button type="button" data-prev id="heroRotatorPrev" aria-label="Previous screen" aria-controls="heroRotator">←</button>
+            <div data-dots id="heroRotatorDots"></div>
+            <button type="button" data-next id="heroRotatorNext" aria-label="Next screen" aria-controls="heroRotator">→</button>
+          </div>
+          <div role="status"></div>
+          <p class="hero-rotator-caption" id="heroRotatorCaption" data-legend aria-live="polite">Pan-seared salmon in 20 minutes</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item"><div class="stat-number gradient-text-warm">2,300+</div><div class="stat-label">Searchable recipes</div></div>
+      
+      <div class="stat-item"><div class="stat-number gradient-text-warm">200</div><div class="stat-label">Illustrated recipes</div></div>
+      <div class="stat-item"><div class="stat-number gradient-text-warm">25+</div><div class="stat-label">Cuisines</div></div>
+      <div class="stat-item"><div class="stat-number gradient-text-warm">760</div><div class="stat-label">Step illustrations</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<section class="concept-section" id="concept">
+  <div class="container">
+    <div class="anim">
+      <span class="section-label">Inside the app</span>
+      <h2 class="section-title">What can I make<br><span class="gradient-text-warm">in 30 minutes?</span></h2>
+      <p class="section-desc">Ask Saffra before you shop. She checks your pantry and cooking time, then suggests a dish and shows you what you’re missing.</p>
+    </div>
+    <div class="concept-grid">
+      <div class="concept-features anim">
+        <div class="concept-feature">
+          <div class="icon-box green"><svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div><h3>Pantry-first</h3><p>Saffra gives priority to ingredients you already have, especially the ones you should use soon.</p></div>
+        </div>
+        <div class="concept-feature">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 1v22M19 12a7 7 0 0 1-14 0M9 8a3 3 0 0 1 6 0v4a3 3 0 0 1-6 0V8z"/></svg></div>
+          <div><h3>Hands-free cooking</h3><p>Say “Hey Saffra, next step” to hear what comes next. Set a timer by voice and follow it on your Lock Screen.</p></div>
+        </div>
+        <div class="concept-feature">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M16 4l4 4M3 12a9 9 0 0 1 9-9"/></svg></div>
+          <div><h3>Adapted for you</h3><p>She rewrites recipes for your pantry, equipment, allergies, and skill level. A beginner and a pro get different versions of the same dish.</p></div>
+        </div>
+        <div class="concept-feature">
+          <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div><h3>Allergies come first</h3><p>Tell her once. She names the swap or passes on the recipe.</p></div>
+        </div>
+      </div>
+      <div class="chat-preview" id="kitchen-chat">
+        <div class="chat-label">A chat with Saffra</div>
+        <div class="chat-bubble chat-user">What can I make tonight? I have maybe 30 minutes.</div>
+        <div class="chat-tool">Checking your pantry · 9 items</div>
+        <div class="chat-bubble chat-chef">You’ve got chicken thighs, tomatoes and cilantro. How about skillet chicken in a cilantro and tomato sauce?</div>
+        <div class="chat-bubble chat-chef" style="margin-bottom:0">It takes about 30 minutes. Want me to walk you through it hands-free?</div>
+        <div class="cooking-sample" data-voice-preview>
+          <a href="audio/20261031/saffra.mp3" data-sample="Saffra’s voice">Saffra’s voice <small>0:13</small></a>
+          <div role="status"></div>
+          <details>
+            <summary>Read the step</summary>
+            <p>Hi, I'm Saffra. Warm two tablespoons of olive oil over medium heat. Add the shallots and a pinch of salt, then stir for three minutes. You're looking for a gentle sizzle. Ready for the next step?</p>
+          </details>
+        </div>
+      </div>
+    </div>
+    
+    <div class="adapt-flow anim anim-d2">
+      <div class="chat-label">How a recipe becomes yours</div>
+      <div class="adapt-track">
+        <div class="adapt-stage">
+          <div class="adapt-stage-label">One complete recipe</div>
+          <div class="adapt-card">
+            <h3>From the catalog</h3>
+            <p>Amounts, prep notes, the equipment you need and a cue for what done looks like. Allergens flagged.</p>
+          </div>
+        </div>
+        <svg class="adapt-arrow" viewBox="0 0 34 24" aria-hidden="true" focusable="false"><path class="adapt-flow-dash" d="M2 12h22"/><path d="M22 6l6 6-6 6"/></svg>
+        <div class="adapt-stage">
+          <div class="adapt-stage-label">What you have</div>
+          <div class="adapt-chips">
+            <span class="context-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M8 6V4M16 6V4"/></svg>What's in your pantry</span>
+            <span class="context-chip green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Allergies &amp; diet</span>
+            <span class="context-chip green"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg>The time you've got</span>
+          </div>
+        </div>
+        <svg class="adapt-arrow" viewBox="0 0 34 24" aria-hidden="true" focusable="false"><path class="adapt-flow-dash" d="M2 12h22"/><path d="M22 6l6 6-6 6"/></svg>
+        <div class="adapt-stage">
+          <div class="adapt-stage-label">Saffra adapts</div>
+          <div class="adapt-card adapt-result">
+            <h3><span class="italic-anything">Your version.</span></h3>
+            <p>See what changed and how to tell when the dish is ready.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="time-aware">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">Meal ideas</span>
+      <h2 class="section-title">Breakfast at seven.<br><span class="gradient-text-warm">Fried rice at midnight.</span></h2>
+      <p class="section-desc" style="margin:14px auto 0">The Recipes tab changes throughout the day. Look for breakfast ideas in the morning, quick lunches at noon and shorter recipes late at night.</p>
+    </div>
+    <div class="time-strip">
+      <div class="time-card anim anim-d1">
+        <div class="time-tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>7:05 AM</div>
+        <div class="shot-wrap">
+          <img src="/saffra/screens/53/breakfast-pancakes-sm.webp" data-full="/saffra/screens/53/breakfast-pancakes.webp" width="430" height="935" loading="lazy" decoding="async"
+               data-title="Morning · Buttermilk pancakes" alt="Saffra suggests fluffy buttermilk pancakes for breakfast with more quick picks below.">
+        </div>
+        <h3>Morning</h3>
+        <p>Start the day with fluffy buttermilk pancakes in 25 minutes.</p>
+      </div>
+      <div class="time-card anim anim-d2">
+        <div class="time-tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>12:30 PM</div>
+        <div class="shot-wrap">
+          <img src="/saffra/screens/53/lunch-poke-sm.webp" data-full="/saffra/screens/53/lunch-poke.webp" width="430" height="935" loading="lazy" decoding="async"
+               data-title="Midday · Salmon poke bowl" alt="A salmon poke bowl and a row of lunch recipes that take 25 minutes or less.">
+        </div>
+        <h3>Midday</h3>
+        <p>Make a salmon poke bowl or find a quicker lunch below it.</p>
+      </div>
+      <div class="time-card anim anim-d3">
+        <div class="time-tag"><svg viewBox="0 0 24 24"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="9" x2="12" y2="2"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/><line x1="23" y1="22" x2="1" y2="22"/></svg>6:30 PM</div>
+        <div class="shot-wrap">
+          <img src="/saffra/screens/53/dinner-pasta-sm.webp" data-full="/saffra/screens/53/dinner-pasta.webp" width="430" height="935" loading="lazy" decoding="async"
+               data-title="Evening · Aglio e olio" alt="Saffra’s dinner pick is aglio e olio, a 25-minute pasta with garlic and chili.">
+        </div>
+        <h3>Evening</h3>
+        <p>Turn spaghetti, garlic and olive oil into a 25-minute dinner.</p>
+      </div>
+      <div class="time-card anim anim-d4">
+        <div class="time-tag"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>11:50 PM</div>
+        <div class="shot-wrap">
+          <img src="/saffra/screens/53/late-rice-sm.webp" data-full="/saffra/screens/53/late-rice.webp" width="430" height="935" loading="lazy" decoding="async"
+               data-title="Late night · Kimchi fried rice" alt="A late-night pick of kimchi fried rice with a 20-minute cooking time.">
+        </div>
+        <h3>Late night</h3>
+        <p>Give leftover rice a crisp edge with kimchi in 20 minutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="intelligence">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">The AI</span>
+      <h2 class="section-title">What goes into<br><span class="gradient-text-warm">a suggestion?</span></h2>
+      <p class="section-desc" style="margin:14px auto 0">Saffra searches her recipe collection and uses your ratings to shape future picks.</p>
+    </div>
+
+    <div class="fd-grid">
+      <div class="fd-copy anim">
+        <span class="section-label">What She Knows</span>
+        <h2>She checks your kitchen <span class="gradient-text-warm">before she answers.</span></h2>
+        <p>Garlic, olive oil and half an hour? Saffra checks cooking times and favors recipes that use more of what you have. For aglio e olio, she’ll point out what you still need, right down to the spaghetti.</p>
+        <div class="context-chips">
+          <span class="context-chip"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M8 6V4M16 6V4"/></svg>What's in your pantry</span>
+          <span class="context-chip green"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Time of day</span>
+          <span class="context-chip"><svg viewBox="0 0 24 24"><path d="M12 20.35l-1.45-1.32C5.4 14.36 2 11.28 2 7.5 2 4.42 4.42 2 7.5 2c1.74 0 3.41.81 4.5 2.09C13.09 2.81 14.76 2 16.5 2 19.58 2 22 4.42 22 7.5c0 3.78-3.4 6.86-8.55 11.54L12 20.35z"/></svg>Dishes you've loved</span>
+          <span class="context-chip green"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Allergies &amp; diet</span>
+          <span class="context-chip"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>Your skill level</span>
+          <span class="context-chip green"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg>The time you've got</span>
+          <span class="context-chip"><svg viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>Recipes you've saved</span>
+        </div>
+      </div>
+      <div class="fd-shots anim">
+        <div class="fd-shot">
+          <img src="/saffra/screens/53/pantry-sm.webp" data-full="/saffra/screens/53/pantry.webp" width="430" height="935" loading="lazy" decoding="async"
+               alt="Saffra checks the pantry, searches for recipes and suggests aglio e olio in 25 minutes.">
+          <div class="fd-shot-caption">From pantry staples to aglio e olio</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="intelligence-grid" style="margin-top:56px">
+      <div class="intelligence-card anim anim-d1">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/></svg></div>
+        <h3>As much detail as you need</h3>
+        <p>New to cooking? Saffra can explain what shimmering oil looks like or when butter starts to smell nutty. Experienced cooks get shorter instructions.</p>
+      </div>
+      <div class="intelligence-card anim anim-d2">
+        <div class="icon-box green"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <h3>A catalog written before you ask</h3>
+        
+        <p>Search and sort <strong>2,300+ recipes</strong> across 25+ cuisines. Looking for a dish you discussed with Saffra? Search past chats by dish, title or topic. Check the ingredients, equipment and cooking cues before you start. Ask Saffra to adapt a dish to your pantry and skill level with AI sharing turned on.</p>
+      </div>
+      <div class="intelligence-card anim anim-d3">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3>She remembers what you've cooked</h3>
+        <p>Rate a dish after you make it. Saffra uses those ratings, your cooking history and your pantry to suggest new recipes with flavors you liked.</p>
+      </div>
+      <div class="intelligence-card anim anim-d4">
+        <div class="icon-box green"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>Eleven kitchen tools</h3>
+        <p>Ask for a buttermilk substitute, a unit conversion or a side dish to go with dinner. Saffra can also look up nutrition, explain a technique or help troubleshoot a recipe.</p>
+      </div>
+      <div class="intelligence-card anim anim-d1">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Ingredient swaps for allergies</h3>
+        <p>If a recipe touches a declared allergy, she swaps the ingredient and tells you, or passes on the dish. For serious allergies (peanut, tree nut, shellfish, sesame, gluten for celiac) she also flags cross-contamination risks, and she gives target internal temperatures where they matter.</p>
+      </div>
+      <div class="intelligence-card anim anim-d2">
+        <div class="icon-box green"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg></div>
+        
+        <h3>A voice for a busy kitchen</h3>
+        <p>Say “Hey Saffra” in Cooking Mode to ask for the next step or set a timer. Pro includes a daily allowance of premium narration. You can also listen with the iOS voice.</p>
+      </div>
+    </div>
+
+    <div class="adapt-flow anim anim-d2">
+      <div class="chat-label">Inside the aglio e olio recipe</div>
+      <div class="build-track">
+        <div>
+          <div class="adapt-stage-label">Ingredients</div>
+          <div class="adapt-card">
+            <div class="build-chips">
+              <span class="build-chip core">Garlic</span>
+              <span class="build-chip">10 cloves</span>
+              <span class="build-chip">Thinly sliced</span>
+            </div>
+            <p class="build-note">Prep for four servings</p>
+          </div>
+        </div>
+        <svg class="adapt-arrow" viewBox="0 0 34 24" aria-hidden="true" focusable="false"><path class="adapt-flow-dash" d="M2 12h22"/><path d="M22 6l6 6-6 6"/></svg>
+        <div>
+          <div class="adapt-stage-label">Before you start</div>
+          <div class="adapt-card">
+            <div class="build-chips">
+              <span class="build-chip core">Large skillet</span>
+              <span class="build-chip">Tongs</span>
+            </div>
+            <p class="build-note">Set out your equipment</p>
+          </div>
+        </div>
+        <svg class="adapt-arrow" viewBox="0 0 34 24" aria-hidden="true" focusable="false"><path class="adapt-flow-dash" d="M2 12h22"/><path d="M22 6l6 6-6 6"/></svg>
+        <div>
+          <div class="adapt-stage-label">The finish</div>
+          <div class="adapt-card">
+            <div class="build-chips">
+              <span class="build-chip">Glossy</span>
+              <span class="build-chip">Creamy</span>
+              <span class="build-chip">Coats the pasta</span>
+            </div>
+            <p class="build-note">How to tell the sauce is ready</p>
+          </div>
+        </div>
+        <svg class="adapt-arrow" viewBox="0 0 34 24" aria-hidden="true" focusable="false"><path class="adapt-flow-dash" d="M2 12h22"/><path d="M22 6l6 6-6 6"/></svg>
+        <div>
+          <div class="adapt-stage-label">Then adapted to you</div>
+          <div class="adapt-card adapt-result">
+            <h3>Yours to cook</h3>
+            <p>Rewritten for your pantry, your skill, and the equipment you own.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="intel-stats anim anim-d3">
+      <div class="intel-stat">
+        <div class="intel-stat-num gradient-text-warm">760</div>
+        <div class="intel-stat-label">Step illustrations</div>
+      </div>
+      <div class="intel-stat">
+        <div class="intel-stat-num gradient-text-warm">11</div>
+        <div class="intel-stat-label">Kitchen Tools She Uses</div>
+      </div>
+      <div class="intel-stat">
+        <div class="intel-stat-num gradient-text-warm">2,300+</div>
+        <div class="intel-stat-label">Searchable recipes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="cooking-mode">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">Cooking Mode</span>
+      <h2 class="section-title">One step at a time.<br><span class="gradient-text-warm">Your hands stay free.</span></h2>
+      <p class="section-desc" style="margin:14px auto 0">Tap “Let’s cook” to see one step at a time. Follow pictures in 200 illustrated recipes, even offline. If you stop, tap “Resume cooking” to pick up where you left off.</p>
+    </div>
+
+    <div class="fd-grid">
+      <div class="fd-copy anim">
+        <ul class="fd-points">
+          <li>
+            <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 1v22M19 12a7 7 0 0 1-14 0M9 8a3 3 0 0 1 6 0v4a3 3 0 0 1-6 0V8z"/></svg></div>
+            <div><h3>She reads every step aloud</h3><p>Saffra reads the step, then listens. "Hey Saffra, next step." "Replay that." "How long on the timer?"</p></div>
+          </li>
+          <li>
+            <div class="icon-box green"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M8 6V4M16 6V4"/></svg></div>
+            <div><h3>Look ahead while the pasta cooks</h3><p>Each step lists the ingredients you need. Open All steps to check what comes next or go back. Your timer keeps running.</p></div>
+          </li>
+          <li>
+            <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg></div>
+            <div><h3>Suggested timers</h3><p>"15 min, Suggested timer." One tap (or one sentence) and it's running in the Dynamic Island, even if you leave the app.</p></div>
+          </li>
+          <li>
+            <div class="icon-box green"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <div><h3>Ask anything, mid-step</h3><p>"Why reserve the pasta water?" Ask without leaving the step. A "coming up" preview keeps you one move ahead.</p></div>
+          </li>
+        </ul>
+      </div>
+      
+      <figure data-walkthrough="demo" class="fd-shot cook-player-fig anim">
+        <div class="cook-player" id="cook-player" data-frames role="img" aria-label="Saffra suggests a 15-minute timer for the spaghetti.">
+          <img data-current data-caption="Saffra suggests a 15-minute timer for the spaghetti." data-hold="4000"
+               data-title="Start the pasta timer" src="/saffra/screens/53/cook-pasta-sm.webp" data-full="/saffra/screens/53/cook-pasta.webp" width="430" height="935" loading="lazy" decoding="async" alt="Step 1 shows how to cook the spaghetti, with the amount of salt and a Start button for the timer.">
+          <img data-caption="Tap Start to count down while you cook." data-hold="4000"
+               data-title="12:46 left on the timer" src="/saffra/screens/53/cook-countdown-sm.webp" data-full="/saffra/screens/53/cook-countdown.webp" width="430" height="935" loading="lazy" decoding="async" alt="The timer shows 12 minutes and 46 seconds left, with pause and cancel controls below the recipe step.">
+          <img data-caption="Gently cook the garlic and chili flakes for five minutes." data-hold="4000"
+               data-title="Soften the garlic" src="/saffra/screens/53/cook-garlic-sm.webp" data-full="/saffra/screens/53/cook-garlic.webp" width="430" height="935" loading="lazy" decoding="async" alt="Step 2 shows garlic in oil, the ingredient amounts and a five-minute timer.">
+          <img data-allow-duplicate="true" data-caption="Toss the pasta with a splash of cooking water." data-hold="4000"
+               data-title="Toss with pasta water" src="/saffra/screens/53/cook-toss-sm.webp" data-full="/saffra/screens/53/cook-toss.webp" width="430" height="935" loading="lazy" decoding="async" alt="Step 3 shows the pasta in the skillet with instructions for thickening the sauce and a one-minute timer.">
+          <img data-caption="Stir in the parsley and snap a photo if you like." data-hold="4000"
+               data-title="Finish with parsley" src="/saffra/screens/53/cook-finish-sm.webp" data-full="/saffra/screens/53/cook-finish.webp" width="430" height="935" loading="lazy" decoding="async" alt="The last step shows the finished pasta, the amount of parsley and the option to take a photo.">
+        </div>
+        <div data-controls role="group" aria-label="Saffra cooking demo" hidden>
+            <button type="button" data-prev aria-label="Previous screen" aria-controls="cook-player">←</button>
+            <button type="button" data-play aria-controls="cook-player">Play demo</button>
+            <button type="button" data-next aria-label="Next screen" aria-controls="cook-player">→</button>
+          </div>
+          <div role="status"></div>
+          <figcaption class="fd-shot-caption" id="cook-caption"><span data-position aria-hidden="true"></span><span data-legend aria-live="polite">Saffra suggests a 15-minute timer for the spaghetti.</span></figcaption>
+        </figure>
+    </div>
+
+    <div class="cook-flow">
+      <div class="cook-flow-step anim anim-d1"><div class="cf-num">Step 1</div><h3>Tap "Let's cook"</h3><p>Any recipe, one tap. The screen clears to a single step with a progress bar. No scrolling a wall of instructions with wet hands.</p></div>
+      <div class="cook-flow-step anim anim-d2"><div class="cf-num">Step 2</div><h3>She reads, you cook</h3><p>Saffra narrates the step and waits. Say "Hey Saffra" to move on or ask a question.</p></div>
+      <div class="cook-flow-step anim anim-d3"><div class="cf-num">Step 3</div><h3>Set a timer by voice</h3><p>Say “set the timer” to follow it on the Lock Screen or, on supported iPhones, in the Dynamic Island.</p></div>
+      <div class="cook-flow-step anim anim-d4"><div class="cf-num">Step 4</div><h3>Save the result</h3><p>Tap “I’m done” to save the dish to your cooking history. Add a photo if you like.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="ask-saffra">
+  <div class="container">
+    <div class="fd-grid fd-flip">
+      <div class="fd-copy anim">
+        <span class="section-label">Ask Saffra</span>
+        <h2>Ask her anything.<br><span class="gradient-text-warm">She answers like a chef.</span></h2>
+        <p>The Saffra tab opens with your pantry at a glance and a few ideas built from what's in your kitchen. Tap one, or ask your own question.</p>
+        <ul class="fd-points">
+          <li>
+            <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <div><h3>Answers you can cook</h3><p>"What can I make tonight?" gets a recipe card from the catalog. One tap opens it, one more starts the cook.</p></div>
+          </li>
+          <li>
+            <div class="icon-box green"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M16 4l4 4M3 12a9 9 0 0 1 9-9"/></svg></div>
+            <div><h3>See what she checked</h3><p>Chips in the chat show her checking your pantry and searching the catalog, so you know what shaped the answer.</p></div>
+          </li>
+          <li>
+            <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><h3>Quick-starts that fit the moment</h3><p>Morning, evening, or late at night, she greets you with one-tap prompts that fit the hour and what's on hand.</p></div>
+          </li>
+        </ul>
+      </div>
+      <div class="fd-shots pair anim">
+        <div class="fd-shot">
+          <img src="/saffra/screens/53/risotto-sm.webp" data-full="/saffra/screens/53/risotto.webp" width="430" height="935" loading="lazy" decoding="async"
+               alt="Asked why risotto turned out gluey, Saffra explains how the heat, stock and stirring can affect the texture.">
+          <div class="fd-shot-caption">Find out why the risotto turned gluey</div>
+        </div>
+        <div class="fd-shot">
+          <img loading="lazy"
+                 src="/saffra/screens/53/history-sm.webp" data-full="/saffra/screens/53/history.webp" width="430" height="935" decoding="async"
+                 data-caption="Find a recipe from an earlier chat" alt="Search previous chats and recipes, from a pantry dinner to a Sunday meal plan.">
+          <div class="fd-shot-caption">Find a recipe from a previous chat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="pantry">
+  <div class="container">
+    <div class="fd-grid">
+      <div class="fd-copy anim">
+        <span class="section-label">Your Kitchen</span>
+        <h2>Stock your pantry fast.<br><span class="gradient-text-warm">Cook what's in it.</span></h2>
+        <p>Saffra can only cook from your kitchen if she knows what you've got, so adding food takes a photo, a scan, or a few words. Then she keeps track of what's about to turn.</p>
+        <ul class="fd-points">
+          <li>
+            <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+            
+            <div><h3>Snap your fridge</h3><p>Photograph a shelf and she names what's on it. Confirm the list and the items land categorized, no typing.</p></div>
+          </li>
+          <li>
+            <div class="icon-box green"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 12h10M7 17h6"/></svg></div>
+            <div><h3>Scan a receipt</h3><p>With Pro, snap a grocery receipt and the lines become clean pantry items. The photo stays on your phone.</p></div>
+          </li>
+          <li>
+            <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 5v14M8 5v14M12 5v14M17 5v14M21 5v14"/></svg></div>
+            <div><h3>Or beep the barcode</h3><p>Items arrive pre-tagged with category, expiration, and allergen flags.</p></div>
+          </li>
+          <li>
+            <div class="icon-box green"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <div><h3>Expiring? It's dinner.</h3><p>Items going stale get flagged in the pantry and surfaced in chat — "the cilantro's going yellow, let's use it tonight."</p></div>
+          </li>
+        </ul>
+      </div>
+      <div class="fd-shots anim">
+        <div class="fd-shot">
+          <img src="/saffra/screens/53/kitchen-sm.webp" data-full="/saffra/screens/53/kitchen.webp" width="430" height="935" loading="lazy" decoding="async"
+               alt="The kitchen shows nine pantry items, one item to review, a grocery list and a field to find ingredients.">
+          <div class="fd-shot-caption">See what needs using soon</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="search">
+  <div class="container">
+    <div class="fd-grid fd-flip">
+      <div class="fd-copy anim">
+        <span class="section-label">Search</span>
+        <h2>Type a craving,<br><span class="gradient-text-warm">get dinner.</span></h2>
+        <p>Search the whole catalog the way you'd describe a dish to a friend. Results come back as photo cards with time and cuisine up front.</p>
+        <ul class="fd-points">
+          <li>
+            <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+            <div><h3>Describe it, find it</h3><p>"Cozy noodle soup" and "something bright with lemon" work as well as exact titles. No guessing the magic word a recipe site happened to use.</p></div>
+          </li>
+          <li>
+            <div class="icon-box green"><svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></div>
+            <div><h3>Filters that matter</h3><p>Up to 30 minutes. Vegetarian. Thai. Stack them to narrow the list.</p></div>
+          </li>
+          
+        </ul>
+      </div>
+      <div class="fd-shots anim">
+        <div class="fd-shot">
+          <img src="/saffra/screens/53/search-sm.webp" data-full="/saffra/screens/53/search.webp" width="430" height="935" loading="lazy" decoding="async" data-allow-duplicate="true"
+               alt="Search with time and cuisine filters above collections for pasta, soups, chicken and desserts.">
+          <div class="fd-shot-caption">Filters in one row, under the search bar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="recipe-detail">
+  <div class="container">
+    <div class="fd-grid">
+      <div class="fd-copy anim">
+        <span class="section-label">The Recipe Page</span>
+        <h2>Everything you need to&nbsp;know<br><span class="gradient-text-warm">before you commit.</span></h2>
+        <p>Can I cook this tonight, with what I have? The recipe page answers that first, and "Let's cook" is one tap away.</p>
+        <ul class="fd-points">
+          <li>
+            <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><h3>The vitals, at a glance</h3><p>Hands-on time, total time, difficulty, and servings. Scale the servings and the quantities follow.</p></div>
+          </li>
+          <li>
+            <div class="icon-box green"><svg viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <div><h3>Ingredients vs. your pantry</h3><p>What you have is marked; what you're missing can go straight to a shopping list. No mid-recipe surprises.</p></div>
+          </li>
+          <li>
+            <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+            <div><h3>Nutrition and allergens</h3><p>Estimated calories and macros per serving, plus allergen callouts that carry through every adaptation.</p></div>
+          </li>
+          <li>
+            <div class="icon-box green"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M16 4l4 4M3 12a9 9 0 0 1 9-9"/></svg></div>
+            <div><h3>Adapt it to you</h3><p>One tap rewrites the recipe for your allergies, equipment, and skill, with the swaps spelled out.</p></div>
+          </li>
+        </ul>
+      </div>
+      <div class="fd-shots pair anim">
+        <div class="fd-shot">
+          <img src="/saffra/screens/53/idea-sm.webp" data-full="/saffra/screens/53/idea.webp" width="430" height="935" loading="lazy" decoding="async"
+               alt="Saffra suggests crispy roast chicken thighs and explains which steps take the most time.">
+          <div class="fd-shot-caption">Start with a suggestion from your pantry</div>
+        </div>
+        <div class="fd-shot">
+          <img src="/saffra/screens/53/chicken-sm.webp" data-full="/saffra/screens/53/chicken.webp" width="430" height="935" loading="lazy" decoding="async"
+               alt="Crispy roast chicken thighs with 15 minutes of hands-on time, total preparation time, difficulty and serving controls.">
+          <div class="fd-shot-caption">Check the time and adjust servings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="features">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">Features</span>
+      <h2 class="section-title">From the first question<br><span class="gradient-text-warm">to dinner.</span></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card anim anim-d1">
+        <div class="icon-box green"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M8 6V4M16 6V4"/></svg></div>
+        <h3>Pantry-first matching</h3>
+        <p>She suggests recipes that use what you already have. Items going off get used first. Less waste, fewer trips.</p>
+      </div>
+      <div class="feature-card anim anim-d2">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 1v22M19 12a7 7 0 0 1-14 0M9 8a3 3 0 0 1 6 0v4a3 3 0 0 1-6 0V8z"/></svg></div>
+        <h3>Hands-free Cooking Mode</h3>
+        <p>"Hey Saffra, next step." She reads each step aloud and answers questions while you cook.</p>
+      </div>
+      <div class="feature-card anim anim-d3">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M2 17l10 5 10-5M2 12l10 5 10-5M12 2L2 7l10 5 10-5-10-5z"/></svg></div>
+        <h3>Adapted recipes</h3>
+        <p>Ask for a version that fits your pantry, your equipment, your allergies, and your skill.</p>
+      </div>
+      <div class="feature-card anim anim-d4">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg></div>
+        <h3>Your own recipes, too</h3>
+        <p>Type in a family favorite or write one with Saffra in chat. With Pro, import from a supported website, a cookbook photo or pasted text. Review the text before you send it.</p>
+      </div>
+      <div class="feature-card anim anim-d1">
+        <div class="icon-box green"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 12h10M7 17h6"/></svg></div>
+        <h3>Receipt &amp; barcode scanning</h3>
+        <p>Scan groceries straight into your pantry — items land with categories, expiration dates, and allergen flags pre-filled.</p>
+      </div>
+      <div class="feature-card anim anim-d2">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Allergens, flagged</h3>
+        <p>Every catalog recipe flags its allergens, and she adapts recipes around the allergies you tell her about.</p>
+      </div>
+      <div class="feature-card anim anim-d3">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></div>
+        <h3>Instructions at your level</h3>
+        <p>Tell her your level once. Beginners get every technique explained with sensory cues. Pros get terse, technique-first direction.</p>
+      </div>
+      <div class="feature-card anim anim-d4">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg></div>
+        <h3>Timers by voice</h3>
+        <p>"Set rice for eighteen minutes." It's running. Keep several going at once on the Lock Screen and in the Dynamic Island.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="how-it-works">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">Get Started</span>
+      <h2 class="section-title">Cook with Saffra in <span class="gradient-text-warm">4 steps.</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step anim"><div class="step-num">1</div><h3>Choose your setup</h3><p>Sign in and share your food preferences, or tap “Set up later.” You can add them anytime in Me → Food preferences.</p></div>
+      <div class="step anim"><div class="step-num">2</div><h3>Ask what to cook</h3><p>She checks your pantry and your time, then picks a dish from the catalog that fits you.</p></div>
+      <div class="step anim"><div class="step-num">3</div><h3>Cook hands-free</h3><p>Hands-free cooking reads you each step. Set timers by voice. Ask "why does this matter?" any time.</p></div>
+      <div class="step anim"><div class="step-num">4</div><h3>Save what you loved</h3><p>Rate the result. She remembers. Future suggestions lean into what worked, and quietly skip what didn't.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="pricing">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">Pricing</span>
+      <h2 class="section-title">Simple <span class="gradient-text-warm">pricing.</span></h2>
+      <p class="section-desc" style="margin:14px auto 0">Prices shown in US dollars. The App Store shows your local price and any eligible trial before you subscribe.</p>
+      <div class="pricing-toggle-wrap">
+        <div class="pricing-toggle" role="group" aria-label="Billing period">
+          <button class="toggle-btn" id="toggleMonthly" aria-pressed="false" onclick="setPricing('monthly')">Monthly</button>
+          <button class="toggle-btn active" id="toggleYearly" aria-pressed="true" onclick="setPricing('yearly')">Yearly <span class="toggle-save">Save 50%</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card anim">
+        <h3>Free</h3><p class="price-sub">Try the chef</p>
+        <div class="price-amount gradient-text-warm">$0</div><div class="price-period">forever</div>
+        <ul class="price-features">
+          <li>Try a sample kitchen first — no account needed</li>
+          <li>Free account (Apple or Google) for your own pantry, plans &amp; chat</li>
+          <li>10 messages with Saffra in total</li>
+          <li>Recipe library, search &amp; your own recipes</li>
+          <li>1 recipe adaptation &amp; 1 voice cooking session</li>
+          <li>Pantry, grocery list &amp; meal planner</li>
+          <li>5 barcode &amp; 3 fridge-photo scans a month</li>
+          <li>Allergen flags &amp; the same safety rules as Pro</li>
+          <li class="off">Chat past 10 messages</li>
+          <li class="off">Receipt scanning &amp; recipe import</li>
+        </ul>
+        <a href="https://apps.apple.com/app/id6792760857" class="btn-outline" target="_blank" rel="noopener">Download on the App Store</a>
+      </div>
+      <div class="price-card featured anim">
+        <div class="price-badge" id="proTrialBadge">7-Day Free Trial</div>
+        <h3>Pro</h3><p class="price-sub">For everyday cooks</p>
+        <div class="price-amount gradient-text-warm">$29.99</div><div class="price-period">/year</div>
+        <ul class="price-features">
+          <li>More chef messages, subject to daily limits</li>
+          <li>Hands-free cooking with a daily premium voice allowance</li>
+          <li>Adapt more recipes to your kitchen</li>
+          <li>Import from links, cookbook photos or pasted text</li>
+          <li>Receipt scanning and no monthly cap on barcode or fridge scans</li>
+          <li>Saffra fills your week's meal plan</li>
+          <li>Voice timers in the Dynamic Island</li>
+          <li id="proTrialLine">7-day trial for eligible new subscribers</li>
+        </ul>
+        <a href="https://apps.apple.com/app/id6792760857" class="btn-warm" target="_blank" rel="noopener">Download on the App Store</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="faq">
+  <div class="container">
+    <div style="text-align:center" class="anim">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">Common <span class="gradient-text-warm">questions.</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q">How is Saffra different from a recipe site or a general chatbot?<span class="faq-icon">+</span></button><div class="faq-a"><p>Saffra starts with a library of recipes written in advance. She looks at your pantry, equipment and available time before suggesting a dish. In Cooking Mode you can ask questions about the step you’re on, request a swap or start a timer with your voice.</p></div></div>
+
+      <div class="faq-item"><button class="faq-q">How does Saffra use AI?<span class="faq-icon">+</span></button><div class="faq-a"><p>With AI sharing on, ask Saffra to suggest a dinner, adapt a recipe or explain a cooking step. She can also help interpret a pantry photo or the text your iPhone reads from a receipt. With sharing off, you can still search by title or ingredient, browse recipes, manage lists and set timers.</p></div></div>
+
+      <div class="faq-item"><button class="faq-q">How accurate is the cooking advice?<span class="faq-icon">+</span></button><div class="faq-a"><p>Saffra searches her recipe catalog and uses dedicated tools for techniques and substitutions. She can still make mistakes. Check ingredient labels, allergens and cooking temperatures yourself.</p></div></div>
+
+      <div class="faq-item"><button class="faq-q">How broad is the recipe coverage?<span class="faq-icon">+</span></button><div class="faq-a"><p>Saffra covers cuisines including Thai, Mexican regional, Korean, Vietnamese, French, Italian regional, Chinese regional, West African, Levantine, and Peruvian, and dietary needs including vegan, keto, halal, kosher, FODMAP, Whole30, and celiac. She cooks for first-timers and technique-focused home cooks alike, in kitchens from induction-only or no-oven setups to fully equipped ones. For dishes outside the catalog, she draws on regional and technique knowledge and tells you when she's unsure.</p></div></div>
+
+      <div class="faq-item"><button class="faq-q">Will she remember what I've cooked?<span class="faq-icon">+</span></button><div class="faq-a"><p>Yes. Saffra saves your conversations, tracks your pantry and uses your cooking history and four- or five-star ratings to suggest new dishes. In a long conversation, she summarizes earlier messages to keep track of what you discussed.</p></div></div>
+
+      <div class="faq-item"><button class="faq-q">How does she know what's in my pantry?<span class="faq-icon">+</span></button><div class="faq-a"><p>You tell her, and it's quick. Snap a grocery receipt and your phone reads the lines, then a lightweight AI model turns them into clean items (the photo never leaves your phone). Scan a barcode and she looks it up in Open Food Facts, so the item lands in your pantry pre-tagged with category, expiration, and allergen flags. Photograph a shelf and she names what she sees. That photo does go to our server, where a vision model reads it before you confirm the list, and it isn't stored. Or just type things in. As you cook, she tracks what's used and what's running low, and anything going off gets pitched for tonight's dinner instead of the trash.</p></div></div>
+
+      <div class="faq-item"><button class="faq-q">Do I have to use voice?<span class="faq-icon">+</span></button><div class="faq-a"><p>No. You can use text chat or turn on voice for a session. The “Hey Saffra” wake phrase works only in Cooking Mode. Set timers by voice and follow them on the Lock Screen and, on supported iPhones, in the Dynamic Island. A free account includes one hands-free cooking session. Pro lets you keep cooking hands-free. If you switch off Premium voice or reach its daily allowance, the iOS voice reads the steps instead.</p></div></div>
+
+      <div class="faq-item"><button class="faq-q">What about allergies and food safety?<span class="faq-icon">+</span></button><div class="faq-a"><p>Allergies you declare are <strong>hard rules</strong>. Saffra either names a substitution or declines the recipe and offers an alternative. For serious allergies (peanut, tree nut, shellfish, sesame, and gluten for celiac users), it also flags cross-contamination risks in shared oils, fryers, and cutting boards. Adapted recipes carry a persistent allergen notice, and recipes include target internal temperatures where appropriate. Saffra is an AI, so always verify allergens and cooking temperatures yourself, and don't treat it as medical or dietary advice.</p></div></div>
+
+      <div class="faq-item"><button class="faq-q">What’s included for free?<span class="faq-icon">+</span></button><div class="faq-a"><p>Try a sample kitchen before signing in. A free Apple or Google sign-in gives you access to the recipe library, saved recipes, pantry, grocery list and meal planner. You get <strong>10 chef messages in total</strong>, one recipe adaptation, one voice cooking session and the same allergen flags as Pro. Each month you can scan five barcodes and take three fridge photos.</p>
+          <p>Pro lifts the starter limits on chat, voice cooking and recipe adaptations, and the monthly limits on barcode and fridge scans. It adds receipt scanning, weekly meal planning by Saffra and recipe imports from supported websites, cookbook photos or pasted text. Chat and the premium voice have daily limits.</p></div></div>
+
+      <div class="faq-item"><button class="faq-q">How are Saffra's flagship recipes made?<span class="faq-icon">+</span></button><div class="faq-a"><p>The recipes are written in advance. In aglio e olio, for example, the instructions tell you to slice the garlic thinly and cook it until it turns pale gold. To try an illustrated recipe, choose “Try Saffra,” search for Guava Duff and tap “Let’s cook.” The sample kitchen includes 760 step illustrations across 200 recipes.</p></div></div>
+
+      <div class="faq-item"><button class="faq-q">Is Saffra available now?<span class="faq-icon">+</span></button><div class="faq-a"><p>Yes. Saffra is out now on the App Store for iPhone and needs iOS 18.6 or later. No timing has been announced for other platforms.</p></div></div>
+
+      <div class="faq-item"><button class="faq-q">What about my data?<span class="faq-icon">+</span></button><div class="faq-a"><p>Try a sample kitchen without signing in. In your own kitchen, you can search by title or ingredient and manage lists with AI sharing off. If you allow sharing, our server sends OpenAI the content needed for the feature, such as chef messages, pantry details, selected photos or reviewed cookbook text. In 1.5, speech recognition and premium narration are separate choices that start off. Apple may process microphone audio. OpenAI also transcribes cooking questions and unclear commands. Premium narration sends text to ElevenLabs or OpenAI. Turn off AI sharing in Me → Settings → Privacy &amp; Data. Read the full <a href="privacy.html" style="color:#F5C088;text-decoration:underline">Privacy Policy</a>.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section class="cta-section" id="signup">
+  <div class="container">
+    <h2 class="section-title anim">What's for dinner <span class="gradient-text-warm">tonight?</span></h2>
+    <p class="section-desc anim" style="margin:16px auto 0;text-align:center">Try the sample kitchen without signing in. Create a free account to add your own ingredients and ask Saffra what to cook.</p>
+    <div class="signup-form anim" style="justify-content:center">
+        <a href="https://apps.apple.com/app/id6792760857" class="btn-warm" target="_blank" rel="noopener">Download on the App Store</a>
+      </div>
+    <p class="anim" style="margin-top:12px;font-size:0.75rem;color:rgba(154,142,128,0.85);position:relative;z-index:1">Requires iOS 18.6 or later. Free to download.</p>
+  </div>
+</section>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})" aria-label="Scroll to top">
+  <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <div class="logo-mark" style="width:30px;height:30px;border-radius:8px;"><img src="app-icon-192.png?v=20261211c" width="576" height="576" loading="lazy" alt="Saffra"></div>
+          <span>Saffra</span>
+        </a>
+        <p>An AI cooking assistant for iPhone. Find recipes for what you have and follow along hands-free.</p>
+      </div>
+      <div class="footer-col"><h2>Product</h2><ul><li><a href="#concept">Inside the App</a></li><li><a href="#time-aware">Meal ideas</a></li><li><a href="#intelligence">The AI</a></li><li><a href="#cooking-mode">Cooking Mode</a></li><li><a href="#pantry">Pantry</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div class="footer-col"><h2>Legal</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="support.html">Support</a></li></ul></div>
+      <div class="footer-col"><h2>Contact</h2><ul><li><a href="mailto:support@hypersage.ai">support@hypersage.ai</a></li><li><a href="https://x.com/ChefSaffra" rel="me">@ChefSaffra on X</a></li><li><a href="https://www.instagram.com/chefsaffra/" rel="me noreferrer" aria-label="Instagram for Saffra" style="display:inline-flex;align-items:center;min-height:44px">Instagram</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 <a href="https://hypersage.ai/" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">HyperSage AI Labs LLC</a>. All rights reserved.</p>
+      <p class="safety-note">Saffra is an AI. Always verify allergens and cooking temperatures yourself.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+  // Mobile nav
+  (function() {
+    var button = document.getElementById('navToggle'), links = document.getElementById('navLinks');
+    function show(open) { links.classList.toggle('open', open); button.setAttribute('aria-expanded', String(open)); }
+    button.addEventListener('click', function() { show(!links.classList.contains('open')); });
+    links.addEventListener('click', function(e) { if (e.target.closest('a')) show(false); });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && links.classList.contains('open')) { show(false); button.focus(); }
+    });
+    document.addEventListener('focusin', function(e) {
+      if (links.classList.contains('open') && !links.contains(e.target) && !button.contains(e.target)) show(false);
+    });
+    document.addEventListener('pointerdown', function(e) {
+      if (links.classList.contains('open') && !links.contains(e.target) && !button.contains(e.target)) show(false);
+    });
+  })();
+
+  // FAQ
+  document.querySelectorAll('.faq-q').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var item = this.parentElement;
+      var open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i) { i.classList.remove('open'); i.querySelector('.faq-q').setAttribute('aria-expanded', 'false'); });
+      if (!open) { item.classList.add('open'); this.setAttribute('aria-expanded', 'true'); }
+    });
+    btn.setAttribute('aria-expanded', 'false');
+    btn.querySelector('.faq-icon').setAttribute('aria-hidden', 'true');
+  });
+
+  // Scroll animations. Feature-checked: an older WebView without
+  // IntersectionObserver would throw here, kill the rest of this script —
+  // including the rect fallback below — and leave the page mostly blank with
+  // JavaScript *enabled*.
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.anim').forEach(function(el) { observer.observe(el); });
+  }
+
+  // Reveal fallback: if IntersectionObserver never fires (some embedded
+  // webviews / readers), no .anim content would EVER paint. A cheap rect
+  // check on scroll/resize reveals anything already in the viewport.
+  function revealFallback() {
+    document.querySelectorAll('.anim:not(.visible)').forEach(function(el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('visible');
+    });
+  }
+  window.addEventListener('scroll', revealFallback, { passive: true });
+  window.addEventListener('resize', revealFallback, { passive: true });
+  setTimeout(revealFallback, 800);
+
+  // Scroll to top button
+  var scrollBtn = document.getElementById('scrollTop');
+  if (scrollBtn) {
+    window.addEventListener('scroll', function() {
+      scrollBtn.classList.toggle('show', window.scrollY > 400);
+    }, { passive: true });
+  }
+
+  // Pricing toggle. Yearly is the default — best-value framing for the
+  // featured Pro card.
+  var monthlyPrices = ['$0', '$4.99'];
+  var yearlyPrices = ['$0', '$29.99'];
+  var monthlyPeriods = ['forever', '/month'];
+  var yearlyPeriods = ['forever', '/year'];
+  function setPricing(mode) {
+    var cards = document.querySelectorAll('.price-card');
+    var prices = mode === 'yearly' ? yearlyPrices : monthlyPrices;
+    var periods = mode === 'yearly' ? yearlyPeriods : monthlyPeriods;
+    cards.forEach(function(card, i) {
+      var amt = card.querySelector('.price-amount');
+      var per = card.querySelector('.price-period');
+      if (amt) amt.textContent = prices[i];
+      if (per) per.textContent = periods[i];
+    });
+    // The 7-day free trial exists on the ANNUAL plan only (terms 9.1/9.3),
+    // so the badge and feature line must not show while Monthly is selected.
+    var trialBadge = document.getElementById('proTrialBadge');
+    var trialLine = document.getElementById('proTrialLine');
+    if (trialBadge) trialBadge.style.display = mode === 'yearly' ? '' : 'none';
+    if (trialLine) trialLine.textContent = mode === 'yearly' ? '7-day trial for eligible new subscribers' : 'Cancel anytime';
+    ['Monthly', 'Yearly'].forEach(function (label) {
+      var button = document.getElementById('toggle' + label);
+      var active = mode === label.toLowerCase();
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const register = window.studioScreens;
+  if (!register) return;
+  register({targets:'.shot-wrap img'});
+  const shots = [...document.querySelectorAll('.fd-shot > img')];
+  register({targets:shots, items:() => shots.map(img => ({img, title:img.nextElementSibling.textContent.trim()}))});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "sampleRate": 44100,
+  "tracks": {
+    "music_hall": {
+      "file": "music_hall.m4a",
+      "samples": 6086592,
+      "loop": true,
+      "sfxMode": "percussive",
+      "title": "Wick\u2019s Workshop",
+      "durationSeconds": 138.01795918367347
+    },
+    "music_keep": {
+      "file": "music_keep.m4a",
+      "samples": 6245312,
+      "loop": true,
+      "sfxMode": "percussive",
+      "title": "Keep the Warm In",
+      "durationSeconds": 141.61705215419502
+    },
+    "music_keep_alt": {
+      "file": "music_keep_alt.m4a",
+      "samples": 6196160,
+      "loop": true,
+      "sfxMode": "percussive",
+      "title": "Brass and Brave Ideas",
+      "durationSeconds": 140.50249433106575
+    },
+    "music_boss": {
+      "file": "music_boss.m4a",
+      "samples": 6218688,
+      "loop": true,
+      "sfxMode": "percussive",
+      "title": "At the Cavern Gates",
+      "durationSeconds": 141.01333333333332
+    },
+    "sting_win": {
+      "file": "sting_win.m4a",
+      "samples": 1189824,
+      "loop": false,
+      "sfxMode": "percussive",
+      "title": "Warmth Won Back",
+      "durationSeconds": 26.98013605442177
+    },
+    "sting_lose": {
+      "file": "sting_lose.m4a",
+      "samples": 1247168,
+      "loop": false,
+      "sfxMode": "percussive",
+      "title": "An Ember Remains",
+      "durationSeconds": 28.28045351473923
+    }
+  }
+}

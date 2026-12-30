@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy — Hoardling 3D</title>
+<meta name="description" content="What Hoardling 3D stores, what leaves your device, and what we never collect.">
+<link rel="canonical" href="https://hypersage.ai/hoardling3d/privacy.html">
+<meta property="og:title" content="Privacy — Hoardling 3D">
+<meta property="og:description" content="What Hoardling 3D stores, what leaves your device, and what we never collect.">
+<meta property="og:url" content="https://hypersage.ai/hoardling3d/privacy.html">
+<meta property="og:type" content="article">
+
+<meta property="og:image" content="https://hypersage.ai/hoardling3d/og-image.png?v=20260818a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hypersage.ai/hoardling3d/og-image.png?v=20260818a">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#17100e">
+<link rel="icon" type="image/png" sizes="192x192" href="art/icon-192.png">
+<link rel="stylesheet" href="legal.css?v=20261212b">
+  <link rel="stylesheet" href="/assets/reading.css?v=20261212a">
+</head>
+<body>
+  <a class="reading-skip" href="#main">Skip to content</a>
+<header class="site"><span class="mark"></span><a class="brand" href="./">Hoardling 3D</a></header>
+<main class="wrap" id="main" tabindex="-1">
+<h1>Privacy</h1>
+<p class="updated">Last updated 13 September 2026</p>
+
+<div class="card">
+<h2 style="margin-top:0">The short version</h2>
+<p>Hoardling 3D has <strong>no accounts, no sign-up form, and no name or email to give us</strong>.
+Your progress is stored on your device, not on our servers. We run <strong>no analytics, no
+advertising, and no third-party trackers</strong>. Hoardling 3D has <strong>no leaderboard</strong>,
+so nothing about your play leaves your device.</p>
+</div>
+
+<h2>What this build is</h2>
+<p>Hoardling 3D is an experimental, in-progress fork of <a
+href="https://hypersage.ai/hoardling/">Hoardling</a> that swaps the finished game's painted 2D
+scene for a real-time 3D one. It forked from an earlier version, so it has three keeps, seven machines and
+eight kinds of raider, and no Duels or Your Cavern, and it's rougher than the main build by design (see the game's own <a
+href="https://hypersage.ai/hoardling/">page</a> for the version we consider finished). Everything
+below applies to this 3D build specifically.</p>
+
+<h2>What stays on your device</h2>
+<p>Everything about your run of the game — campaign stars, your best Daily Siege wave, which Forge
+upgrades you've bought, which trial badges you've earned, which raiders you've met, and your sound
+preference — is written to your browser's local storage. Deleting the site's data (or uninstalling
+the app if you added it to your Home Screen) deletes it. There is no server copy and no backup, so
+<strong>we cannot restore your progress</strong> if you clear your browser or switch devices.</p>
+
+<h2>No leaderboard</h2>
+<p>Hoardling 3D has <strong>no leaderboard</strong> and makes no connection to one: it creates no
+session, and sends no score or any other detail of your play anywhere.</p>
+<p><strong>Before 13 September 2026 it did.</strong> Opening the game issued your browser an
+anonymous session from our database provider, Supabase (no email, password or personal detail),
+and Daily Siege runs were posted automatically to a public board of this build's own, under a
+generated <code>WICK-XXXX</code> name. That has stopped. A session created then may still be in your
+browser's storage (clear this site's data to remove it). Hoardling 3D no longer uses it; the main <a
+href="https://hypersage.ai/hoardling/">Hoardling</a> game, which shares storage with this page
+because both are served from hypersage.ai, uses it only if you tell that game to post your
+scores.</p>
+<p>Hoardling 3D and the main Hoardling game share your sound setting if you play both in the same
+browser. Your campaign progress is kept completely separate: playing one never touches your saved
+stars or Daily best in the other.</p>
+
+<h2>What we never collect</h2>
+<ul>
+  <li>No name, email address, or phone number — there is no sign-up anywhere in the app.</li>
+  <li>No advertising identifiers, no ad SDK, no cross-app or cross-site tracking.</li>
+  <li>No analytics or crash-reporting service is loaded by this build.</li>
+  <li>No camera, microphone, contacts, or location access is requested — Hoardling 3D is a
+  WebGL game with touch/tap controls only.</li>
+</ul>
+
+<h2>What we can't remove</h2>
+<p>A Daily Siege score posted by this build before 13 September 2026 is a row on a public
+leaderboard, tagged only with its generated <code>WICK-XXXX</code> name and a wave number, not your
+device, browser, or IP address. Because the tag carries nothing that identifies you, there is
+currently no way for us to find and delete one score out of the board on request; the whole board
+can be reset. If that changes, this page will say so on the day it ships.</p>
+
+<h2>Purchases and ads</h2>
+<p>Hoardling 3D has no in-app purchases, no subscriptions, and no advertising in this build. If
+that ever changes, this page and the app's own screens will be updated on the same day, before the
+change ships.</p>
+
+<h2>Children</h2>
+<p>Hoardling 3D uses the main game's characters and tone, built to a kid-safe standard
+(target age 9+): comic dark-fantasy, no blood or gore, and raider "defeats" play as slapstick, not
+violence. The app collects no personal information from anyone, of any age, and has no chat, no
+messaging, no leaderboard, and no way for one player to contact another.</p>
+
+<h2>Changes</h2>
+<p>If what the app does changes, this page changes on the same day. The date at the top is the
+honest one.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:support@hypersage.ai">support@hypersage.ai</a></p>
+</main>
+<footer class="site">
+  <span>© 2026 HyperSage AI Labs LLC</span>
+  <a href="./">Hoardling 3D</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="terms.html">Terms</a>
+  <a href="support.html">Support</a>
+  <a href="https://hypersage.ai/">HyperSage</a>
+</footer>
+</body>
+</html>

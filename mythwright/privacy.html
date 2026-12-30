@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0E0B06">
+  <title>Privacy Policy — Mythwright</title>
+  <meta name="description" content="Privacy Policy for the Mythwright card game.">
+  <link rel="canonical" href="https://hypersage.ai/mythwright/privacy.html">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy Policy — Mythwright">
+  <meta property="og:description" content="Privacy Policy for the Mythwright card game.">
+  <meta property="og:url" content="https://hypersage.ai/mythwright/privacy.html">
+  <meta property="og:site_name" content="Mythwright">
+  <meta property="og:image" content="https://hypersage.ai/mythwright/og-image.png?v=20260919a">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hypersage.ai/mythwright/og-image.png?v=20260919a">
+  <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --bg:#0E0B06; --fg:#F3E9D2; --muted:#C4B189; --gold:#F6CE6A; --border:rgba(224,179,76,0.16); }
+    html { background: var(--bg); color-scheme: dark; scroll-behavior: smooth; }
+    body { font-family:'Inter',-apple-system,system-ui,sans-serif; background:var(--bg); color:var(--fg); line-height:1.7; -webkit-font-smoothing:antialiased; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+    .top { display:flex; align-items:center; gap:12px; margin-bottom: 40px; }
+    .top img { width:36px; height:36px; border-radius:9px; }
+    .top a { font-family:'Cinzel',serif; font-weight:700; color:var(--fg); text-decoration:none; font-size:1.2rem; }
+    h1 { font-family:'Cinzel',serif; font-size:2.1rem; line-height:1.2; margin-bottom:8px; color:var(--gold); }
+    .updated { color:#8A7A56; font-size:.9rem; margin-bottom:34px; }
+    h2 { font-family:'Cinzel',serif; font-size:1.3rem; line-height:1.3; margin:32px 0 12px; color:var(--fg); }
+    p, li { color:var(--muted); margin-bottom:14px; }
+    ul { padding-left: 22px; }
+    a { color: var(--gold); }
+    .back { display:inline-block; margin-top:40px; color:var(--gold); text-decoration:none; font-weight:600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top"><img src="app-icon-192.png?v=20261211b" alt="Mythwright"><a href="index.html">Mythwright</a></div>
+    <h1>Privacy Policy</h1>
+    <div class="updated">Last updated: September 19, 2026</div>
+
+    <p>Mythwright ("the app", "we", "us") is a collectible card game. We believe games should be fun without harvesting your life. This policy explains what the Mythwright iOS app does and does not collect.</p>
+
+    <h2>Information we collect</h2>
+    <p>Mythwright is designed to be played with as little personal data as possible.</p>
+    <ul>
+      <li><strong>Account</strong> — you sign in with Apple or Google to play. We receive the opaque user identifier from the provider and, where the provider passes it to us, your <strong>email address</strong>; your account is identified by that email and a user ID.</li>
+      <li><strong>Gameplay data</strong> — your collection, decks, progress, and match results are stored to run the game. Matches are played against our servers, and your collection and progress are stored there under your account so they follow you to another device.</li>
+      <li><strong>AI Card Forge prompts</strong> — text you enter to generate a card is sent to <strong>OpenAI</strong>, which moderates it and then writes and paints the card. It is not used to identify you. See "Third-party services" below.</li>
+      <li><strong>Diagnostics</strong> — when a request to our servers fails, our error-reporting service can record the stack trace and a request ID so we can fix it. This contains no card content or personal identifiers.</li>
+    </ul>
+    <p>We do <strong>not</strong> collect your name, contacts, precise location, or browsing history.</p>
+
+    <h2>How we use information</h2>
+    <ul>
+      <li>To run matches, save your collection, and sync progress across your devices.</li>
+      <li>To generate cards you request through the AI Card Forge.</li>
+      <li>To diagnose crashes and improve balance and performance.</li>
+    </ul>
+
+    <h2>Third-party services</h2>
+    <ul>
+      <li><strong>Apple</strong>: the App Store and Sign in with Apple. <a href="https://www.apple.com/legal/privacy/" rel="noopener">apple.com/legal/privacy</a></li>
+      <li><strong>Google</strong>: Sign in with Google, only if you choose it. <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a></li>
+      <li><strong>OpenAI</strong>: receives the text you type into the AI Card Forge — first to check it against OpenAI's content-moderation endpoint, then to write the card's stats and ability, then to paint its art. <a href="https://openai.com/policies/privacy-policy" rel="noopener">openai.com/policies/privacy-policy</a></li>
+      <li><strong>Fly.io</strong>: hosts our backend and the database holding your account, collection and progress. <a href="https://fly.io/legal/privacy-policy" rel="noopener">fly.io/legal/privacy-policy</a></li>
+      <li><strong>Sentry</strong>: server-side error reporting, when enabled. A report carries the stack trace and the request's ID. <a href="https://sentry.io/privacy/" rel="noopener">sentry.io/privacy</a></li>
+    </ul>
+    <p>These providers process data only to deliver their function and under their own terms.</p>
+
+    <h2>Data sharing</h2>
+    <p>We do not sell your data. We do not share personal information with advertisers.</p>
+
+    <h2>Children's privacy</h2>
+    <p>Mythwright is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
+
+    <h2>Your choices</h2>
+    <p>Mythwright needs an internet connection to play — matches, the campaign, practice games, and the Card Forge all run against our servers. You can reset your local collection from within the app, delete your account and the data stored under it from within the app, or request deletion of any server-synced data by contacting us.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy? Email <a href="mailto:support@hypersage.ai">support@hypersage.ai</a>.</p>
+
+    <a class="back" href="index.html">← Back to Mythwright</a>
+  </div>
+</body>
+</html>

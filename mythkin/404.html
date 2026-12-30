@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Not found — Mythkin</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="192x192" href="/mythkin/app-icon-192.png?v=20261211b">
+<meta name="theme-color" content="#FBF5E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111121" media="(prefers-color-scheme: dark)">
+
+<script>
+(function(){try{var t=localStorage.getItem('mythkin.theme');
+if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+<link rel="stylesheet" href="/mythkin/style.css?v=20261212d">
+<link rel="stylesheet" href="/mythkin/edition.css?v=20261227a">
+<link rel="stylesheet" href="/mythkin/reading.css?v=20261227a">
+<noscript><style>.reading #themepick { display: none }</style></noscript>
+</head>
+<body class="reading reading-404">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/mythkin/">
+    <img src="/mythkin/app-icon-192.png?v=20261211b" width="256" height="256" alt=""><span>Mythkin</span></a>
+  <nav aria-label="Pages">
+    <a href="/mythkin/safety.html">Safety</a>
+    <a href="/mythkin/privacy.html">Privacy</a>
+    <a href="/mythkin/terms.html">Terms</a>
+    <a href="/mythkin/support.html">Support</a>
+  </nav>
+  <div class="themepick" id="themepick" role="group" aria-label="Color theme">
+    <button type="button" data-theme-set="system" aria-pressed="true">Auto</button>
+    <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+    <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap reading-layout">
+<div class="doc-intro">
+<p class="doc-label"><a href="/mythkin/">Mythkin</a> <span aria-hidden="true">✦</span> Error 404</p>
+<h1>That page isn't here.</h1>
+  <p class="lede">The link may be old, or the page may have moved. Try one of
+  these instead.</p>
+  <ul class="plain">
+    <li><a href="/mythkin/">Return to Mythkin</a></li>
+    <li><a href="/mythkin/safety.html">Safety and crisis protocol</a></li>
+    <li><a href="/mythkin/privacy.html">Privacy policy</a></li>
+    <li><a href="/mythkin/terms.html">Terms</a></li>
+    <li><a href="/mythkin/support.html">Support</a></li>
+  </ul>
+</div>
+</div></main>
+<script>
+(function(){
+  var r=document.documentElement;
+  function paint(v){
+    var bs=document.querySelectorAll('#themepick button');
+    for(var i=0;i<bs.length;i++)
+      bs[i].setAttribute('aria-pressed',String(bs[i].dataset.themeSet===v));
+  }
+  var cur=null; try{cur=localStorage.getItem('mythkin.theme')}catch(e){}
+  paint(cur==='light'||cur==='dark'?cur:'system');
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest?ev.target.closest('#themepick button'):null;
+    if(!b)return;
+    var v=b.dataset.themeSet;
+    /* System REMOVES the key rather than storing a third value, so the page
+       goes back to following the OS — including when it flips at sunset. */
+    if(v==='system'){delete r.dataset.theme;
+      try{localStorage.removeItem('mythkin.theme')}catch(e){}}
+    else {r.dataset.theme=v;
+      try{localStorage.setItem('mythkin.theme',v)}catch(e){}}
+    paint(v);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-itunes-app" content="app-id=6797693737">
+
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FBF4EF">
+  <title>Rowan — Symptom diary and visit planner for iPhone</title>
+  <meta name="description" content="Use Rowan’s free iPhone diary to track symptoms and medications, spot patterns and bring a clear summary to your next appointment.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://hypersage.ai/rowan/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rowan — Your symptoms, in your words">
+  <meta property="og:description" content="Use Rowan’s free iPhone diary to track symptoms and medications, spot patterns and bring a clear summary to your next appointment.">
+  <meta property="og:url" content="https://hypersage.ai/rowan/">
+  <meta property="og:site_name" content="Rowan">
+  <meta property="og:image" content="https://hypersage.ai/rowan/og-image.png?v=20261213b">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rowan — Your symptoms, in your words">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rowan — Your symptoms, in your words">
+  <meta name="twitter:description" content="Use Rowan’s free iPhone diary to track symptoms and medications, spot patterns and bring a clear summary to your next appointment.">
+  <meta name="twitter:image" content="https://hypersage.ai/rowan/og-image.png?v=20261213b">
+  <meta name="twitter:image:alt" content="Rowan — Your symptoms, in your words">
+
+  <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
+  <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* Palette re-keyed directly from rowan-app/tokens.json (light scheme). */
+    :root {
+      --bg: #FBF4EF;
+      --surface: #FFFFFF;
+      --card-soft: #EEE9FB;    /* tintSoft */
+      --fg: #3B2D4F;           /* text */
+      --muted-fg: #6E5E7C;     /* textDim */
+        --tertiary-fg: #726180;
+      --primary: #6F5BC5;      /* tint */
+      --primary-dark: #5B49A8; /* tintInk — AA on light fills */
+      --accent: #F2775E;       /* accent — DECORATIVE ONLY (borders, glows) */
+        --accent-ink: #BE4530;
+      --good: #2E9E77;
+      --good-ink: #1B6B4E;
+      --emergency: #B23A28;
+      --border: rgba(59,45,79,0.10);
+      --border-strong: rgba(59,45,79,0.18);
+      --primary-glow: rgba(111,91,197,0.14);
+      --accent-glow: rgba(242,119,94,0.16);
+      --radius: 0.875rem;
+      --radius-lg: 1.375rem;
+    }
+
+    html { scroll-behavior: smooth; color-scheme: only light; background: var(--bg); }
+    section[id] { scroll-margin-top: 88px; }
+
+    body {
+      /* Matches the app's type stack: serif display over a system body face. */
+      font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, .display { font-family: ui-serif, 'New York', Charter, Georgia, 'Times New Roman', serif; }
+    h1, h2, h3 { text-wrap: balance; }
+    a { color: var(--primary-dark); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--primary); }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+    /* ===== NAV ===== */
+    nav.site {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(251,244,239,0.84);
+      backdrop-filter: saturate(160%) blur(16px);
+      -webkit-backdrop-filter: saturate(160%) blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav.site .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+    nav.site .brand {
+      display: flex; align-items: center; gap: 12px;
+      font-family: ui-serif, 'New York', Charter, Georgia, serif;
+      font-weight: 700; color: var(--fg); font-size: 1.2rem; letter-spacing: -0.01em;
+    }
+    nav.site .brand img { width: 36px; height: 36px; border-radius: 10px; }
+    nav.site .links { display: flex; gap: 20px; font-size: 0.95rem; flex-wrap: nowrap; white-space: nowrap; }
+    nav.site .links a { color: var(--muted-fg); font-weight: 600; }
+    nav.site .links a:hover { color: var(--primary); }
+    .btn-nav {
+      display: inline-flex; align-items: center;
+      padding: 9px 18px; min-height: 44px;
+      font-size: 0.9rem; font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-glow);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      transition: background .2s, border-color .2s, transform .15s;
+      white-space: nowrap;
+    }
+    .btn-nav:hover { background: var(--card-soft); border-color: var(--primary); color: var(--primary-dark); transform: translateY(-1px); }
+    @media (max-width: 380px) { .btn-nav { display: none; } }
+
+    .mobile-menu { display: none; position: relative; }
+    .mobile-menu > summary {
+      list-style: none; cursor: pointer; padding: 6px 10px;
+      border: 1px solid var(--border); border-radius: 10px;
+      color: var(--primary-dark); font-weight: 800; font-size: 1.1rem; line-height: 1.3;
+      min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .mobile-menu > summary::-webkit-details-marker { display: none; }
+    .mobile-menu[open] > summary { background: var(--card-soft); }
+    .mobile-links {
+      position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+      display: flex; flex-direction: column; gap: 2px; width: max-content; min-width: 200px; max-width: calc(100vw - 44px);
+      max-width: 100cqi; overflow-wrap: anywhere;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 8px; box-shadow: 0 16px 40px rgba(59,45,79,0.14);
+      max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
+    }
+    .mobile-links a { color: var(--fg); font-weight: 600; padding: 10px 12px; border-radius: 8px; }
+    .mobile-links a:hover { background: var(--card-soft); color: var(--primary-dark); }
+    @media (max-width: 860px) { nav.site .links { display: none; } nav.site .btn-nav { margin-left: auto; } .mobile-menu { display: block; } }
+
+    /* ===== SECTION ===== */
+    section { position: relative; }
+    .section-block { padding: 72px 0; }
+    .section-block.tight { padding: 52px 0; }
+    .section-eyebrow { font-size: 0.76rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--primary-dark); margin-bottom: 14px; }
+    .section-block h2 { font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .section-block h2 em { font-style: normal; color: var(--primary); }
+    .section-block .lede { color: var(--muted-fg); font-size: 1.08rem; max-width: 645px; margin-bottom: 44px; }
+    /* ===== LIGHT / DARK PREVIEW TOGGLE ===== */
+    #screens { transition: background .45s ease; }
+    .theme-toggle { display: inline-flex; position: relative; padding: 4px; margin: 2px auto 42px; background: var(--card-soft); border: 1px solid var(--border); border-radius: 999px; -webkit-tap-highlight-color: transparent; }
+    /* min-height 44px: the button measured ~41px, under the 44×44 minimum
+       target. The .thumb is pinned to the track's insets, so it grows with it. */
+    .theme-toggle button { flex: 1 0 auto; min-width: 108px; min-height: 44px; appearance: none; -webkit-appearance: none; border: 0; background: transparent; cursor: pointer; font: inherit; font-weight: 700; font-size: 0.86rem; color: var(--muted-fg); padding: 9px 18px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; position: relative; z-index: 1; transition: color .25s ease; }
+    .theme-toggle button svg { width: 16px; height: 16px; flex: none; }
+    .theme-toggle button[aria-pressed="true"] { color: #fff; }
+    .theme-toggle button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    .theme-toggle .thumb { position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--primary); box-shadow: 0 6px 16px rgba(111,91,197,0.35); z-index: 0; transition: transform .3s cubic-bezier(.34,1.06,.42,1); }
+    .theme-toggle.is-dark .thumb { transform: translateX(100%); }
+    #screens.theme-dark { background: #191327 !important; }
+    #screens.theme-dark .section-eyebrow { color: #A78BFA; }
+    #screens.theme-dark h2 { color: #F4EFFC; }
+    #screens.theme-dark h2 em { color: #EFA48B; }
+    #screens.theme-dark .lede { color: #B4A8C8; }
+    #screens.theme-dark .screen-label { color: #A093B4; }
+    #screens.theme-dark .screen-label strong { color: #CFC3E2; }
+    #screens.theme-dark .screen-frame { border-color: rgba(255,255,255,0.10); box-shadow: 0 18px 50px rgba(0,0,0,0.5); }
+    #screens.theme-dark .theme-toggle { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.14); }
+    #screens.theme-dark .theme-toggle button { color: #B4A8C8; }
+    #screens.theme-dark .theme-toggle button[aria-pressed="true"] { color: #fff; }
+    #screens.theme-dark .theme-toggle .thumb { background: #7A63D6; box-shadow: 0 6px 16px rgba(0,0,0,0.45); }
+    @media (prefers-reduced-motion: reduce) { .theme-toggle .thumb, #screens { transition: none; } }
+    /* ===== FAQ ===== */
+    .faq-list { max-width: 720px; margin: 0 auto; }
+    details.faq { padding: 18px 0; border-bottom: 1px solid var(--border); }
+    /* min-height 44px: the summary is the whole disclosure control and was only
+       about 27px tall — under the 44×44 minimum target. */
+    details.faq summary {
+      font-weight: 700; font-size: 1.05rem; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-right: 8px; color: var(--fg);
+      min-height: 44px; text-wrap: balance;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: '+'; color: var(--primary-dark); font-weight: 400; font-size: 1.4rem; transition: transform .2s; }
+    details.faq[open] summary::after { transform: rotate(45deg); }
+    details.faq p { margin-top: 12px; color: var(--muted-fg); font-size: 0.98rem; line-height: 1.7; }
+    /* The whole row reacts to a tap, not only the words. */
+    details.faq summary { position: relative; }
+    details.faq summary::before { content: ''; position: absolute; inset: -18px 0; }
+    details.faq[open] summary::before { bottom: 0; }
+
+    /* ===== DISCLAIMER ===== */
+    .disclaimer { padding: 36px 0 8px; }
+    .disclaimer p { max-width: 840px; margin: 0 auto; text-align: center; color: var(--muted-fg); font-size: 0.86rem; line-height: 1.6; }
+
+    /* ===== FOOTER ===== */
+    footer.site { padding: 40px 24px 60px; text-align: center; color: var(--muted-fg); font-size: 0.9rem; }
+    footer.site .links { margin-bottom: 12px; }
+    footer.site .links a { color: var(--muted-fg); margin: 0 14px; font-weight: 600; }
+    footer.site .links a:hover { color: var(--primary); }
+    footer.site .copyright { margin-top: 10px; }
+
+    /* ===== A11Y ===== */
+    /* Skip link: off-screen until focused, then a real, visible target above
+       the sticky nav so a keyboard user can jump the whole nav block. */
+    .skip-link {
+      position: absolute; left: 12px; top: 0; transform: translateY(calc(-100% - 44px)); z-index: 100;
+      display: inline-flex; align-items: center; min-height: 44px;
+      padding: 10px 18px; border-radius: var(--radius);
+      background: var(--surface); color: var(--primary-dark);
+      border: 1px solid var(--border-strong); font-weight: 700;
+      box-shadow: 0 10px 30px rgba(59,45,79,0.16);
+      transition: transform .15s ease;
+    }
+    .skip-link:focus { transform: translateY(12px); }
+    a:focus-visible, summary:focus-visible, .btn-warm:focus-visible, .btn-outline:focus-visible {
+      outline: 3px solid var(--primary-dark); outline-offset: 3px; border-radius: 6px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .btn-warm:hover, .feature-card:hover, .screen-card:hover .screen-frame { transform: none !important; }
+    }
+    .screen-frame img { border-radius: 22px; }
+    .screen-label { margin-top: 18px; font-size: .87rem; }
+    .screen-label strong { font-family: ui-serif, Georgia, serif; font-size: 1.2rem; font-weight: 600; color: var(--fg); margin-bottom: 5px; }
+    .screen-zoom { display: block; padding: 0; width: 100%; border: 0; background: transparent; cursor: zoom-in; border-radius: 22px; }
+    .screen-zoom:focus-visible { outline: 3px solid var(--primary-dark); outline-offset: -4px; }
+    [hidden] { display: none !important; }
+    .theme-toggle { margin-bottom: 36px; }
+    #screens.theme-dark .screens-help { color: #c6b7d5; }
+    #screens.theme-dark .screen-frame { outline-color: #68527b; }
+    .gallery-viewer {
+      margin: auto; padding: 0 14px 14px; width: min(490px, calc(100vw - 24px));
+      max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px);
+      border: 1px solid #c9b9d5; border-radius: 24px; background: #fbf4ef;
+      color: var(--fg); box-shadow: 0 30px 100px #19132770; overflow: auto;
+      overscroll-behavior: contain; container: viewer / inline-size;
+    }
+    .gallery-viewer::backdrop { background: #251c35cc; backdrop-filter: blur(5px); }
+    .viewer-bar {
+      position: sticky; top: 0; z-index: 1; display: flex; align-items: center;
+      gap: 7px; padding: 12px 0; background: #fbf4ef;
+    }
+    .viewer-info { display: flex; flex-direction: column; justify-content: center; flex: 1; min-width: 0; line-height: 1.25; }
+    .viewer-info h2 { font-size: 1.2rem; font-weight: 600; line-height: 1.2; text-wrap: wrap; overflow-wrap: anywhere; }
+    .viewer-position { color: var(--muted-fg); font-size: .8rem; font-variant-numeric: tabular-nums; }
+    .viewer-bar button {
+      display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+      color: var(--primary-dark); background: #fff; border: 1px solid var(--border-strong);
+      border-radius: 50%; cursor: pointer;
+    }
+    .viewer-bar svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .viewer-bar .viewer-close { background: var(--card-soft); margin-left: 5px; }
+    .viewer-bar button:hover { color: #fff; background: var(--primary-dark); }
+    .viewer-bar button:focus-visible { outline: 3px solid var(--primary-dark); outline-offset: 2px; }
+    .viewer-image, .screen-zoom, .screens-grid .screen-frame { position: relative; }
+    .outgoing { position: absolute; inset: 0; pointer-events: none; }
+    .viewer-image { touch-action: pan-y pinch-zoom; }
+    .viewer-image img { display: block; width: auto; height: auto; max-width: 100%; max-height: max(660px, calc(100dvh - 160px)); margin: auto; border-radius: 16px; }
+    .gallery-viewer figcaption, .viewer-notice { font-size: .8rem; color: var(--muted-fg); text-align: center; margin-top: 10px; }
+    .viewer-notice:empty { display: none; }
+    .viewer-notice:not(:empty) { position: sticky; bottom: 0; padding: 6px; background: #fbf4ef; }
+    @container viewer (max-width: 21rem) { .viewer-info h2 { font-size: 1rem; } }
+    @container viewer (max-width: 18rem) { .viewer-info { min-height: 3.4rem; } }
+    @container viewer (max-width: 14rem) {
+      .viewer-info { min-height: 2.9rem; }
+      .viewer-info h2 { font-size: .78rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .outgoing { display: none !important; } }
+    /* A morning diary and a visit at dusk. Both scenes ship in Rowan. */
+    img { max-width: 100%; }
+    nav.site { background: #fbf4effa; }
+    footer.site .links { display: flex; justify-content: center; flex-wrap: wrap; }
+    footer.site .links a { display: inline-flex; align-items: center; min-height: 44px; }
+    main, footer.site { overflow-wrap: anywhere; }
+    .container { max-width: 1180px; padding-inline: clamp(20px,4vw,42px); }
+    .hero {
+      background: linear-gradient(90deg,#fff8f1 0%,#fff8f1ee 22%,#fff8f1bb 41%,#fff8f114 70%),
+        url("art/meadow.jpg") 70% center / cover no-repeat;
+      overflow: clip;
+    }
+    .hero-layout, .spotlight { display: grid; grid-template-columns: 1.06fr 1fr; align-items: center; gap: 6%; }
+    .hero-layout { padding-block: clamp(44px,5vw,78px); }
+    .hero-text { z-index: 2; }
+    .hero h1 {
+      font-size: clamp(3.3rem,4.73vw,4.4rem); font-weight: 600; line-height: 1.04;
+      letter-spacing: -.031em; margin: 18px 0 22px;
+    }
+    .hero h1 em, .section-block h2 em { color: var(--primary-dark); font-style: italic; }
+    .hero h1 em { display: block; }
+    .hero .lede { font-size: clamp(1.08rem,1.47vw,1.27rem); line-height: 1.55; max-width: 27em; color: #4c3c5b; }
+    .hero-buttons { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px 26px; margin-top: 30px; }
+    .hero-download { display: grid; justify-items: center; gap: 6px; }
+    .download { display: inline-block; border-radius: 10px; }
+    .download img { display: block; width: 166px; height: auto; }
+    .tour {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 55px;
+      font-size: 1rem; font-weight: 650; line-height: 1.3; color: #503f88;
+    }
+    .tour:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .tour span { font-size: 1.28em; }
+    .hero-note { color: #5c4e67; font-size: .875rem; line-height: 1.4; text-align: center; }
+    .scene { display: flex; flex-direction: row-reverse; justify-content: center; align-items: flex-end; gap: 10px; margin-inline: -3%; }
+    .scene .phone { flex: none; max-width: 70%; }
+    .phone, .screen-frame {
+      display: block; background: #fff; padding: 6px; border-radius: 34px;
+      box-shadow: 0 2px 5px #2111381e, 0 20px 50px #2c134938;
+    }
+    .phone { width: min(100%,clamp(239px,21vw,294px)); }
+    .phone img, .screen-frame img { display: block; width: 100%; height: auto; border-radius: 28px; }
+    .companion {
+      width: 36%; min-width: 0; height: auto; margin-bottom: 10%;
+      filter: drop-shadow(0 18px 22px #72305b2b); pointer-events: none;
+    }
+    .section-block { padding-block: clamp(60px,7vw,96px); }
+    .section-block h2, .cta-strip h2 {
+      font-size: clamp(2.2rem,4vw,3.5rem); line-height: 1.08; letter-spacing: -.029em; font-weight: 600;
+    }
+    .intro { max-width: 660px; text-align: center; margin: 0 auto; }
+    .section-block .lede { font-size: 1.15rem; line-height: 1.55; color: var(--muted-fg); margin: 0; text-wrap: pretty; }
+    .diary-steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 42px; margin-top: 48px; scroll-margin-top: 94px; }
+    .diary-steps article { text-align: center; }
+    .diary-steps h3 { font-size: clamp(1.35rem,2.1vw,1.7rem); letter-spacing: -.02em; line-height: 1.2; margin: 12px 0; }
+    .diary-steps p { color: var(--muted-fg); line-height: 1.6; max-width: 36ch; margin: 0 auto; }
+    #brief {
+      color: #fffaf6; background: linear-gradient(90deg, #181738 2%,#201a42e6 33%,#2419442b 80%),
+        url("art/twilight.jpg") 67% center / cover no-repeat;
+    }
+    #brief .section-eyebrow, #brief h2 em { color: #ffc4a7; }
+    #brief .visit-copy .lede { color: #fff; font: italic 1.5rem/1.4 ui-serif, Georgia, serif; }
+    .spotlight p { max-width: 52ch; margin: 18px 0; }
+    .visit-copy p { color: #eee9fa; font-size: 1.05rem; }
+    .sample {
+      display: inline-flex; min-height: 52px; align-items: center; padding: 12px 22px; border-radius: 16px;
+      margin: 9px 0; flex-wrap: wrap; gap: 5px 14px; background: #ffbe9d; color: #2f1734; font-weight: 680;
+    }
+    .sample > span { font-size: .85rem; }
+    .sample:hover { color: #2f1734; background: #ffcfb8; }
+    .sample:focus-visible { outline-color: white; }
+    .visit-copy small { display: block; color: #e1d8f5; }
+    .visit-figure { display: grid; place-items: center; }
+    .visit-figure .phone { background: #39365a; box-shadow: 0 0 0 1px #ffffff52,0 14px 52px #0d08297a; }
+    #screens { background: linear-gradient(#fbf5ef,#f4edf6); }
+    .gallery-heading, .gallery-controls, .move { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .gallery-heading { justify-content: space-between; }
+    .gallery-heading h2, .gallery-heading .theme-toggle { margin: 0; }
+    .screens-help { color: var(--muted-fg); font-size: .95rem; margin: 12px 0 0; text-wrap: pretty; }
+    .move { gap: 7px; }
+    .move button {
+      width: 50px; height: 50px; border: 1px solid #9f90bb; font-size: 24px;
+      color: #513d87; background: #fff; border-radius: 50%; cursor: pointer;
+    }
+    .move button:hover:enabled { color: white; background: var(--primary-dark); }
+    .move button:disabled { opacity: .38; cursor: default; }
+    .screens-grid {
+      --gap: clamp(18px, 2vw, 32px); display: flex; gap: var(--gap);
+      padding: 34px 4px 26px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 4px;
+      scrollbar-width: thin; scrollbar-color: #ab98c9 transparent;
+    }
+    .screen-card { flex: 0 0 calc((100% - 3 * var(--gap)) / 4); min-width: 0; text-align: center; scroll-snap-align: start; }
+    .screen-frame { padding: 4px; border-radius: 26px; box-shadow: 0 9px 24px #36235421, 0 0 0 1px #5742641c; }
+    .screen-label { margin-top: 20px; line-height: 1.45; font-size: .91rem; color: var(--muted-fg); }
+    .screen-label strong { display: block; font: 600 1.35rem/1.25 ui-serif, Georgia, serif; color: var(--fg); margin-bottom: 4px; }
+    #screens.theme-dark .screen-frame { background: #48405b; }
+    #screens.theme-dark .screen-label { color: #ccc1df; }
+    #screens.theme-dark .theme-toggle .thumb { background: #644eb4; }
+    #screens.theme-dark :focus-visible { outline-color: #ffdcbd; }
+    #privacy-spotlight .spotlight { grid-template-columns: 1.22fr .88fr; }
+    .privacy-art { display: grid; place-items: center; background: radial-gradient(ellipse closest-side,#fce1ca,#f7e5f380 80%,transparent); }
+    .privacy-art img { width: min(62%,240px); height: auto; }
+    #faq { background: #fffcfa; }
+    #faq .container { max-width: 875px; }
+    .faq-list { margin-top: 32px; }
+    .cta-strip { text-align: center; padding-block: 86px; background: linear-gradient(#fff8f1e8,#fff8f1aa), url('art/meadow.jpg') center 66% / cover; }
+    .cta-strip p { margin: 15px auto 24px; font-size: 1.12rem; max-width: 47ch; text-wrap: balance; }
+    nav.site .container { container: site-header / inline-size; }
+    @container site-header (max-width: 52rem) {
+      nav.site .links { display: none; }
+      nav.site .btn-nav { margin-left: auto; }
+      .mobile-menu { display: block; }
+    }
+    @container site-header (max-width: 18rem) { nav.site .btn-nav { display: none; } }
+    @media (max-width: 1050px) {
+      .screen-card { flex-basis: calc((100% - 2 * var(--gap)) / 3); }
+      .diary-steps { gap: 25px; }
+    }
+    @media (max-width: 900px) {
+      .hero-layout { grid-template-columns: 1.25fr 1fr; gap: 2%; }
+      .companion { margin-bottom: 6%; }
+      .hero h1 { font-size: 3rem; }
+      .hero .section-eyebrow { letter-spacing: .1em; }
+    }
+    @media (max-width: 760px) {
+      .hero {
+        background: linear-gradient(180deg,#fff8f1 0%,#fff8f1 34%,#fff8f1cc 49%,#fff8f100 76%),url("art/meadow.jpg") 72% bottom / auto 65% no-repeat;
+      }
+      .hero-layout, .spotlight, #privacy-spotlight .spotlight { grid-template-columns: 1fr; gap: 32px; }
+      .hero-layout { padding-block: 44px 26px; text-align: center; }
+      .hero h1 { font-size: clamp(2.39rem,9.3vw,3.75rem); margin: 12px 0 16px; }
+      .hero-text { max-width: 570px; margin-inline: auto; }
+      .hero-buttons { justify-content: center; gap: 7px 19px; margin-top: 20px; }
+      .hero .lede { margin: auto; font-size: 1.04rem; }
+      .hero-note { font-size: .82rem; }
+      .hero-text .lede { text-wrap: balance; }
+      .scene { width: min(100%,410px); margin-inline: auto; gap: 6px; }
+      .scene .phone { width: min(66%,247px); }
+      .companion { align-self: center; margin-bottom: 30%; }
+      .diary-steps { grid-template-columns: 1fr; gap: 32px; margin-top: 36px; }
+      .diary-steps article { text-align: left; display: grid; grid-template-columns: 54px 1fr; gap: 5px 15px; }
+      .diary-steps h3 { margin: 0; align-self: center; }
+      .diary-steps img { grid-row: 1 / 3; height: auto; }
+      .diary-steps p { max-width: none; }
+      .screen-card { flex-basis: calc((100% - var(--gap)) / 2); }
+      #brief {
+        background: linear-gradient(180deg,#181738 0%,#181738 41%,#201a42ed 53%,#24194430 87%), url("art/twilight.jpg") 77% bottom / auto 61% no-repeat, #181738;
+      }
+      .privacy-art { display: none; }
+      .cta-strip { padding-block: 62px; }
+    }
+    @media (max-width: 530px) {
+      .screen-card { flex-basis: 78%; scroll-snap-align: center; }
+      .gallery-controls { width: 100%; justify-content: space-between; gap: 8px; }
+      .gallery-controls .theme-toggle button { min-width: 0; padding-inline: 10px; gap: 5px; }
+      .gallery-controls .move button { width: 44px; height: 44px; }
+      .hero-buttons .download img { width: 143px; }
+      .hero-buttons .tour { min-height: 48px; font-size: .94rem; }
+    }
+    @media (max-width: 360px) {
+      .hero-layout { padding-top: 32px; }
+      .gallery-controls .theme-toggle svg { display: none; }
+      .hero h1 { font-size: 1.98rem; }
+    }
+    @media (max-width: 600px), (max-height: 520px) {
+      .viewer-image img { max-width: min(100%, 360px); }
+    }
+    @media (max-height: 420px) {
+      .viewer-info { min-height: 0; }
+      .viewer-bar { padding-block: 7px; }
+    }
+
+  </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Rowan",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "iOS",
+  "description": "Use Rowan’s free iPhone diary to track symptoms and medications, spot patterns and bring a clear summary to your next appointment.",
+  "url": "https://hypersage.ai/rowan/",
+  "installUrl": "https://apps.apple.com/app/id6797693737",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "HyperSage AI Labs LLC"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who is Rowan for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rowan is for adults 18 and over who want to keep track of symptoms, medications and questions between appointments. It runs on iPhone with iOS 16.2 or later."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The diary, trends, medication reminders, visit briefs and exports are free. Optional AI chat includes five free messages a day. Rowan Plus offers a more capable model and lifts the daily chat limit. You can see current prices before subscribing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I get the report to my doctor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open You → Visit brief and choose 7, 30 or 90 days. Tap Review & share, then Share PDF. If you see Export PDF instead, tap that. To use a patient portal, choose Save to Files and attach the PDF in the portal. Check the recipient before sending. Rowan never sends your report automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I keep notes out of a report?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you see Review & share, open What’s included and uncheck the sections you want to leave out. This won’t change your diary. Check your questions, highlights and visit purpose for private details before sharing. Photo files stay out of the report."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to use AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Choose Continue without AI during setup to use the diary, visit briefs and reminders. If you enable AI sharing later, you can turn it off again under Settings & privacy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Rowan read my Apple Health data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You decide what to enter in Rowan. There is no Apple Health import or device to pair."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Rowan a medical device?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Rowan is a diary for organizing your own health information. It does not diagnose, treat or recommend medication changes. Chat replies come from AI and can be wrong. Ask a qualified clinician about care decisions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export or delete my data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Look under Settings & privacy to export your record or request deletion. The privacy policy explains how deletion works and which information may be retained."
+      }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/assets/preview.css?v=20261230map">
+<script defer src="/assets/preview.js?v=20261230map"></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav class="site" id="top">
+    <div class="container">
+      <a class="brand" href="#top" aria-label="Rowan — back to top">
+        <img src="app-icon-192.png?v=20261211b" alt="" width="512" height="512">
+        Rowan
+      </a>
+      <div class="links">
+        <a href="#how">How it works</a>
+        <a href="#brief">Visit brief</a>
+        <a href="#screens">Screens</a>
+        <a href="#privacy-spotlight">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <a href="support.html">Support</a>
+      </div>
+      <a href="https://apps.apple.com/app/id6797693737" class="btn-nav" target="_blank" rel="noopener" aria-label="Download Rowan on the App Store">Download</a>
+      <details class="mobile-menu">
+        <summary aria-label="Navigation menu">☰</summary>
+        <div class="mobile-links">
+          <a href="#how">How it works</a>
+          <a href="#brief">Visit brief</a>
+          <a href="#screens">Screens</a>
+          <a href="#boundary">About care</a>
+          <a href="#privacy-spotlight">Privacy</a>
+          <a href="#faq">FAQ</a>
+          <a href="support.html">Support</a>
+          <a href="https://apps.apple.com/app/id6797693737" target="_blank" rel="noopener">Download on the App Store ↗</a>
+        </div>
+      </details>
+    </div>
+  </nav>
+
+  <main id="main" tabindex="-1">
+
+  <section class="hero" aria-labelledby="welcome">
+    <div class="container hero-layout">
+      <div class="hero-text">
+        <p class="section-eyebrow">Symptom diary for iPhone</p>
+        <h1 id="welcome">Your symptoms, <em>in your words.</em></h1>
+        <p class="lede">Log symptoms in a few taps or describe them in optional AI chat. Bring your notes, medications and questions to your next appointment.</p>
+        <div class="hero-buttons">
+          <div class="hero-download">
+            <a class="download" href="https://apps.apple.com/app/id6797693737" target="_blank" rel="noopener"><img src="/badges/download-on-the-app-store.svg" width="168" height="56" alt="Download Rowan on the App Store"></a>
+            <p class="hero-note">Free to download</p>
+          </div>
+          <a href="#screens" class="tour">See inside Rowan <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="scene">
+        <a class="phone" href="shots/v13/home-light.webp" aria-label="Enlarge Rowan’s home screen">
+          <img data-allow-duplicate="true" src="shots/v13/home-light.webp" alt="Today in Rowan with a sample visit to Dr. Reed and the symptom log" width="880" height="1912" fetchpriority="high">
+        </a>
+        <img class="companion" src="art/rowan_welcome-20261212.webp" alt="" width="712" height="800" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section-block" id="how" aria-labelledby="diary">
+    <div class="container">
+      <div class="intro">
+        <div class="section-eyebrow">How it works</div>
+        <h2 id="diary">Start with <em>one detail.</em></h2>
+        <p class="lede">A headache after a short night. A dose you took this morning. A question you want to remember next month.</p>
+      </div>
+      <div class="diary-steps" id="features">
+        <article>
+          <img src="art/v13/headache.svg" width="62" height="62" alt="" loading="lazy">
+          <h3>Log a symptom</h3>
+          <p>Use Quick Log to choose a symptom. Add a rating or a note if you like, and highlight it for your next visit.</p>
+        </article>
+        <article>
+          <img src="art/v13/sleep.svg" width="62" height="62" alt="" loading="lazy">
+          <h3>Look back at patterns</h3>
+          <p>See how often you logged a headache alongside poor sleep. A day you left blank stays blank in the chart.</p>
+        </article>
+        <article>
+          <img src="art/v13/capsule.svg" width="62" height="62" alt="" loading="lazy">
+          <h3>Keep up with doses</h3>
+          <p>Set reminder times for the medications you enter. Record each dose separately, even when the same medication comes up twice a day.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="brief" aria-labelledby="visit">
+    <div class="container spotlight">
+      <div class="visit-copy">
+        <div class="section-eyebrow">The visit brief</div>
+        <h2 id="visit">What did you want <em>to ask?</em></h2>
+        <p class="lede">“Could we review the pattern between short nights and headache days?”</p>
+        <p>Put your first question at the top. Pick 7, 30 or 90 days of diary entries and highlight the moments you want to discuss.</p>
+        <p>Show your doctor the brief on your phone, share it as a PDF or text, or attach the PDF in your patient portal.</p>
+        <a class="sample" href="sample-visit-brief.pdf" target="_blank" rel="noopener">View a sample report <span>PDF <span aria-hidden="true">↗</span></span></a>
+        <small>One page of fictional data. Opens in a new tab.</small>
+      </div>
+      <figure class="visit-figure">
+        <div class="phone"><img data-allow-duplicate="true" src="shots/v13/brief-dark.webp" width="880" height="1912" alt="A sample neurology appointment with Dr. Reed, a question about sleep and two highlighted entries" loading="lazy"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section-block" id="screens" aria-labelledby="look">
+    <div class="container">
+      <div class="gallery-heading">
+        <h2 id="look">Inside <em>Rowan</em></h2>
+        <div class="gallery-controls">
+          <div class="theme-toggle" hidden role="group" aria-label="Preview appearance">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" data-theme="light" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+          Light
+        </button>
+        <button type="button" data-theme="dark" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          Dark
+        </button>
+      </div>
+          <div class="move" hidden>
+            <button type="button" aria-label="Previous screens" aria-controls="screenshots" data-direction="-1">←</button>
+            <button type="button" aria-label="Next screens" aria-controls="screenshots" data-direction="1">→</button>
+          </div>
+        </div>
+      </div>
+      <p class="screens-help" role="status">A look at the next update with fictional diary entries.</p>
+      <div class="screens-grid" id="screenshots" tabindex="0" role="region" aria-label="Rowan app screenshots, scroll horizontally">
+        <div class="screen-card">
+          <div class="screen-frame"><img class="shot-img" src="shots/v13/log-light.webp" data-light="shots/v13/log-light.webp" data-dark="shots/v13/log-dark.webp" alt="Headache selected at 7 out of 10, with Highlight in visit brief turned on" width="880" height="1912" loading="lazy" decoding="async"></div>
+          <div class="screen-label"><strong>Quick log</strong>Record a headache with or without a rating.</div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-frame"><img class="shot-img" src="shots/v13/trends-light.webp" data-light="shots/v13/trends-light.webp" data-dark="shots/v13/trends-dark.webp" alt="Headache ratings on a 30-day chart with blank days for missing ratings" width="880" height="1912" loading="lazy" decoding="async"></div>
+          <div class="screen-label"><strong>Trends</strong>See your entries across 7, 30 or 90 days.</div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-frame"><img class="shot-img" src="shots/v13/reminders-light.webp" data-light="shots/v13/reminders-light.webp" data-dark="shots/v13/reminders-dark.webp" alt="Morning and evening medication reminders with two doses recorded" width="880" height="1912" loading="lazy" decoding="async"></div>
+          <div class="screen-label"><strong>Medications</strong>Review your day, one dose at a time.</div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-frame"><img class="shot-img" src="shots/v13/chat-light.webp" data-light="shots/v13/chat-light.webp" data-dark="shots/v13/chat-dark.webp" alt="An AI chat recording a headache alongside poor sleep" width="880" height="1912" loading="lazy" decoding="async"></div>
+          <div class="screen-label"><strong>Optional AI chat</strong>Describe your day and check the saved entry.</div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-frame"><img class="shot-img" data-allow-duplicate="true" src="shots/v13/brief-light.webp" data-light="shots/v13/brief-light.webp" data-dark="shots/v13/brief-dark.webp" alt="Visit with Dr. Reed on December 18 with a question about sleep and two highlighted diary entries" width="880" height="1912" loading="lazy" decoding="async"></div>
+          <div class="screen-label"><strong>Visit brief</strong>Bring your questions and highlights together.</div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-frame"><img class="shot-img" src="shots/v13/report-light.webp" data-light="shots/v13/report-light.webp" data-dark="shots/v13/report-dark.webp" alt="Report preview with Share PDF, Share text and the optional sections menu" width="880" height="1912" loading="lazy" decoding="async"></div>
+          <div class="screen-label"><strong>Review report</strong>Choose the details you want to share.</div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-frame"><img class="shot-img" data-allow-duplicate="true" src="shots/v13/home-light.webp" data-light="shots/v13/home-light.webp" data-dark="shots/v13/home-dark.webp" alt="Today with one symptom entry and the next appointment" width="880" height="1912" loading="lazy" decoding="async"></div>
+          <div class="screen-label"><strong>Today</strong>Start an entry or check your next visit.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="privacy-spotlight" aria-labelledby="privacy-title">
+    <div class="container spotlight">
+      <div>
+        <div class="section-eyebrow">Your privacy</div>
+        <h2 id="privacy-title">Your diary works <em>without AI.</em></h2>
+        <p class="lede">Log symptoms, track medications, see trends and prepare a visit brief with AI sharing turned off. No account required.</p>
+        <p>If you turn it on, chat sends messages and relevant health details through Rowan’s service to Anthropic, with OpenAI as a fallback. Optional dictation sends audio through the service to OpenAI for transcription.</p>
+        <p>You can review and edit what Rowan remembers, turn off AI sharing or request deletion in Settings. Turning off sharing leaves your saved diary intact.</p>
+        <a class="tour" href="privacy.html">Read the privacy policy <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="privacy-art">
+        <img src="art/rowan_steady-20261212.webp" alt="" loading="lazy" width="398" height="700">
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="faq" aria-labelledby="questions">
+    <div class="container">
+      <div class="section-eyebrow">Common questions</div>
+      <h2 id="questions">Before you get started</h2>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>Who is Rowan for?</summary>
+          <p>Rowan is for adults 18 and over who want to keep track of symptoms, medications and questions between appointments. It runs on iPhone with iOS 16.2 or later.</p>
+        </details>
+        <details class="faq">
+          <summary>How much does it cost?</summary>
+          <p>The diary, trends, medication reminders, visit briefs and exports are free. Optional AI chat includes five free messages a day. Rowan Plus offers a more capable model and lifts the daily chat limit. You can see current prices before subscribing.</p>
+        </details>
+        <details class="faq">
+          <summary>How do I get the report to my doctor?</summary>
+          <p>Open You → Visit brief and choose 7, 30 or 90 days. Tap Review &amp; share, then Share PDF. If you see Export PDF instead, tap that. To use a patient portal, choose Save to Files and attach the PDF in the portal. Check the recipient before sending. Rowan never sends your report automatically.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I keep notes out of a report?</summary>
+          <p>If you see Review &amp; share, open What’s included and uncheck the sections you want to leave out. This won’t change your diary. Check your questions, highlights and visit purpose for private details before sharing. Photo files stay out of the report.</p>
+        </details>
+        <details class="faq">
+          <summary>Do I need to use AI?</summary>
+          <p>No. Choose Continue without AI during setup to use the diary, visit briefs and reminders. If you enable AI sharing later, you can turn it off again under Settings &amp; privacy.</p>
+        </details>
+        <details class="faq">
+          <summary>Does Rowan read my Apple Health data?</summary>
+          <p>No. You decide what to enter in Rowan. There is no Apple Health import or device to pair.</p>
+        </details>
+        <details class="faq">
+          <summary>Is Rowan a medical device?</summary>
+          <p>No. Rowan is a diary for organizing your own health information. It does not diagnose, treat or recommend medication changes. Chat replies come from AI and can be wrong. Ask a qualified clinician about care decisions.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I export or delete my data?</summary>
+          <p>Yes. Look under Settings &amp; privacy to export your record or request deletion. The privacy policy explains how deletion works and which information may be retained.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div class="container">
+      <h2>What would you like to remember?</h2>
+      <p>Symptom tracking, reminders and visit briefs are free. You also get five free chat messages a day.</p>
+      <a class="download" href="https://apps.apple.com/app/id6797693737" target="_blank" rel="noopener"><img src="/badges/download-on-the-app-store.svg" width="168" height="56" alt="Download Rowan on the App Store" loading="lazy"></a>
+    </div>
+  </section>
+
+  <section class="disclaimer" id="boundary" aria-label="About care and emergencies">
+    <div class="container">
+      <p>Rowan helps adults organize their health information. It does not diagnose or treat and cannot replace professional care. AI replies can be wrong. <strong>In an emergency, call your local emergency number.</strong> Rowan is not an emergency service.</p>
+    </div>
+  </section>
+
+
+  </main>
+
+  <footer class="site">
+    <div class="links">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+      <a href="mailto:support@hypersage.ai">Contact</a>
+      <a href="https://www.instagram.com/rowanvisitapp/" rel="me noreferrer" aria-label="Instagram for Rowan">Instagram</a>
+    </div>
+    <div class="copyright">© 2026 <a href="https://hypersage.ai/" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">HyperSage AI Labs LLC</a>. Rowan — your story, kept straight.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var section = document.getElementById('screens');
+      var toggle = section.querySelector('.theme-toggle');
+      var help = section.querySelector('.screens-help');
+      var cards = Array.from(section.querySelectorAll('.screen-card'));
+      var motion = matchMedia('(prefers-reduced-motion: reduce)');
+      // A gallery action supersedes any in-flight theme or screenshot request.
+      var request = 0, delay;
+      var hint = help.textContent;
+
+      function loadShot(src, original) {
+        return new Promise(function (resolve, reject) {
+          var image = new Image(+original.getAttribute('width'), +original.getAttribute('height'));
+          image.alt = original.alt;
+          var timeout = setTimeout(reject, 12000);
+          function failed() { clearTimeout(timeout); reject(); }
+          function ready() { clearTimeout(timeout); resolve(image); }
+          image.onerror = failed;
+          image.onload = function () {
+            if (image.decode) image.decode().then(ready, failed);
+            else ready();
+          };
+          image.src = src;
+        });
+      }
+
+      // Only the outgoing image fades. A fully decoded image always sits beneath it.
+      function replaceShot(frame, next) {
+        var old = frame.querySelector('img');
+        frame.replaceChildren(next);
+        if (!old || !old.naturalWidth || motion.matches || document.hidden || !old.animate) return;
+        old.className = 'outgoing';
+        old.setAttribute('aria-hidden', 'true');
+        frame.appendChild(old);
+        var fade = old.animate([{opacity: 1}, {opacity: 0}], {duration: 210, easing: 'ease-in-out', fill: 'both'});
+        function finish() { old.remove(); }
+        fade.finished.then(finish, finish);
+      }
+
+      function resetLoading() {
+        request++;
+        clearTimeout(delay);
+        toggle.removeAttribute('aria-busy');
+        if (help.textContent !== hint) help.textContent = hint;
+      }
+      async function setTheme(mode) {
+        resetLoading();
+        var ticket = request;
+        var dark = mode === 'dark';
+        if (section.classList.contains('theme-dark') === dark) return;
+        toggle.setAttribute('aria-busy', 'true');
+        delay = setTimeout(function () { help.textContent = 'Loading ' + mode + ' screens…'; }, 300);
+        try {
+          var images = await Promise.all(cards.map(function (card) {
+            var img = card.querySelector('.shot-img');
+            return loadShot(img.dataset[mode], img);
+          }));
+        } catch (error) {
+          if (ticket !== request) return;
+          resetLoading();
+          help.textContent = 'Couldn’t load the ' + mode + ' screens. Please try again.';
+          return;
+        }
+        if (ticket !== request) return;
+        images.forEach(function (image, i) {
+          var img = cards[i].querySelector('.shot-img');
+          image.className = 'shot-img';
+          image.dataset.light = img.dataset.light;
+          image.dataset.dark = img.dataset.dark;
+          replaceShot(img.parentNode, image);
+        });
+        section.classList.toggle('theme-dark', dark);
+        toggle.classList.toggle('is-dark', dark);
+        toggle.querySelectorAll('button').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.dataset.theme === mode));
+        });
+        resetLoading();
+      }
+      toggle.hidden = false;
+      toggle.addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (btn) setTheme(btn.dataset.theme);
+      });
+
+      var track = section.querySelector('.screens-grid');
+      var move = section.querySelector('.move');
+      var prev = move.querySelector('[data-direction="-1"]');
+      var next = move.querySelector('[data-direction="1"]');
+      function updatePaging() {
+        var limit = track.scrollWidth - track.clientWidth;
+        move.hidden = limit < 2;
+        prev.disabled = track.scrollLeft < 2;
+        next.disabled = track.scrollLeft >= limit - 2;
+      }
+      move.addEventListener('click', function (event) {
+        var button = event.target.closest('button');
+        if (!button) return;
+        var step = cards[1].offsetLeft - cards[0].offsetLeft;
+        track.scrollBy({left: step * Number(button.dataset.direction), behavior: motion.matches ? 'instant' : 'smooth'});
+      });
+      track.addEventListener('scroll', updatePaging, { passive: true });
+      window.addEventListener('resize', updatePaging);
+      updatePaging();
+
+    })();
+    (function () {
+      var menu = document.querySelector('.mobile-menu');
+      menu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', function () { menu.open = false; }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+      document.addEventListener('pointerdown', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    })();
+  </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const register = window.studioScreens;
+  if (!register) return;
+  const examples = [...document.querySelectorAll('.scene a.phone, .visit-figure .phone')];
+  register({targets:examples, note:'Sample entries', items:() => examples.map((el, i) => ({
+    img:el.querySelector('img'), title:i ? 'Prepare for a visit' : 'Today in Rowan'
+  }))});
+  const cards = [...document.querySelectorAll('.screens-grid .screen-frame')];
+  register({targets:cards, note:'Sample entries', items:() => cards.map(el => ({
+    img:el.querySelector('.shot-img'), title:el.nextElementSibling?.querySelector('strong')?.textContent.trim()
+  }))});
+});
+</script>
+</body>
+</html>

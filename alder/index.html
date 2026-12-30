@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081c1e">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self' file:; img-src 'self' file:; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Alder Recovery Journal for iPhone · Sober days and craving log</title>
+<meta name="description" content="Track sober days, log a craving and look back at what helped. Preview Alder for iPhone, a free recovery journal for adults with optional AI replies.">
+<link rel="canonical" href="https://hypersage.ai/alder/">
+<link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
+<link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alder">
+<meta property="og:url" content="https://hypersage.ai/alder/">
+<meta property="og:title" content="Alder Recovery Journal · Your recovery, in your words">
+<meta property="og:description" content="A free recovery journal, craving log and plans for difficult moments. Coming to iPhone for adults 18 and older.">
+<meta property="og:image" content="https://hypersage.ai/alder/og-image.png?v=27122a981a66">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Alder’s owl beside a moonlit lake. Your recovery, in your words.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Alder Recovery Journal for iPhone">
+<meta name="twitter:description" content="A journal for sober days, a craving log and optional AI replies. For adults 18 and older.">
+<meta name="twitter:image" content="https://hypersage.ai/alder/og-image.png?v=27122a981a66">
+<link rel="preload" href="art/lakeside.webp" as="image">
+<link rel="preload" href="fonts/Fraunces-Roman.var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Fraunces;font-weight:100 900;font-display:swap;src:url(fonts/Fraunces-Roman.var.woff2) format('woff2')}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/Fraunces-Italic.var.woff2) format('woff2')}
+:root{color-scheme:dark;--sky:#081c1e;--ivory:#fff3db;--gold:#ffcb88;--sub:#c6d8d2;--line:#f2d69a3b;--serif:Fraunces,Georgia,serif;--wid:min(86%,1170px)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,ul,blockquote{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;background:var(--sky)}
+body{color:var(--ivory);font:1rem/1.6 system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+button,a,summary{touch-action:manipulation;color:inherit;cursor:pointer}
+button{font:inherit;background:none;padding:0;border:0}a{text-underline-offset:.25em}
+:focus-visible{outline:3px solid var(--gold);outline-offset:5px}::selection{background:#fcd89b;color:#162c26}
+.wrap,.container{width:var(--wid);margin:auto}
+h1,h2,h3,.word,.brand,blockquote{font-family:var(--serif);line-height:1.04;letter-spacing:-.046em;font-weight:465;text-wrap:balance}
+h1{font-size:clamp(3.55rem,6.4vw,5.94rem)}
+h2{font-size:clamp(2.4rem,4.45vw,4.2rem)}
+h3{font-size:clamp(1.38rem,2.35vw,2.08rem);line-height:1.1}
+em{font-family:var(--serif);letter-spacing:-.035em;word-spacing:.06em;font-weight:395;color:var(--gold)}
+p{color:var(--sub);text-wrap:pretty}
+.eyebrow{font-size:.76rem;font-weight:680;letter-spacing:.14em;line-height:1.6;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:.75rem;margin-bottom:1.28rem}
+svg{vertical-align:middle;flex:none}
+.skip{position:fixed;z-index:20;top:-10em;left:16px;background:var(--gold);padding:.6em 1em;color:var(--sky)}.skip:focus{top:1em}
+#top{position:relative;isolation:isolate}
+header{position:sticky;top:0;z-index:10;background:#081a1df5;border-bottom:1px solid #ffffff15}
+.topnav,.brand,.navlinks,.pill,.tools,.controls,.byline,.footlinks,.buttons{display:flex;align-items:center}
+.topnav{min-height:76px;gap:2.2rem;justify-content:space-between}
+.brand{font-size:1.74rem;letter-spacing:-.035em;gap:.63rem;font-weight:555;text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:12px}
+.navlinks{margin-left:auto;gap:clamp(20px,2.8vw,42px)}
+.navlinks a,.topnav .pill{font-weight:550;font-size:.92rem;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.navlinks a:hover,.footlinks a:hover{color:var(--gold);text-decoration:underline}
+.pill{color:var(--gold);padding:.63rem 1.1rem;border:1px solid #e6b77873;gap:.55rem;border-radius:40px;justify-content:center;line-height:1.3}
+.pill:hover,.round:hover{background:#f7bd7525;border-color:var(--gold)}
+.menu{display:none}
+.hero{background:linear-gradient(0deg,var(--sky),transparent 22%),linear-gradient(90deg,#05191df5 0%,#061b1edb 26%,#081a1e4a 55%,transparent 75%),url(art/lakeside.webp) 50% 50%/cover}
+.hero .wrap{display:grid;grid-template-columns:57% 43%;align-items:center;padding-block:clamp(42px,5.9vh,86px) 48px;min-height:clamp(674px,85svh,865px)}
+.lead{padding-bottom:3rem}
+.lede{font-size:clamp(1.09rem,1.52vw,1.34rem);max-width:24em;line-height:1.58;margin:1.5rem 0 2rem;color:#f5f2e7}
+.buttons{flex-wrap:wrap;gap:1.65rem}
+.action,.subaction{min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:.68rem;font-weight:640;text-decoration:none;line-height:1.35}
+.action{padding:.9rem 1.45rem;border-radius:999px;background:linear-gradient(#ffda9e,#f5b76f);color:#281707;box-shadow:0 4px 28px #f6ad3720}
+.action:hover{background:#ffdda9}
+.subaction{color:var(--ivory)}
+.subaction:hover{text-decoration:underline}
+.tiny{font-size:.86rem;line-height:1.55;margin-top:1.4rem;color:#c5d5cf}
+.tour{justify-self:center;width:clamp(248px,min(24vw,31.7vh),330px);position:relative}
+.phone{display:block;position:relative;box-sizing:content-box;border-radius:14%/6.7%;border:2px solid #d5ad7d;padding:7px;background:#0a1010;box-shadow:inset 0 0 0 2px #342922,0 26px 50px #0108097d,0 0 0 1px #352310;cursor:zoom-in}
+.phone img{border-radius:12%/5.7%;width:100%;aspect-ratio:780/1688;background:#291f16}
+.controls{padding-top:1.12rem;justify-content:space-between;gap:.64rem;position:relative}
+.round,.close{width:44px;height:44px;flex-shrink:0;display:inline-grid;place-items:center;border-radius:50%;border:1px solid #ecd59d6e;color:var(--ivory);background:#0818198f}
+.count{font-size:.7rem;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.12em;display:block}
+#caption{font-size:.97rem;line-height:1.4;font-weight:570;text-align:center}
+[hidden]{display:none!important}
+.block{padding-block:clamp(70px,8vw,116px)}
+#how{padding-top:clamp(36px,5vw,74px)}
+.two{display:grid;grid-template-columns:minmax(0, .87fr) minmax(0,1.13fr);gap:7%;align-items:center}
+.copy p{font-size:1.09rem;max-width:28em;margin-top:1.3rem}
+.copy .tiny{font-size:.87rem}
+.paper{--ink:#362919;padding:clamp(20px,3.1vw,44px);background:linear-gradient(116deg,#fff9ec,#f8e9cf);color:var(--ink);border-radius:7px 24px 24px 7px;position:relative;box-shadow:inset 5px 0 #cc965b,inset 9px 0 #e7ca9a,0 3px #c8ad81,0 5px #f4e1bb,0 7px #c6a776,0 24px 60px #0004}
+.paper :focus-visible{outline-color:#825130}
+.paperhead,.datebar{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.paperhead{font-size:.89rem;color:#715232}
+.paperhead strong{font:530 1.38rem var(--serif);letter-spacing:-.035em;color:var(--ink)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:1.4rem 0 1.1rem;gap:4px}
+.days button{border-radius:40px;padding:.65rem 0;line-height:1.2;font-size:.8rem;color:#705c46;background:#eadbbb66}
+.days b{display:block;font-size:1.05rem;font-weight:590;margin:.32rem 0}
+.days i{display:block;width:6px;height:6px;margin:.56rem auto 0;border-radius:50%;background:#aa7439}
+.days .blank i{background:transparent}.days .check i{background:#679075}
+.days button:hover{background:#e5d2ae}
+.days button[aria-pressed=true]{background:#143f37;color:#fffbe6}
+.days button[aria-pressed=true] i{background:#ffc474}
+.datebar{border-top:1px solid #ad825653;padding:1.1rem 0 .75rem;color:#655438;font-weight:550;font-size:.88rem}
+#note{font:italic 420 clamp(1.3rem,1.77vw,1.72rem)/1.45 var(--serif);letter-spacing:-.014em;min-height:4.4em;background:repeating-linear-gradient(transparent 0 calc(1.45em - 1px),#cdbb9f77 calc(1.45em - 1px) 1.45em)}
+.paper p{color:#684f32;font-size:.83rem;margin-top:1rem}
+#screens{background:#0f2929;text-align:center}
+.mid{justify-content:center}.intro{margin:1rem auto 2.7rem;font-size:1.05rem;max-width:36em}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,32px);padding:0;list-style:none;text-align:left}
+.gallery li{min-width:0}
+.gallery a{display:block;position:relative;border-radius:22px;text-decoration:none;overflow:hidden;border:1px solid #dabb8844;background:linear-gradient(170deg,#2b4540,#0b211d);padding:clamp(20px,2.25vw,32px)}
+.gallery a:hover{border-color:var(--gold)}
+.gallery img{width:84%;margin:0 auto;border-radius:1.4em 1.4em 0 0;background:#291f16;box-shadow:0 0 0 5px #081819,0 0 0 6px #b5966e,0 12px 32px #0b1919;transition:transform .32s}
+.gallery a:hover img{transform:translateY(-6px)}
+.gallery .crop{display:block;aspect-ratio:1/1.02;overflow:hidden;margin:1.6rem -5px calc(clamp(20px,2.25vw,32px) * -1);padding-top:9px}
+.gallery p{margin-top:.85rem;font-size:.98rem;min-height:4.8em;color:#e2e9dd}
+.gallery .over{color:var(--gold);font-size:.73rem;text-transform:uppercase;font-weight:680;letter-spacing:.14em;display:flex;align-items:center;justify-content:space-between;margin-bottom:.95rem}
+.gallery li:nth-child(2) a{background:linear-gradient(156deg,#453e30,#191c17)}
+.gallery li:nth-child(3) a{background:linear-gradient(156deg,#294550,#0c2427)}
+#privacy-spotlight{background:linear-gradient(0deg,#081c1e,transparent 15%),linear-gradient(90deg,#07191df7 5%,#061b1ce0 34%,transparent 69%),url(art/moonlight.webp) 50% 50%/cover;padding-block:clamp(76px,9vw,142px)}
+#privacy-spotlight .copy{max-width:54%}
+#privacy-spotlight .copy p{font-size:1.025rem;max-width:32em;color:#e3ede5}
+.links a{color:var(--gold);display:inline-block;padding:.6rem 0;margin-right:1.3em;font-weight:600}
+#faq{padding-top:56px}.faqgrid{align-items:start;grid-template-columns:1fr 1.55fr}
+.faq{border-top:1px solid var(--line);padding:.8rem 0}
+.faq:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+.faq summary{display:flex;gap:1.5rem;justify-content:space-between;align-items:center;font-size:1.13rem;line-height:1.45;font-weight:550;min-height:48px}
+.faq summary::after{content:'+';color:var(--gold);font-size:1.5rem;font-weight:360}.faq[open] summary::after{content:'−'}
+.faq p{padding:.3rem 1.85rem .85rem 0}
+#help{padding-bottom:5rem}
+.crisis-band{border:1px solid #f1b78655;border-radius:24px;padding:clamp(24px,4.2vw,54px);background:#2d2923}
+.crisis-top,.crisis-actions{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.crisis-top{flex-wrap:wrap}.crisis-top h2{font-size:clamp(1.9rem,3.2vw,2.84rem);margin-bottom:.8rem}
+.crisis-intro{max-width:38rem}.crisis-band p{color:#ecdfcb}
+.crisis-btn{display:flex;flex-direction:column;align-items:center;min-width:110px;padding:.62rem .85rem;border-radius:16px;font-size:1.5rem;font-weight:700;color:#301510;text-decoration:none;background:#ffb59b}
+.crisis-btn small{font-size:.85rem}.crisis-btn.alt{background:var(--gold)}
+.crisis-list{margin:1.5rem 0;padding:1.3rem 0;border-block:1px solid var(--line);list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.65rem 1.6rem;color:#e9e1d2}
+.crisis-list a{color:var(--gold);font-weight:650}.foot{font-size:.93rem}
+footer{padding:4rem 0 2.7rem;text-align:center;background:linear-gradient(to bottom,var(--sky),#061c1e6b 44%,#061c1edf),url(art/daybreak.webp) center 77%/cover}
+footer .brand,.footlinks{justify-content:center}.footlinks{flex-wrap:wrap;gap:.45rem 1.75rem;padding:1.5rem 0}.footlinks a{font-size:.97rem;display:inline-block;padding-block:.44rem;font-weight:600}
+footer p{font-size:.88rem;color:#fff3db}
+dialog{margin:auto;background:#0a1e1f;border:1px solid var(--line);border-radius:22px;padding:12px;max-height:96dvh;max-width:94vw;overscroll-behavior:contain}
+dialog::backdrop{background:#041113ed}
+dialog img{height:auto;width:min(82vw,397px,36vh);margin:auto;border-radius:18px;background:#291f16}
+dialog .controls{padding-top:0;margin-bottom:9px;gap:1rem}
+dialog .close{font-size:1.5rem}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:1020px){
+ :root{--wid:89%}.topnav{gap:1.4rem}.lead{padding-bottom:1.2rem}.gallery p{min-height:6.4em}
+ .hero .wrap{grid-template-columns:59% 41%}.navlinks{gap:19px}
+ .hero{background-position:60% 50%}.two{gap:5%}.days{gap:2px}
+ #privacy-spotlight{background-position:64% center}
+}
+@media(max-width:819px){
+ .topnav{min-height:66px;gap:1rem}.navlinks{display:none}.menu{display:block;position:relative}
+ .menu summary{width:44px;height:44px;display:grid;place-items:center}
+ .menu div{position:absolute;top:54px;right:0;background:#0e2929;border-radius:14px;border:1px solid var(--line);width:min(270px,86vw);padding:12px;box-shadow:0 18px 44px #0007}
+ .menu a{display:block;text-decoration:none;padding:.7rem;font-weight:600}
+ .pill{margin-left:auto;padding:.58rem .86rem}.brand{font-size:1.54rem}.brand img{width:36px;height:36px}
+ .hero .wrap{grid-template-columns:57% 43%}.lead{padding-bottom:0}
+ h1{font-size:clamp(2.7rem,6.6vw,3.65rem)}.tour{width:clamp(202px,29vw,252px)}
+ .hero .wrap{min-height:0}.buttons{gap:1rem}.two{grid-template-columns:1fr;gap:2rem}.copy p{max-width:38em}.paper{padding:32px}
+ #privacy-spotlight .copy{max-width:100%;padding-top:320px}#privacy-spotlight{padding-top:0;background:linear-gradient(0deg,var(--sky) calc(100% - 330px),transparent calc(100% - 130px)),url(art/moonlight.webp) 82% 0/auto 416px no-repeat}
+ .crisis-list{grid-template-columns:1fr}.gallery{gap:12px}.gallery p{font-size:.94rem;min-height:8em}.gallery .crop{aspect-ratio:.7}.gallery img{width:92%}
+}
+@media(max-width:680px){
+ :root{--wid:min(89%,510px)}
+ .hero{background:linear-gradient(180deg,#06181cbc,transparent 60%,var(--sky) 100%),url(art/lakeside.webp) 65% 50%/auto 100% no-repeat}
+ .hero .wrap{grid-template-columns:1fr;gap:2.4rem;padding:clamp(36px,6vh,60px) 0 30px}
+ .lead{text-align:center;display:flex;align-items:center;flex-direction:column;text-shadow:0 2px 18px #041519}
+ h1{font-size:clamp(2.67rem,12vw,4.15rem)}
+ .eyebrow{font-size:.68rem;margin-bottom:1rem}.lede{font-size:1.045rem;line-height:1.48;margin:1.2rem auto 1.42rem;max-width:22em;color:#fffaf0}
+ .buttons{justify-content:center;gap:1rem}.action,.subaction{font-size:.92rem;min-height:48px;text-shadow:none}.action{padding:.8rem 1.13rem}
+ .tiny{margin-top:1rem;font-size:.81rem;color:#f3f4ec}.tour{width:min(70vw,280px)}.controls{padding-top:1rem}.round{background:#0a2424cc}
+ .paper{padding:24px 18px 24px 24px}.paperhead strong{font-size:1.2rem}.paperhead,.datebar{font-size:.8rem}.days{gap:2px}.days button{font-size:.72rem}.days b{font-size:.96rem}.datebar{flex-wrap:wrap}#note{font-size:1.32rem}
+ .gallery{grid-template-columns:1fr;gap:20px}.gallery img{width:min(78%,285px)}.gallery .crop{aspect-ratio:auto;height:clamp(225px,66vw,304px)}.gallery p{min-height:auto;font-size:1rem}h3{font-size:1.75rem}
+ .gallery a{padding:26px}.gallery .crop{margin-bottom:-26px}
+ .copy p{font-size:1rem}.copy .tiny{font-size:.85rem}#faq{padding-top:42px}.crisis-actions{width:100%}.crisis-btn{min-width:0;flex:1}.crisis-list{font-size:.93rem}
+}
+@media(max-width:374px){.topnav{gap:.25rem}.brand{font-size:1.28rem;gap:6px}.topnav .pill{font-size:.78rem;padding:.5rem .7rem}.brand img{width:31px;height:31px}.buttons{gap:.55rem}.action,.subaction{font-size:.84rem}.action{padding:.74rem 1rem}.paperhead{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<style>
+.gallery .crop { height:auto; aspect-ratio:auto; overflow:visible; margin:1.5rem 0 0; }
+.gallery .crop img { height:auto; border-radius:12% / 5.6%; transform:none; }
+</style>
+<style>
+/* Shared screenshot viewer. At rest the entire image fits between the bars. */
+a[data-preview], a[data-preview-ref] { cursor: zoom-in; }
+html.preview-open, html.preview-open body { overflow: hidden; overscroll-behavior: none; }
+dialog.preview-box {
+  position: fixed; inset: 0; box-sizing: border-box; margin: auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  width: 100%; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+  background: #0a0d13; color: #f3f5fa; border: 0; border-radius: 0; overflow: hidden;
+  font: 500 15px/1.35 system-ui, sans-serif; text-align: center; color-scheme: dark;
+}
+dialog.preview-box[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; }
+.preview-box::backdrop { background: #090b10; }
+.preview-box [hidden], .preview-box .preview-status:empty { display: none; }
+.preview-box .preview-bar, .preview-box .preview-tools {
+  display: flex; align-items: center; justify-content: center; min-width: 0; gap: 4px;
+}
+.preview-box .preview-bar { padding: 7px clamp(6px,1.7vw,24px); }
+.preview-box .preview-heading { text-align: left; flex: 1; min-width: 0; padding-inline: 6px; }
+.preview-box .preview-label, .preview-box .preview-note {
+  margin: 0; font: inherit; color: inherit; letter-spacing: normal; text-transform: none;
+  overflow-wrap: anywhere; max-height: 2.75em; overflow: auto; max-width: none;
+}
+.preview-box .preview-label { font-size: 16px; font-weight: 620; }
+.preview-box .preview-note { font-size: 13px; color: #c1c9d8; }
+.preview-box :is(button,a) {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  box-sizing: border-box; width: auto; min-width: 44px; height: 44px;
+  border: 0; border-radius: 13px; margin: 0; padding: 0 10px; color: inherit;
+  cursor: pointer; font: inherit; text-decoration: none; touch-action: manipulation;
+  appearance: none; background: transparent; box-shadow: none; transform: none;
+}
+.preview-box button:disabled { opacity: .36; cursor: default; }
+.preview-box .preview-tools { background: #ffffff0d; box-shadow: inset 0 0 0 1px #ffffff13; border-radius: 15px; }
+.preview-box :is(.preview-icon,.preview-arrow) { background: #ffffff0e; }
+@media (hover:hover) {
+  .preview-box :is(a,button:enabled):hover { background: #ffffff20; color: #fff; }
+}
+.preview-box svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.preview-box .preview-count, .preview-box .preview-fit { min-width: 56px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.preview-box .preview-count { color: #c8d1df; }
+.preview-box .preview-foot { gap: clamp(8px,2vw,26px); }
+.preview-box .preview-stage {
+  position: relative; min-width: 0; min-height: 0; overflow: hidden; isolation: isolate;
+  background: radial-gradient(ellipse at center,#1c2332,#080a0f 85%); touch-action: none;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: contain;
+}
+.preview-box .preview-stage img {
+  position: absolute; top: 0; left: 0; display: block; margin: 0; padding: 0; border: none;
+  border-radius: 0; min-width: 0; min-height: 0; max-width: none; max-height: none;
+  box-shadow: none; transition: none; cursor: zoom-in; -webkit-user-drag: none;
+}
+.preview-box .is-large img { cursor: grab; }
+.preview-box .is-large:active img { cursor: grabbing; }
+.preview-box .preview-status {
+  position: absolute; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom));
+  transform: translateX(-50%); width: max-content; max-width: 90%; background: #161a21ed;
+  border-radius: 10px; padding: 6px 10px; font-size: 14px; pointer-events: none;
+}
+.preview-box :focus-visible, a[data-preview]:focus-visible, a[data-preview-ref]:focus-visible {
+  outline: 3px solid var(--preview-accent,#ffda91); outline-offset: 1px;
+}
+.preview-box .preview-stage:focus-visible { outline-offset: -3px; }
+@media (max-width: 540px), (max-height: 490px) {
+  .preview-box .preview-bar { padding: 4px; gap: 2px; }
+  .preview-box .preview-label { font-size: 14px; }
+  .preview-box .preview-note { font-size: 12px; }
+  .preview-box .preview-tools { gap: 0; }
+}
+@media (max-height: 490px) and (min-width: 540px) {
+  dialog.preview-box[open] { grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto 1fr; }
+  .preview-box .preview-stage { grid-area: 2/1/3/3; }
+  .preview-box .preview-status { bottom: 8px; }
+}
+.preview-box .preview-fit { flex-direction: column; gap: 1px; padding-inline: 4px; }
+.preview-box .preview-fit:disabled { opacity: 1; }
+.preview-box .preview-fit span + span { font-size: 12px; color: #bed6ff; }
+@media (max-width: 360px) {
+  .preview-box .preview-count { min-width: 42px; font-size: 12px; }
+  .preview-box .preview-fit { min-width: 48px; }
+}
+
+[data-enlarge], [data-enlarge] img { cursor: zoom-in; }
+[data-enlarge]:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* The locator sits in the header, never over the screenshot. */
+.preview-box .preview-locator {
+  position: relative; flex: none; margin-inline: 3px; overflow: hidden;
+  border-radius: 3px; box-shadow: 0 0 0 1px #ffffff36; pointer-events: none;
+}
+.preview-box .preview-locator canvas { display: block; width: 100%; height: 100%; }
+.preview-box .preview-locator span {
+  position: absolute; box-sizing: border-box; border: 1.5px solid #9be5ff;
+  box-shadow: 0 0 0 40px #0309139c, inset 0 0 0 1px #00142d9e;
+}
+.preview-box:has(.preview-stage.is-large) .preview-note {
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #acdfff;
+}
+</style>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <nav class="wrap topnav" aria-label="Main">
+    <a class="brand" href="#top"><img src="app-icon-192.png?v=20261211b" width="192" height="192" alt="">Alder</a>
+    <div class="navlinks"><a href="#how">Journal</a><a href="#screens">Tools</a><a href="#privacy-spotlight">Privacy</a><a href="#faq">FAQ</a><a href="support.html">Support</a></div>
+    <a class="pill" href="#help"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M5 5l4 4m6 6 4 4M5 19l4-4m6-6 4-4"/></svg> Get help now</a>
+    <details class="menu"><summary aria-label="Navigation menu"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary><div><a href="#how">Journal</a><a href="#screens">Tools</a><a href="#privacy-spotlight">Privacy</a><a href="#faq">FAQ</a><a href="support.html">Support</a></div></details>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="lead">
+        <div class="eyebrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M9 2Q10 12 18 13Q10 14 9 24Q8 14 0 13Q8 12 9 2M19 0Q19 5 24 6Q19 7 19 12Q18 7 14 6Q18 5 19 0"/></svg> Coming to iPhone &nbsp;·&nbsp; 18+</div>
+        <h1 id="hero-title">Your recovery,<br><em>in your words.</em></h1>
+        <p class="lede">Count your sober days. Log a craving, try a step from your plan and look back at what helped.</p>
+        <div class="buttons">
+          <a class="action" href="#how">Try a sample week <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+          <a class="subaction" href="#privacy-spotlight"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg> Privacy &amp; AI</a>
+        </div>
+        <p class="tiny">Free journal and craving log &nbsp;·&nbsp; Optional AI replies</p>
+      </div>
+      <figure class="tour" aria-label="Alder preview with fictional entries">
+        <a href="shots/29/today.webp" class="phone" data-view aria-label="Enlarge Today">
+          <img src="shots/29/today.webp" width="780" height="1688" fetchpriority="high" alt="Alder shows a 23-day stretch, a saved check-in and a shortcut to the craving log.">
+        </a>
+        <figcaption class="controls" hidden>
+          <button class="round" aria-label="Previous screen" data-slide="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+          <span id="caption" aria-live="polite" aria-atomic="true"><span class="count">01 / 09</span>Today</span>
+          <button class="round" aria-label="Next screen" data-slide="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap block two" id="how" aria-labelledby="week-title">
+    <div class="copy" id="features">
+      <div class="eyebrow">Inside the journal &nbsp; / &nbsp; Sample week</div>
+      <h2 id="week-title">A week is more<br>than <em>a streak.</em></h2>
+      <p>On Saturday, Alex took a walk with a friend. On Tuesday, a pair of shoes by the door was enough of a reminder. Pick a day to read the entry.</p>
+      <p>Remember just one word? Search your journal on your iPhone. You see matching dates first, then choose which note to open.</p>
+      <a href="shots/29/search.webp" class="subaction" data-view>See the search for “walk” <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    </div>
+    <div class="paper" id="clocks">
+      <div class="paperhead"><strong>Alex’s week</strong><span>October 9–15</span></div>
+      <div class="days" role="group" aria-label="Select a sample entry" hidden>
+        <button type="button" class="check" aria-pressed="false" aria-label="Fri, October 9">Fri<b>9</b><i></i></button>
+        <button type="button" class="note" aria-pressed="false" aria-label="Sat, October 10">Sat<b>10</b><i></i></button>
+        <button type="button" class="check" aria-pressed="false" aria-label="Sun, October 11">Sun<b>11</b><i></i></button>
+        <button type="button" class="blank" aria-pressed="false" aria-label="Mon, October 12">Mon<b>12</b><i></i></button>
+        <button type="button" class="note" aria-pressed="false" aria-label="Tue, October 13">Tue<b>13</b><i></i></button>
+        <button type="button" class="check" aria-pressed="false" aria-label="Wed, October 14">Wed<b>14</b><i></i></button>
+        <button type="button" class="note" aria-pressed="true" aria-label="Thu, October 15">Thu<b>15</b><i></i></button>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <div class="datebar"><span id="date">Thursday, October 15</span><span id="level">Craving 2 / 5</span></div>
+        <blockquote id="note">Sam called just as I put on my shoes. We took the long walk home.</blockquote>
+      </div>
+      <p>Fictional journal · No personal details needed</p>
+    </div>
+  </section>
+
+  <section id="screens" class="block" aria-labelledby="tools-title">
+    <div class="wrap" id="screens-grid">
+      <div class="eyebrow mid">A plan for cravings</div>
+      <h2 id="tools-title">What helps <em>in the moment?</em></h2>
+      <p class="intro">Alex feels an urge while washing up after dinner. Here’s how a plan for that moment can work.</p>
+      <ul class="gallery" role="list">
+        <li id="lapse"><a href="shots/29/input.webp" data-view>
+          <span class="over">01 &nbsp; / &nbsp; Craving log<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span><h3>Notice the urge</h3>
+          <p>Give the urge a number if you like. Choose a trigger or describe what was happening in your own words.</p><span class="crop"><img loading="lazy" width="780" height="1688" src="shots/29/input.webp" alt="Alex rates an urge three out of five and notes that it started while washing up after dinner."></span>
+        </a></li>
+        <li id="plan"><a href="shots/29/plan.webp" data-view>
+          <span class="over">02 &nbsp; / &nbsp; Support<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span><h3>Open your plan</h3>
+          <p>Alex’s plan is to put on shoes and call Sam for a walk. Keep a plan for each habit and choose who to call.</p><span class="crop"><img loading="lazy" width="780" height="1688" src="shots/29/plan.webp" alt="A saved plan to walk after dinner and buttons to call or text Sam."></span>
+        </a></li>
+        <li id="timer"><a href="shots/29/wave.webp" data-view>
+          <span class="over">03 &nbsp; / &nbsp; Urge surfing<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span><h3>Ride the wave</h3>
+          <p>Try the optional 20-minute timer. Breathe at your own pace, then return to the log to record how it went.</p><span class="crop"><img loading="lazy" width="780" height="1688" src="shots/29/wave.webp" alt="A breathing circle with 15 minutes and 37 seconds left on the optional timer."></span>
+        </a></li>
+      </ul>
+      <p class="tiny"><a href="shots/29/craving.webp" data-view>See what Alex tried and how it went <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></p>
+    </div>
+  </section>
+
+  <section id="privacy-spotlight" aria-labelledby="privacy-title">
+    <div class="wrap"><div class="copy" id="boundary">
+      <div class="eyebrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg> Your choices</div>
+      <h2 id="privacy-title">A journal first.<br><em>AI if you choose.</em></h2>
+      <p>Write, search and check in on your iPhone without an account. Alder saves your journal, craving log and plans on your device. Calls and texts need service. Your device backups may include journal data.</p>
+      <p>Cloud replies start off. If you opt in, Alder shares your messages and selected recovery details with its service on Fly.io and with Anthropic for replies and safety checks. Turn them off in You › Privacy.</p>
+      <p class="links"><a href="support.html#privacy">What gets shared</a><a href="privacy.html">Privacy policy</a></p>
+    </div></div>
+  </section>
+
+  <section class="block wrap two faqgrid" id="faq" aria-labelledby="faq-title">
+    <div class="copy">
+      <div class="eyebrow">Questions</div>
+      <h2 id="faq-title">Before <em>you start.</em></h2>
+      <a href="support.html" class="subaction">Visit support <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    </div>
+    <div>
+      <details class="faq"><summary>Who can use Alder?</summary><p>Alder is coming to iPhone for adults 18 and older. The entries and contacts in this preview are fictional. <a href="mailto:support@hypersage.ai?subject=Alder%20availability">Ask about availability</a>.</p></details>
+      <details class="faq"><summary>Can I track more than one habit?</summary><p>Yes. Each habit has its own clock. Changing the start date for one leaves the others alone. You can track alcohol, vaping, gambling and other habits separately.</p></details>
+      <details class="faq"><summary>What if I miss a day or start again?</summary><p>You can leave a day blank or add a note without a rating. After a lapse, you can write down what happened and what might help next time. Alder keeps your total across attempts. <a id="milestones" href="shots/29/milestones.webp" data-view>See the milestone chips</a>.</p></details>
+      <details class="faq"><summary>What does Plus include?</summary><p>The journal, craving log, check-ins, timers, milestones and support plans are free. If you choose cloud replies, each installation includes a one-time preview of five completed everyday AI replies. It never starts a subscription. Plus continues everyday cloud chat with a monthly or yearly subscription that renews automatically through Apple. The purchase screen shows the local price.</p></details>
+      <details class="faq"><summary>Does buying Plus turn on sharing?</summary><p>No. You choose separately. Turning AI off stops cloud chat, including Plus chat. Your subscription can still renew. <a href="support.html#billing">See how to restore access or cancel</a>.</p></details>
+      <details class="faq"><summary>Can someone read my messages live?</summary><p>Alder doesn’t provide live monitoring or medical care. With cloud replies on, Anthropic can screen a message for safety even after the preview ends and you get no reply. Automated checks can change which help appears and get the urgency wrong. A clinician doesn’t review each reply. <a href="#help">Find urgent help</a>.</p></details>
+      <details class="faq"><summary>Can I listen without Plus?</summary><p>Yes. Your iPhone can read replies aloud for free. <a href="support.html#voice">Voice and dictation help</a>.</p></details>
+      <details class="faq"><summary>What should I do before changing phones?</summary><p>Export any records you want to keep. If you want to remove your server records, request deletion from the original installation before you lose access to it. Restoring a subscription may not restore your journal or access to those records. <a href="support.html#records">Review export and deletion</a>.</p></details>
+    </div>
+  </section>
+  <section class="section-block tight" id="help" tabindex="-1" aria-labelledby="help-title">
+    <div class="container">
+      <div class="crisis-band">
+        <div class="crisis-top">
+          <div class="crisis-intro">
+            <h2 id="help-title">Need help right now?</h2>
+            <p>In immediate danger, call your local emergency number. The numbers below serve the United States.</p>
+          </div>
+          <div class="crisis-actions">
+            <a class="crisis-btn" href="tel:911">911<small>Emergency</small></a>
+            <a class="crisis-btn alt" href="tel:988">988<small>Call or text</small></a>
+          </div>
+        </div>
+        <ul class="crisis-list" role="list">
+          <li><a href="tel:18004843731">1-800-484-3731</a> — Never Use Alone, if you're going to use by yourself</li>
+          <li><a href="tel:18006624357">1-800-662-4357</a> — SAMHSA National Helpline, free and confidential, 24/7</li>
+          <li><a href="https://findtreatment.gov/" rel="noopener">findtreatment.gov</a> — find care near you</li>
+          <li><a href="tel:18004262537">1-800-GAMBLER</a> — for gambling</li>
+        </ul>
+        <p class="foot">Alder is a self-help journal. It doesn’t monitor emergencies or connect you to a clinician.</p>
+      </div>
+    </div>
+  </section>
+
+
+</main>
+<footer>
+  <div class="wrap"><a class="brand" href="#top"><img src="app-icon-192.png?v=20261211b" width="192" height="192" alt="">Alder</a>
+    <div class="footlinks"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="mailto:support@hypersage.ai">Contact</a></div>
+    <p>Coming to iPhone · For adults 18+ · © 2026 <a href="https://hypersage.ai/" rel="noopener">HyperSage AI Labs LLC</a></p>
+  </div>
+</footer>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const screens = [
+    ["today", "Today", "Alder shows a 23-day stretch, a saved check-in and a shortcut to the craving log."],
+    ["input", "Craving log", "Alex rates an urge three out of five and notes that it started while washing up after dinner."],
+    ["plan", "Support", "A saved plan to walk after dinner and buttons to call or text Sam."],
+    ["wave", "Urge surfing", "A breathing circle with 15 minutes and 37 seconds left on the optional timer."],
+    ["craving", "Past cravings", "The log shows a walk, the urge rating before and after, and Alex’s note that it’s too soon to tell if it helped."],
+    ["checkin", "Check-in", "Choosing a craving level of four reveals a shortcut to a saved plan in Support."],
+    ["diary", "Journal", "Alex’s check-in journal shows six days with ratings and a note about the walk home."],
+    ["search", "Find a note", "A search for “walk” returns three dates without showing the notes."],
+    ["milestones", "Milestones", "Alder keeps a 30-day milestone from a previous attempt alongside four new chips."]
+  ];
+  const count = screens.length;
+  const photo = i => 'shots/29/' + screens[i][0] + '.webp';
+  const shift = (i,dir) => (i + Number(dir) + count) % count;
+  let current = 0;
+  const slide = dir => {
+    current = shift(current, dir);
+    $('.phone').href = photo(current);
+    $('.phone').setAttribute('aria-label','Enlarge ' + screens[current][1]);
+    $('.phone img').alt = screens[current][2];
+    $('.phone img').src = photo(current);
+    $('#caption').lastChild.textContent = screens[current][1];
+    $('.count').textContent = '0' + (current + 1) + ' / 0' + count;
+  };
+  document.querySelectorAll('[data-slide]').forEach(button => button.onclick = () => slide(button.dataset.slide));
+  $('.tour .controls').hidden = false;
+  document.addEventListener('DOMContentLoaded', () => window.studioScreens?.({
+    targets:'[data-view]',
+    items:() => screens.map(([,title,alt], i) => ({url:photo(i),title,alt})),
+    selected:link => screens.findIndex((_,i) => photo(i) === link.getAttribute('href'))
+  }));
+  const entries = [
+    ['Friday',2,''], ['Saturday',4,'A long walk with Sam by the water.'], ['Sunday',3,''],
+    ['Monday',null,'No check-in this day.'], ['Tuesday',1,'Left my shoes by the door.'],
+    ['Wednesday',3,''], ['Thursday',2,$('#note').textContent]
+  ];
+  const days = document.querySelectorAll('.days button');
+  days.forEach((b,i) => b.onclick = () => {
+    days.forEach(day => day.setAttribute('aria-pressed', day === b ? 'true' : 'false'));
+    const [date,level,note] = entries[i];
+    $('#date').textContent = date + ', October ' + (9 + i);
+    $('#level').textContent = level === null ? '' : 'Craving ' + level + ' / 5';
+    $('#note').textContent = note || 'Checked in without a note.';
+  });
+  $('.days').hidden = false;
+  const menu = $('.menu');
+  document.addEventListener('click', e => { if(!menu.contains(e.target) || e.target.closest('a')) menu.open = false });
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && menu.open) { menu.open = false; $('summary').focus() }
+  });
+})();
+</script>
+<script>
+// Enhance real image links. Capture the visible set on open so autoplay or a
+// change of breakpoint cannot swap the image underneath a zoomed-in reader.
+(() => {
+  'use strict';
+  if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'preview-box';
+  dialog.setAttribute('aria-labelledby', 'preview-label');
+  dialog.setAttribute('aria-describedby', 'preview-note');
+  function icon(path) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>';
+  }
+  function button(cls, label, path) {
+    return '<button type="button" class="' + cls + '" aria-label="' + label +
+      '" title="' + label + '">' + icon(path) + '</button>';
+  }
+  dialog.innerHTML = [
+    '<div class="preview-bar"><div class="preview-heading">',
+    '<h2 class="preview-label" id="preview-label"></h2><p class="preview-note" id="preview-note"></p></div>',
+    '<span class="preview-locator" hidden aria-hidden="true"><canvas></canvas><span></span></span>',
+    '<a class="preview-action" target="_blank" rel="noopener" aria-label="Open original in new tab" title="Open original in new tab">',
+    icon('M14 4h6v6m0-6L10 14M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4'), '</a>',
+    button('preview-icon','Close preview','M6 6l12 12M6 18 18 6'), '</div>',
+    '<div class="preview-stage" role="region" tabindex="0" aria-label="Screenshot. Use plus and minus to zoom, drag or use the arrow keys to pan. Press 0 to fit."></div>',
+    '<div class="preview-bar preview-foot">',
+    button('preview-arrow','Previous screenshot','M15 5l-7 7 7 7'),
+    '<div class="preview-tools">',
+    button('preview-minus','Zoom out','M5 12h14'),
+    '<button type="button" class="preview-fit" title="Fit screen (0)" aria-label="Fit screen"><span>100%</span><span>Fit</span></button>',
+    button('preview-action','Zoom in','M5 12h14M12 5v14'), '</div>',
+    '<span class="preview-count" aria-live="polite" aria-atomic="true"></span>',
+    button('preview-arrow','Next screenshot','M9 5l7 7-7 7'), '</div>',
+    '<div class="preview-status" role="status"></div>'
+  ].join('');
+  document.body.append(dialog);
+  const find = selector => dialog.querySelector(selector);
+  const stage = find('.preview-stage'), close = find('.preview-icon');
+  const status = find('.preview-status'), count = find('.preview-count');
+  const fit = find('.preview-fit'), plus = find('button.preview-action'), minus = find('.preview-minus');
+  const [prev, next] = dialog.querySelectorAll('.preview-arrow');
+  const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+  const contacts = new Map();
+  const locator = find('.preview-locator'), frame = locator.lastElementChild;
+  const mini = locator.firstElementChild;
+  // Cache a tiny overview once per source. Only move the outline during a drag.
+  function overview(img) {
+    const ratio = Math.min(54 / img.naturalWidth, 42 / img.naturalHeight);
+    const w = Math.max(1, Math.round(img.naturalWidth * ratio));
+    const h = Math.max(1, Math.round(img.naturalHeight * ratio));
+    locator.style.width = w + 'px';
+    locator.style.height = h + 'px';
+    mini.width = w * 3;
+    mini.height = h * 3;
+    mini.getContext('2d')?.drawImage(img, 0, 0, mini.width, mini.height);
+  }
+  function locate(w, h) {
+    frame.style.left = Math.max(0, -x / w * 100) + '%';
+    frame.style.top = Math.max(0, -y / h * 100) + '%';
+    frame.style.width = Math.min(100, width / w * 100) + '%';
+    frame.style.height = Math.min(100, height / h * 100) + '%';
+  }
+  let links, owner, group, index, image, generation = 0, delay, gesture, tap;
+  let width = 0, height = 0, base = 1, scale = 1, x = 0, y = 0;
+  const limit = 8;
+
+  // Always size from native image pixels, never from an enlarged thumbnail.
+  // A short axis is centred. A long axis stops exactly at either image edge.
+  function draw() {
+    const large = scale > 1;
+    stage.classList.toggle('is-large', large);
+    if (locator.hidden === large) {
+      locator.hidden = !large;
+      const note = find('.preview-note');
+      if (large) note.textContent = 'Drag to pan · Fit to reset';
+      else note.textContent = links?.[index]?.note || '';
+    }
+    // Disabling the focused control would strand keyboard navigation on the page.
+    if (dialog.open && ((!large && [fit, minus].includes(document.activeElement)) ||
+        (document.activeElement === plus && (!image || scale >= limit)))) {
+      stage.focus({preventScroll:true});
+    }
+    minus.disabled = !large;
+    plus.disabled = !image || scale >= limit;
+    fit.firstElementChild.textContent = Math.round(scale * 100) + '%';
+    fit.lastElementChild.hidden = !large;
+    fit.disabled = !large;
+    fit.setAttribute('aria-label', 'Fit screen, ' + Math.round(scale * 100) + '% of fitted size');
+    if (!image) return;
+    const w = image.naturalWidth * base * scale, h = image.naturalHeight * base * scale;
+    x = w <= width ? (width - w) / 2 : clamp(x, width - w, 0);
+    y = h <= height ? (height - h) / 2 : clamp(y, height - h, 0);
+    if (large) locate(w, h);
+    image.style.width = w + 'px';
+    image.style.height = h + 'px';
+    image.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  }
+  function layout() {
+    if (!dialog.open || !image) return;
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    const factor = Math.min(w / image.naturalWidth, h / image.naturalHeight);
+    x = w / 2 + (x - width / 2) * factor / base;
+    y = h / 2 + (y - height / 2) * factor / base;
+    width = w; height = h; base = factor;
+    draw();
+  }
+  function zoom(value, px = width / 2, py = height / 2, toX = px, toY = py) {
+    if (!image) return;
+    const target = clamp(value, 1, limit);
+    x = toX - (px - x) * target / scale;
+    y = toY - (py - y) * target / scale;
+    scale = target;
+    draw();
+  }
+  function step(direction) {
+    const levels = [1, 1.5, 2, 3, 4, 6, limit];
+    const target = direction > 0 ? levels.find(n => n > scale) || limit : levels.reverse().find(n => n < scale) || 1;
+    // Button zoom starts on the controls. A pinch or a double tap always follows the finger.
+    const url = links[index].url;
+    const focus = /\/(?:karaoke|golf)-chat\.webp/.test(url) ? [.285, .72] :
+      /\/137\/willows\.webp/.test(url) ? [.5, .745] : null;
+    if (image && focus && direction > 0 && target <= 2 && (scale === 1 || scale === 1.5)) {
+      zoom(target, x + image.naturalWidth * base * scale * focus[0],
+        y + image.naturalHeight * base * scale * focus[1], width / 2, height / 2);
+    } else zoom(target);
+  }
+  function reset() {
+    contacts.clear();
+    tap = gesture = image = null;
+    scale = base = 1;
+    width = height = x = y = 0;
+    stage.replaceChildren();
+    status.textContent = '';
+    clearTimeout(delay);
+    draw();
+  }
+  function display(img) {
+    const old = image;
+    image = img;
+    overview(img);
+    image.alt = links[index].alt;
+    image.draggable = false;
+    if (old) base *= old.naturalWidth / image.naturalWidth;
+    stage.replaceChildren(image);
+    layout();
+  }
+  function load(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const timeout = setTimeout(reject, 12000);
+      img.onload = () => { clearTimeout(timeout); resolve(img); };
+      img.onerror = () => { clearTimeout(timeout); reject(); };
+      img.src = src;
+    });
+  }
+  async function show(n) {
+    const ticket = ++generation;
+    reset();
+    index = (n + links.length) % links.length;
+    const item = links[index];
+    find('a').href = item.url;
+    find('.preview-label').textContent = item.title;
+    find('.preview-note').textContent = item.note || '';
+    count.textContent = (index + 1) + ' / ' + links.length;
+    count.setAttribute('aria-label', item.title + ', ' + (index + 1) + ' of ' + links.length);
+    prev.hidden = next.hidden = count.hidden = links.length < 2;
+    stage.setAttribute('aria-busy','true');
+    delay = setTimeout(() => { status.textContent = 'Loading screenshot…'; }, 400);
+    const current = () => ticket === generation && dialog.open;
+    let small;
+    if (item.thumb && item.thumb !== item.url) {
+      small = load(item.thumb).then(img => { if (current() && !image) display(img); }).catch(() => {});
+    }
+    try {
+      const full = await load(item.url);
+      if (current()) { display(full); status.textContent = ''; }
+    } catch {
+      await small;
+      if (current()) status.textContent = image ? 'Showing the smaller preview.' : 'Image unavailable. Try opening the original.';
+    } finally {
+      if (current()) { clearTimeout(delay); stage.removeAttribute('aria-busy'); }
+    }
+  }
+  function describe(link) {
+    const img = link.querySelector('img');
+    return {url:link.href, thumb:img?.currentSrc || img?.src,
+      title:link.dataset.preview, note:link.dataset.previewNote, alt:img?.alt || link.dataset.preview};
+  }
+  document.querySelectorAll('a[data-preview],a[data-preview-ref]').forEach(link => link.setAttribute('aria-haspopup','dialog'));
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[data-preview],a[data-preview-ref]');
+    if (!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    group = link.closest('[data-preview-gallery]') || document;
+    const selector = link.dataset.previewFrames;
+    if (selector) {
+      links = [...group.querySelectorAll(selector)].map(img => ({
+        url:img.dataset.full ? new URL(img.dataset.full,document.baseURI).href : img.src, thumb:img.currentSrc || img.src, alt:img.alt,
+        title:img.dataset.title || img.dataset.caption || link.dataset.preview, note:link.dataset.previewNote
+      }));
+    } else {
+      links = [...group.querySelectorAll('a[data-preview]')].filter(a =>
+        (a.closest('[data-preview-gallery]') || document) === group).map(describe);
+    }
+    const at = links.findIndex(item => item.url === link.href);
+    if (at < 0) return;
+    e.preventDefault();
+    present(link, at);
+  });
+  function present(link, at) {
+    owner = link;
+    document.documentElement.classList.add('preview-open');
+    dialog.showModal();
+    close.focus({preventScroll:true});
+    show(at);
+  }
+
+  // Tours can swap their visible slide, theme or source after page load.
+  // Resolve the selection on activation and freeze that set for the viewer.
+  window.studioScreens = function register({targets, items, selected, note}) {
+    const nodes = typeof targets === 'string' ? [...document.querySelectorAll(targets)] : targets;
+    nodes.forEach((node, i) => {
+      const picture = el => el.matches('img') ? el : el.querySelector('img');
+      if (!node.matches('a[href], button')) {
+        node.tabIndex = 0;
+        node.setAttribute('role','button');
+        if (!node.hasAttribute('aria-label')) {
+          node.setAttribute('aria-label', 'Enlarge ' + (picture(node)?.alt || 'screenshot'));
+        }
+        node.addEventListener('keydown', e => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          node.click();
+        });
+      }
+      node.dataset.enlarge = '';
+      node.setAttribute('aria-haspopup','dialog');
+      node.addEventListener('click', e => {
+        if (dialog.open || e.defaultPrevented || e.button || e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return;
+        const entries = items ? items() : nodes.map(el => {
+          const img = picture(el);
+          const caption = el.closest('figure')?.querySelector('figcaption');
+          return {img, url:el.href, title:el.dataset.title || caption?.textContent.trim()};
+        });
+        const start = selected ? selected(node, i) : i;
+        if (!entries[start]) return;
+        e.preventDefault();
+        links = entries.map(({img, url, alt, title}) => {
+          const thumb = img?.currentSrc || img?.src;
+          return {url:new URL(url || img?.dataset.full || thumb,document.baseURI).href,
+            thumb, alt:alt || img?.alt || img?.dataset.caption || title, title:title || img?.dataset.caption || alt || img?.alt, note};
+        });
+        group = document;
+        present(node, start);
+      });
+    });
+  };
+  document.querySelectorAll('[data-frames]').forEach(panel => {
+    const images = [...panel.querySelectorAll('img[data-caption]')];
+    if (!images.length) return;
+    panel.removeAttribute('aria-roledescription');
+    window.studioScreens({
+      targets:[panel],
+      items:() => images.map(img => ({img})),
+      selected:() => {
+        panel.closest('[data-walkthrough]')?.querySelector('[data-playing]')?.click();
+        return images.findIndex(img => img.hasAttribute('data-current'));
+      }
+    });
+  });
+  prev.addEventListener('click', () => show(index - 1));
+  next.addEventListener('click', () => show(index + 1));
+  plus.addEventListener('click', () => step(1));
+  minus.addEventListener('click', () => step(-1));
+  fit.addEventListener('click', () => zoom(1));
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    ++generation;
+    reset();
+    stage.removeAttribute('aria-busy');
+    document.documentElement.classList.remove('preview-open');
+    const target = owner.isConnected && owner.getClientRects().length ? owner : group.querySelector('a[data-preview]');
+    target?.focus({preventScroll:true});
+  });
+  dialog.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const pan = {ArrowLeft:[1,0], ArrowRight:[-1,0], ArrowUp:[0,1], ArrowDown:[0,-1]}[e.key];
+    if (e.key === '+' || e.key === '=') step(1);
+    else if (e.key === '-') step(-1);
+    else if (e.key === '0') zoom(1);
+    else if (e.key === 'Home' || e.key === 'End') show(e.key === 'Home' ? 0 : links.length - 1);
+    else if (pan && scale > 1 && !e.shiftKey) {
+      x += pan[0] * width * .18; y += pan[1] * height * .18; draw();
+    } else if (pan?.[0] && links.length > 1) show(index - pan[0]);
+    else return;
+    e.preventDefault();
+  });
+  function point(e) {
+    const rect = stage.getBoundingClientRect();
+    return {x:e.clientX - rect.left, y:e.clientY - rect.top};
+  }
+  stage.addEventListener('wheel', e => {
+    if (!image) return;
+    e.preventDefault();
+    const at = point(e);
+    const delta = e.deltaY * (e.deltaMode ? 16 : 1);
+    zoom(scale * Math.exp(-clamp(delta * (e.ctrlKey ? .01 : .002), -.5, .5)), at.x, at.y);
+  }, {passive:false});
+  // Track the image point between the fingers, including when both move in
+  // the same direction. Lifting one finger must never trigger a swipe.
+  function pair() {
+    const [a,b] = contacts.values();
+    return {x:(a.x+b.x)/2, y:(a.y+b.y)/2, span:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))};
+  }
+  stage.addEventListener('pointerdown', e => {
+    if (e.button || !image || contacts.size >= 2) return;
+    stage.setPointerCapture(e.pointerId);
+    const at = point(e);
+    contacts.set(e.pointerId, at);
+    if (contacts.size === 1) {
+      gesture = {start:at, onImage:e.target === image, moved:false, enlarged:scale > 1};
+    } else {
+      tap = null;
+      gesture.pinch = true;
+    }
+  });
+  stage.addEventListener('pointermove', e => {
+    const from = contacts.get(e.pointerId);
+    if (!from) return;
+    const at = point(e);
+    const before = contacts.size === 2 && pair();
+    contacts.set(e.pointerId, at);
+    if (before) {
+      const after = pair();
+      zoom(scale * after.span / before.span, before.x, before.y, after.x, after.y);
+    } else {
+      if (Math.hypot(at.x - gesture.start.x, at.y - gesture.start.y) > 6) gesture.moved = true;
+      if (scale > 1) { x += at.x - from.x; y += at.y - from.y; draw(); }
+    }
+  });
+  function finish(e) {
+    if (!contacts.delete(e.pointerId)) return;
+    if (e.type !== 'pointerup') { tap = null; gesture.pinch = true; }
+    if (contacts.size || gesture.pinch) return;
+    const at = point(e), dx = at.x - gesture.start.x, dy = at.y - gesture.start.y;
+    if (gesture.moved || Math.hypot(dx, dy) > 6) {
+      if (!gesture.enlarged && links.length > 1 && Math.abs(dx) > Math.max(44,Math.abs(dy)*1.6)) {
+        show(index + (dx < 0 ? 1 : -1));
+      }
+      tap = null;
+      return;
+    }
+    if (!gesture.onImage) {
+      if (scale > 1) zoom(1);
+      else dialog.close();
+      return;
+    }
+    const mouse = e.pointerType === 'mouse';
+    const twice = tap && e.timeStamp - tap.time < 325 && Math.hypot(at.x-tap.x, at.y-tap.y) < 32;
+    if (mouse || twice) {
+      // A mouse double-click should not immediately undo the first click.
+      if (!mouse || !twice) zoom(scale > 1 ? 1 : 2.25, at.x, at.y, width / 2, height / 2);
+      tap = null;
+    }
+    if (!twice) tap = {...at, time:e.timeStamp};
+  }
+  ['pointerup','pointercancel','lostpointercapture'].forEach(type => stage.addEventListener(type, finish));
+  if ('ResizeObserver' in window) new ResizeObserver(layout).observe(stage);
+  else window.addEventListener('resize', layout);
+})();
+</script>
+</body>
+</html>

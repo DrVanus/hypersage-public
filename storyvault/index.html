@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#100a21">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-itunes-app" content="app-id=6792759454">
+  <title>StoryVault — Branching AI adventures and 84 classics</title>
+  
+  <meta name="description" content="Step inside Dracula’s castle or invent a world of your own. Type your move and AI writes the next scene. Read all 84 classics offline and try 10 adventure turns free.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://hypersage.ai/storyvault/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="StoryVault — AI Adventures">
+  <meta property="og:description" content="Step inside Dracula’s castle or invent a world of your own. Type your move and AI writes the next scene. Read all 84 classics offline and try 10 adventure turns free.">
+  <meta property="og:url" content="https://hypersage.ai/storyvault/">
+  <meta property="og:site_name" content="StoryVault">
+  <meta property="og:image" content="https://hypersage.ai/storyvault/og-image.png?v=20261213a">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="StoryVault — branching tales, written with you, beside a glowing doorway in an enchanted library.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="StoryVault — AI Adventures">
+  <meta name="twitter:description" content="Step inside Dracula’s castle or invent a world of your own. Type your move and AI writes the next scene. Read all 84 classics offline and try 10 adventure turns free.">
+  <meta name="twitter:image" content="https://hypersage.ai/storyvault/og-image.png?v=20261213a">
+  <meta name="twitter:image:alt" content="StoryVault — branching tales, written with you, beside a glowing doorway in an enchanted library.">
+
+  <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
+  <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="image" href="screenshots/release135-adventure.webp?v=20261212a" fetchpriority="high">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0D0620;
+      --bg-deeper: #060312;
+      --fg: #F5F1E8;
+      --card: #171030;
+      --card-2: #1E1440;
+      --primary: #6B3FA0;
+      --primary-dark: #2D1450;
+      --primary-light: #9D6FD9;
+      --accent: #D9B57F;
+      --accent-light: #EBD3A4;
+      --accent-dark: #B8905A;
+      --muted-fg: #B8AEC6;
+      --tertiary-fg: #918799;
+      --border: rgba(217,181,127,0.16);
+      --border-strong: rgba(217,181,127,0.34);
+      --primary-glow: rgba(157,111,217,0.18);
+      --accent-glow: rgba(217,181,127,0.14);
+      --radius: 0.75rem;
+      --radius-lg: 1.125rem;
+      --gold-grad: linear-gradient(115deg, #F3E3BD 0%, #E4C48F 38%, #D9B57F 62%, #C09A62 100%);
+      --warm-grad: linear-gradient(135deg, var(--accent), var(--primary));
+      --ease: cubic-bezier(.22,.61,.36,1);
+    }
+
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Cosmic backdrop — deep purple nebulas + a sparse hand-placed starfield.
+       Pure CSS, one fixed layer, no images. */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(1.5px 1.5px at 8% 12%,  rgba(245,241,232,.55) 50%, transparent 51%),
+        radial-gradient(1px 1px     at 22% 34%, rgba(235,211,164,.45) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 37% 8%,  rgba(245,241,232,.35) 50%, transparent 51%),
+        radial-gradient(1px 1px     at 54% 22%, rgba(245,241,232,.5)  50%, transparent 51%),
+        radial-gradient(2px 2px     at 68% 6%,  rgba(235,211,164,.4)  50%, transparent 51%),
+        radial-gradient(1px 1px     at 79% 30%, rgba(245,241,232,.45) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 91% 14%, rgba(245,241,232,.4)  50%, transparent 51%),
+        radial-gradient(1px 1px     at 14% 64%, rgba(245,241,232,.3)  50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 45% 78%, rgba(235,211,164,.3)  50%, transparent 51%),
+        radial-gradient(1px 1px     at 72% 60%, rgba(245,241,232,.35) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 88% 82%, rgba(245,241,232,.3)  50%, transparent 51%),
+        radial-gradient(1px 1px     at 30% 92%, rgba(235,211,164,.35) 50%, transparent 51%),
+        radial-gradient(ellipse 80% 60% at 20% 0%, rgba(107,63,160,0.26), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 30%, rgba(157,111,217,0.13), transparent 70%),
+        radial-gradient(ellipse 70% 40% at 50% 100%, rgba(217,181,127,0.07), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    ::selection { background: rgba(157,111,217,.4); color: var(--fg); }
+
+    a { color: var(--accent); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--accent-light); }
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+    /* ===== Descender-safe display text =====
+       Every gradient-clipped or tight-leading display span gets breathing
+       room below the baseline: padding-bottom extends the paint box so
+       g/y/p/j descenders are never sheared, margin-bottom cancels the
+       layout shift. Applied via .grad and .safe-desc. */
+    .grad {
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      padding-bottom: 0.16em;
+      margin-bottom: -0.16em;
+    }
+    .safe-desc {
+      display: inline-block;
+      padding-bottom: 0.12em;
+      margin-bottom: -0.12em;
+    }
+
+    h1, h2, h3, h4 { text-wrap: balance; }
+    .section-block > .container > .lede, .cta-strip p, .adv-more, .screen-label, .section-eyebrow { text-wrap: balance; }
+    .hero-text .lede { text-wrap: balance; }
+
+    /* ===== Ornament divider ===== */
+    .ornament {
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      margin: 0 auto;
+      max-width: 420px;
+    }
+    .ornament::before, .ornament::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-strong));
+    }
+    .ornament::after {
+      background: linear-gradient(90deg, var(--border-strong), transparent);
+    }
+
+    /* ===== Scroll reveal (JS adds .js to <html>; no-JS stays visible) ===== */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .8s var(--ease), transform .8s var(--ease);
+    }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .js .reveal-stagger > * {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+    .js .reveal-stagger.in > * { opacity: 1; transform: none; }
+    .js .reveal-stagger.in > :nth-child(2) { transition-delay: .09s; }
+    .js .reveal-stagger.in > :nth-child(3) { transition-delay: .18s; }
+    .js .reveal-stagger.in > :nth-child(4) { transition-delay: .27s; }
+    .js .reveal-stagger.in > :nth-child(5) { transition-delay: .36s; }
+    .js .reveal-stagger.in > :nth-child(6) { transition-delay: .45s; }
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal, .js .reveal-stagger > * {
+        opacity: 1 !important; transform: none !important; transition: none !important;
+      }
+    }
+
+    /* ===== NAV ===== */
+    nav.site {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(13,6,32,0.72);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav.site .container {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px;
+      padding-top: 14px; padding-bottom: 14px;
+    }
+    nav.site .brand {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 800; color: var(--fg); font-size: 1.08rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    nav.site .brand img {
+      width: 36px; height: 36px;
+      border-radius: 9px;
+      box-shadow: 0 0 24px var(--accent-glow);
+    }
+    nav.site .links {
+      display: flex; gap: 26px;
+      font-size: 0.93rem;
+    }
+    nav.site .links a { color: var(--muted-fg); font-weight: 500; }
+    nav.site .links a:hover { color: var(--accent); }
+    .btn-nav {
+      display: inline-flex; align-items: center;
+      padding: 9px 18px;
+      font-size: 0.9rem; font-weight: 700;
+      color: var(--accent-light);
+      background: rgba(217,181,127,0.08);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      transition: background .2s, border-color .2s, transform .15s;
+      white-space: nowrap;
+    }
+    .btn-nav:hover {
+      background: rgba(217,181,127,0.16);
+      border-color: var(--accent);
+      color: var(--accent-light);
+      transform: translateY(-1px);
+    }
+    /* The mobile menu. Without it this rule hid all seven nav links below 860px
+       and offered nothing to reveal them: a phone visitor got the wordmark and
+       "See plans" and no way to reach How it works, Pro, FAQ or Support from the
+       top of the page. Same <details>/<summary> disclosure the other nine
+       subsites use, in this site's own tokens. */
+    .mobile-menu { display: none; position: relative; }
+    .mobile-menu > summary {
+      list-style: none; cursor: pointer; padding: 6px 10px;
+      border: 1px solid var(--border); border-radius: 10px;
+      color: var(--fg); font-weight: 800; font-size: 1.1rem; line-height: 1.3;
+    }
+    .mobile-menu > summary::-webkit-details-marker { display: none; }
+    .mobile-menu[open] > summary { background: var(--card); }
+    .mobile-links {
+      position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+      display: flex; flex-direction: column; gap: 2px; min-width: 200px;
+      /* --card, NOT --surface: this site defines no --surface token, and an
+         undefined custom property falls back to TRANSPARENT — the panel let the
+         hero type read straight through it. Check the token exists before
+         copying a pattern between subsites. */
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 8px; box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+    }
+    .mobile-links a { color: var(--fg); font-weight: 600; padding: 10px 12px; border-radius: 8px; }
+    .mobile-links a:hover { background: rgba(255,255,255,0.07); }
+    @media (max-width: 860px) {
+      nav.site .links { display: none; }
+      .mobile-menu { display: block; }
+    }
+    /* On a 360px phone the brand wordmark (nowrap), the CTA and the menu
+       together ran ~10px wider than the viewport and widened the whole page —
+       the nav was the last thing on the estate still doing it. Tighten only the
+       nav's own padding and gap at that width; no other element uses these. */
+    @media (max-width: 400px) {
+      nav.site .container { padding-left: 16px; padding-right: 16px; gap: 12px; }
+      nav.site .brand { font-size: 1rem; }
+      nav.site .brand img { width: 32px; height: 32px; }
+    }
+    /* 320px is tighter still: the brand, the Download pill and the menu
+       together were 13px over. Shrink the nav pill rather than dropping it —
+       it is the page's only above-the-fold store link. */
+    @media (max-width: 340px) {
+      nav.site .container { padding-left: 12px; padding-right: 12px; gap: 8px; }
+      .btn-nav { padding: 8px 12px; font-size: 0.82rem; }
+      nav.site .brand { font-size: 0.94rem; gap: 8px; }
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-warm {
+      position: relative;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 28px;
+      background: var(--warm-grad);
+      color: #fff; font-weight: 700; font-size: 1rem;
+      border-radius: var(--radius);
+      transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+      box-shadow:
+        0 8px 32px rgba(107,63,160,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.22);
+      overflow: hidden;
+    }
+    .btn-warm::after {          /* shine sweep */
+      content: '';
+      position: absolute; top: 0; bottom: 0; left: -80%;
+      width: 50%;
+      background: linear-gradient(105deg, transparent, rgba(255,255,255,0.28), transparent);
+      transform: skewX(-20deg);
+      transition: left .55s var(--ease);
+    }
+    .btn-warm:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 14px 44px rgba(107,63,160,0.55),
+        inset 0 1px 0 rgba(255,255,255,0.22);
+      color: #fff;
+    }
+    .btn-warm:hover::after { left: 130%; }
+    @media (prefers-reduced-motion: reduce) { .btn-warm::after { display: none; } }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 24px;
+      color: var(--accent);
+      background: rgba(217,181,127,0.05);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      font-weight: 600; font-size: 1rem;
+      transition: background .2s, border-color .2s, transform .15s;
+    }
+    .btn-outline:hover {
+      background: rgba(217,181,127,0.12);
+      border-color: var(--accent);
+      color: var(--accent-light);
+      transform: translateY(-2px);
+    }
+
+    /* ===== HERO ===== */
+    /* Decorative glows may bleed visually, but they must not widen the page.
+       The .hero-image::after glow sits at left/right: -70px, which pushed the document 46px past the
+       viewport at every width where the container is viewport-bound. This
+       section spans the full viewport, so `clip` removes only the part that
+       was already off-screen — nothing visible changes. `clip` (not `hidden`)
+       creates no scroll container, so sticky and inner scrollers still work. */
+    section.hero { overflow-x: clip; }
+    section.hero {
+      padding: 88px 0 96px;
+      position: relative;
+    }
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 64px;
+      align-items: center;
+    }
+    @media (max-width: 719px) {
+      .hero-layout { grid-template-columns: 1fr; gap: 48px; text-align: center; }
+      section.hero { padding: 56px 0 72px; }
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      padding: 7px 14px;
+      background: var(--accent-glow);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+    .hero-eyebrow::before { content: '✦'; font-size: 0.7rem; }
+    .hero-text h1 {
+      font-family: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+    }
+    .hero-text h1 .italic-anything {
+      font-style: italic; font-weight: 600;
+    }
+    .hero-text .lede {
+      font-size: 1.16rem;
+      color: var(--muted-fg);
+      max-width: 540px;
+      margin-bottom: 34px;
+      line-height: 1.75;
+    }
+    @media (max-width: 719px) { .hero-text .lede { margin-left: auto; margin-right: auto; } }
+
+    .hero-buttons {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    @media (max-width: 719px) { .hero-buttons { justify-content: center; } }
+
+    .hero-trust {
+      display: flex; flex-wrap: wrap; gap: 10px 22px;
+      font-size: 0.85rem;
+      color: var(--tertiary-fg);
+      letter-spacing: 0.02em;
+    }
+    @media (max-width: 719px) { .hero-trust { justify-content: center; } }
+    /* Three short promises do not fit one phone line; stack them rather than strand the last. */
+    @media (max-width: 460px) { .hero-trust { flex-direction: column; align-items: flex-start; width: fit-content; margin-inline: auto; gap: 6px; } }
+    .hero-trust span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-trust span::before {
+      content: '✦';
+      color: var(--accent-dark);
+      font-size: 0.62rem;
+    }
+
+    .hero-image { position: relative; display: flex; justify-content: center; }
+    .hero-image::after {
+      content: '';
+      position: absolute;
+      inset: -70px;
+      background: radial-gradient(ellipse at center, var(--primary-glow), transparent 62%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    @media (max-width: 880px) {
+      /* Keep the atmospheric glow inside the mobile viewport. A negative
+         horizontal inset otherwise widens the document by roughly 46px. */
+      .hero-image::after { inset: -70px 0; }
+    }
+    /* floating sparks around the hero device */
+    .hero-spark {
+      position: absolute;
+      color: var(--accent);
+      opacity: .6;
+      pointer-events: none;
+      animation: spark-float 7s ease-in-out infinite;
+      text-shadow: 0 0 14px rgba(217,181,127,.6);
+    }
+    .hero-spark.s1 { top: 6%;  left: 4%;  font-size: 1rem;    animation-delay: 0s; }
+    .hero-spark.s2 { top: 22%; right: 2%; font-size: 0.7rem;  animation-delay: 1.6s; }
+    .hero-spark.s3 { bottom: 14%; left: 8%; font-size: 0.8rem; animation-delay: 3.2s; }
+    .hero-spark.s4 { bottom: 4%; right: 10%; font-size: 0.6rem; animation-delay: 4.8s; }
+    @keyframes spark-float {
+      0%, 100% { transform: translateY(0);    opacity: .35; }
+      50%      { transform: translateY(-12px); opacity: .8; }
+    }
+    @media (prefers-reduced-motion: reduce) { .hero-spark { animation: none; } }
+
+    /* ===== iPHONE DEVICE FRAME =====
+       Dark titanium bezel wrapping a real capture. Screenshots carry
+       their own status bar + Dynamic Island, so the frame is a rounded
+       bezel + screen clip — no faux notch needed. */
+    .device {
+      position: relative;
+      width: 100%;
+      max-width: 288px;
+      margin: 0 auto;
+      padding: 9px;
+      border-radius: 44px;
+      background: linear-gradient(155deg, #453a68 0%, #191033 45%, #0b0620 100%);
+      box-shadow:
+        0 30px 70px rgba(6,3,18,0.72),
+        0 0 0 1px rgba(217,181,127,0.16),
+        inset 0 1px 1px rgba(255,255,255,0.08),
+        inset 0 0 0 1px rgba(0,0,0,0.5);
+    }
+    .device img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 36px;
+      background: var(--bg-deeper);
+    }
+    .turn-player-caption {
+      margin-top: 14px; text-align: center; color: var(--muted-fg);
+      font-size: 0.9rem; min-height: 2.6em; max-width: 320px;
+      margin-left: auto; margin-right: auto;
+      position: relative; z-index: 1; /* above the phone's drop shadow, which greyed it */
+    }
+    /* Side buttons — titanium rails */
+    .device::before,
+    .device::after {
+      content: '';
+      position: absolute;
+      width: 3px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #55487a, #241844);
+    }
+    .device::before { left: -3px; top: 116px; height: 56px; }
+    .device::after  { right: -3px; top: 132px; height: 64px; }
+    .device.device-hero { max-width: 344px; }
+    @media (max-width: 880px) { .device.device-hero { max-width: 300px; } }
+
+    /* Floor shadow under a device */
+    .device-stage { position: relative; }
+    .device-stage::after {
+      content: '';
+      position: absolute;
+      left: 50%; bottom: -26px;
+      width: 68%; height: 30px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(6,3,18,0.65), transparent 70%);
+      pointer-events: none;
+    }
+
+    /* A stable first frame, with reader-controlled browsing. */
+    .hero-image .device-stage { --step-color: var(--accent-light); }
+    .hero-carousel { position: relative; isolation: isolate; width: 100%; aspect-ratio: 720 / 1564; }
+    .hero-carousel img { position: absolute; inset: 0; opacity: 0; }
+    .hero-carousel img[data-current] { opacity: 1; z-index: 1; }
+    .gallery-controls[data-controls] { gap: 10px; margin-top: 22px; }
+    .gallery-controls p { text-align: center; font-size: .8rem; line-height: 1.5; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    #gallery-caption [data-position] { display: block; color: var(--muted-fg); font-size: .72rem; letter-spacing: .1em; margin: 0; }
+    /* ===== STATS STRIP ===== */
+    .stats-strip {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 0;
+      padding: 34px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin: 24px 0 48px;
+      background:
+        linear-gradient(180deg, rgba(30,20,64,0.55), rgba(23,16,48,0.55));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+    .stat {
+      text-align: center;
+      min-width: 150px;
+      flex: 1 1 150px;
+      padding: 6px 18px;
+      position: relative;
+    }
+    .stat + .stat::before {
+      content: '';
+      position: absolute; left: 0; top: 50%;
+      transform: translateY(-50%);
+      height: 44px; width: 1px;
+      background: linear-gradient(180deg, transparent, var(--border-strong), transparent);
+    }
+    @media (max-width: 700px) {
+      .stat { flex: 1 1 42%; padding: 14px 8px; }
+      .stat:nth-child(3)::before { display: none; }
+    }
+    @media (max-width: 366px) { .stat + .stat::before { display: none; } }
+    .stat-value {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700; font-size: 2.3rem;
+      line-height: 1.25;
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.78rem; color: var(--muted-fg);
+      text-transform: uppercase; letter-spacing: 0.14em;
+      margin-top: 4px;
+    }
+
+    /* ===== SECTION ===== */
+    section { position: relative; }
+    .section-block { padding: 96px 0; }
+    .section-block.tight { padding: 72px 0; }
+    @media (max-width: 700px) {
+      .section-block { padding: 64px 0; }
+      .section-block.tight { padding: 52px 0; }
+    }
+    .section-eyebrow {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.76rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 16px;
+    }
+    .section-eyebrow::before {
+      content: '';
+      width: 28px; height: 1px;
+      background: var(--accent-dark);
+    }
+    .section-eyebrow.center {
+      justify-content: center;
+      text-align: center;
+    }
+    .section-eyebrow.center::after {
+      content: '';
+      width: 28px; height: 1px;
+      background: var(--accent-dark);
+    }
+    .section-block h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700; font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.22; letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .section-block h2 em {
+      font-style: italic; font-weight: 600;
+    }
+    .section-block .lede {
+      color: var(--muted-fg); font-size: 1.08rem;
+      max-width: 660px; margin-bottom: 52px;
+      line-height: 1.75;
+    }
+
+    /* ===== FEATURES ===== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+    .feature-card {
+      position: relative;
+      padding: 30px 28px;
+      background: linear-gradient(180deg, var(--card-2), var(--card));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: transform .25s var(--ease), border-color .25s, box-shadow .25s;
+      overflow: hidden;
+    }
+    .feature-card::before {          /* top hairline glint */
+      content: '';
+      position: absolute; top: 0; left: 12%; right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(217,181,127,.35), transparent);
+      opacity: 0;
+      transition: opacity .25s;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-strong);
+      box-shadow: 0 20px 52px rgba(6,3,18,0.6), 0 0 0 1px rgba(217,181,127,0.06);
+    }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-card .icon-box {
+      width: 50px; height: 50px;
+      border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(150deg, rgba(157,111,217,0.22), rgba(107,63,160,0.10));
+      border: 1px solid rgba(157,111,217,0.32);
+      margin-bottom: 18px;
+      color: var(--primary-light);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .feature-card .icon-box svg { width: 25px; height: 25px; display: block; }
+    .feature-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 600;
+      font-size: 1.32rem; line-height: 1.28;
+      margin-bottom: 9px;
+      padding-bottom: 0.08em;   /* descender room for g/y in serif titles */
+    }
+    .feature-card p {
+      color: var(--muted-fg);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    /* ===== A SINGLE, CONCRETE INTRODUCTION TO AI ADVENTURE ===== */
+    .adventure-intro { text-align: center; max-width: 760px; margin: 0 auto 40px; }
+    .adventure-intro h2 { margin-bottom: 20px; }
+    .journey-steps {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 920px;
+      margin: 0 auto 48px;
+      padding: 22px 0;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border);
+      gap: 24px;
+    }
+    .journey-steps li { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+    .journey-number { flex: none; white-space: nowrap; color: var(--accent); font-family: 'Playfair Display', Georgia, serif; font-size: 1.1rem; line-height: 1.55; }
+    .journey-steps h3 { font-size: .94rem; font-weight: 600; margin-bottom: 5px; }
+    .journey-steps p { color: var(--muted-fg); font-size: .86rem; line-height: 1.6; }
+    .adventure-section { position: relative; background: radial-gradient(ellipse at 22% 65%, rgba(107,63,160,.12), transparent 65%); }
+    .section-anchor { display: block; scroll-margin-top: var(--nav-height, 5rem); }
+    .adventure-section .adv-hero-grid { margin-bottom: 0; }
+    .turn-example-label { margin-bottom: 10px; color: var(--muted-fg); font-size: .75rem; letter-spacing: .04em; }
+    .worlds-section { border-top: 1px solid var(--border); }
+    @media (max-width: 600px) {
+      .adventure-intro { margin-bottom: 28px; }
+      .journey-steps { grid-template-columns: 1fr; gap: 17px; margin-bottom: 36px; padding: 22px 0; }
+      .journey-number { flex: 0 0 26px; }
+      .journey-steps h3 { margin-bottom: 2px; }
+    }
+
+    /* ===== SCREENS STRIP ===== */
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      align-items: start;
+    }
+    @media (max-width: 880px) {
+      .screens-grid { grid-template-columns: repeat(2, 1fr); gap: 40px 20px; }
+    }
+    /* On a phone the 2x2 grid shrank each capture to ~150px wide — too small
+       to read a word of it. Below 560px the strip becomes a swipe row of
+       near-full-size phones, bled to the screen edge, with the next one
+       peeking in so the row reads as scrollable. The row scrolls inside
+       itself; the page never scrolls sideways. */
+    @media (max-width: 560px) {
+      .screens-grid {
+        display: flex;
+        gap: 18px;
+        margin: 0 -24px;
+        padding: 12px 24px 44px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 24px;
+        scrollbar-width: none;
+      }
+      .screens-grid::-webkit-scrollbar { display: none; }
+      .screens-grid > .screen-card {
+        flex: 0 0 76%;
+        max-width: 280px;
+        scroll-snap-align: start;
+      }
+    }
+    .screen-card { text-align: center; }
+    .screen-card .device {
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    }
+    .screen-card:hover .device {
+      transform: translateY(-9px);
+      box-shadow:
+        0 36px 84px rgba(107,63,160,0.42),
+        0 0 0 1px rgba(217,181,127,0.24),
+        inset 0 1px 1px rgba(255,255,255,0.08),
+        inset 0 0 0 1px rgba(0,0,0,0.5);
+    }
+    .screen-card .screen-label {
+      position: relative; z-index: 1;
+      margin-top: 18px;
+      font-size: 0.86rem;
+      color: var(--muted-fg);
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+    }
+    .screen-card .screen-label strong {
+      display: block;
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 1.02rem;
+      margin-bottom: 3px;
+      padding-bottom: 0.08em;
+    }
+
+    .narration { max-width: 620px; margin: 40px auto 0; text-align: center; }
+    .narration figcaption { color: var(--fg); font-size: 1rem; text-wrap: balance; }
+    .narrators { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .narrators [data-sample] {
+      flex: 1 1 0; display: flex; justify-content: center; align-items: center; gap: 10px;
+      padding: 10px; color: var(--fg); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      background: linear-gradient(var(--accent) 0 0) left bottom / var(--elapsed, 0%) 3px no-repeat, var(--card);
+      cursor: pointer; font: inherit; font-size: .9rem;
+    }
+    .narrators :is([data-sample]:hover, [data-state=playing], [data-state=loading]) {
+      border-color: var(--border-strong); color: var(--accent-light); background-color: var(--accent-glow);
+    }
+    .narrators span { position: relative; }
+    .narrators img { display: block; border-radius: 50%; }
+    .narrators span::after {
+      content: ''; position: absolute; right: -2px; bottom: 0; width: 20px; height: 20px;
+      border-radius: 50%; background: var(--accent-light); box-shadow: 0 0 0 2px var(--card);
+    }
+    .narrators span::before {
+      content: ''; position: absolute; z-index: 1; right: 4px; bottom: 5px; width: 7px; height: 10px;
+      background: var(--bg-deeper); clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+    .narrators :is([data-state=playing], [data-state=loading]) span::before {
+      right: 5px; width: 6px; background: transparent; border-inline: 2px solid var(--bg-deeper); clip-path: none;
+    }
+    .narration summary { cursor: pointer; width: fit-content; margin: auto; padding: 12px; color: var(--accent-light); font-size: .9rem; }
+    .narration p { font-family: 'Playfair Display', Georgia, serif; text-align: left; line-height: 1.85; }
+    .narration [role=status] { font-size: .85rem; color: var(--muted-fg); }
+    @media (max-width: 600px) {
+      .narrators { gap: 6px; }
+      .narrators [data-sample] { flex-direction: column; gap: 6px; font-size: .82rem; padding: 10px 3px; }
+      .narrators img { width: 54px; height: 54px; }
+    }
+
+    /* ===== LIBRARY CHIPS ===== */
+    .library-tape {
+      display: flex; gap: 13px; flex-wrap: wrap;
+      justify-content: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .library-chip {
+      padding: 10px 18px;
+      background: linear-gradient(180deg, rgba(30,20,64,0.6), rgba(23,16,48,0.6));
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.92rem;
+      color: var(--muted-fg);
+      transition: border-color .2s, color .2s, transform .2s, box-shadow .2s;
+    }
+    .library-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(6,3,18,0.5);
+    }
+    .library-chip em {
+      font-style: italic;
+      color: var(--accent-light);
+    }
+
+    /* ===== PRO PLANS ===== */
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    @media (max-width: 800px) { .plans { grid-template-columns: 1fr; max-width: 460px; } }
+
+    .plan {
+      padding: 36px 32px;
+      background: linear-gradient(180deg, var(--card-2), var(--card));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      position: relative;
+      transition: transform .25s var(--ease), box-shadow .25s;
+    }
+    .plan:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 52px rgba(6,3,18,0.55);
+    }
+    .plan.featured {
+      border: 1px solid transparent;
+      background:
+        linear-gradient(180deg, #241948, var(--card-2)) padding-box,
+        linear-gradient(160deg, rgba(235,211,164,.75), rgba(217,181,127,.25) 40%, rgba(107,63,160,.5)) border-box;
+      box-shadow: 0 18px 56px rgba(107,63,160,0.28);
+    }
+    .plan.featured::before {
+      content: 'Best Value';
+      position: absolute;
+      top: -13px; right: 22px;
+      padding: 5px 14px;
+      background: var(--gold-grad);
+      color: var(--primary-dark);
+      font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.1em;
+      border-radius: 999px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 16px rgba(217,181,127,0.35);
+    }
+    .plan h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 600; font-size: 1.45rem;
+      line-height: 1.3;
+      margin-bottom: 2px;
+      padding-bottom: 0.08em;
+    }
+    .plan .price {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700; font-size: 2.6rem;
+      line-height: 1.3;
+      margin: 10px 0 2px;
+    }
+    .plan .period {
+      color: var(--muted-fg); font-size: 0.94rem;
+      margin-bottom: 26px;
+    }
+    .plan ul { list-style: none; }
+    .plan li {
+      padding: 9px 0 9px 28px;
+      font-size: 0.96rem;
+      position: relative;
+      color: var(--fg);
+    }
+    .plan li::before {
+      content: '✦';
+      position: absolute; left: 2px; top: 9px;
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-shadow: 0 0 8px rgba(217,181,127,0.5);
+    }
+    .plan li.muted { color: var(--muted-fg); }
+    .plan li.muted::before { color: var(--tertiary-fg); text-shadow: none; }
+
+    /* ===== AI ADVENTURE SHOWCASE ===== */
+    .adv-hero-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 56px;
+      align-items: center;
+      margin-bottom: 72px;
+    }
+    @media (max-width: 880px) { .adv-hero-grid { grid-template-columns: 1fr; gap: 44px; } }
+
+    /* The "turn" panel — a stylized rendition of an adventure turn using
+       the app's real opening prose and choice-chip idiom. */
+    .turn-panel {
+      background: linear-gradient(180deg, var(--card-2), var(--card));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px 30px 26px;
+      box-shadow: 0 24px 64px rgba(6,3,18,0.55), inset 0 1px 0 rgba(255,255,255,0.05);
+      position: relative;
+    }
+    .turn-panel .turn-kicker {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .turn-panel .turn-kicker::after {
+      content: '';
+      flex: 1; height: 1px;
+      background: linear-gradient(90deg, var(--border-strong), transparent);
+    }
+    .turn-panel .prose {
+      font-family: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--fg);
+      margin-bottom: 22px;
+    }
+    .turn-panel .prose em { color: var(--accent-light); }
+    .turn-choices { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .turn-choice {
+      display: flex; align-items: center; gap: 12px;
+      text-align: left;
+      padding: 13px 16px;
+      background: rgba(217,181,127,0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--fg);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .turn-choice .n {
+      flex: 0 0 26px; height: 26px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700; font-size: 0.85rem;
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      border-radius: 50%;
+      background: var(--accent-glow);
+    }
+    .turn-custom {
+      margin-top: 12px;
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 16px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      color: var(--tertiary-fg);
+      font-size: 0.92rem;
+      font-style: italic;
+    }
+    .turn-custom::before { content: '✎'; color: var(--accent); font-style: normal; }
+    /* Genre scenario cards — real painted covers + catalog copy. */
+    .adv-worlds-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    @media (max-width: 900px) { .adv-worlds-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .adv-worlds-grid { grid-template-columns: 1fr; } }
+    .world-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+      transition: transform .3s var(--ease), box-shadow .3s, border-color .3s;
+    }
+    .world-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-strong);
+      box-shadow: 0 26px 64px rgba(6,3,18,0.65);
+    }
+    .world-card img {
+      display: block;
+      width: 100%;
+      /* height:auto is LOAD-BEARING. The tags carry width/height attributes for
+         CLS, which set a definite height, and aspect-ratio only computes a
+         dimension when the other is auto — so 4/5 was ignored and the paintings
+         rendered 341x600 (0.57) instead of 341x426. object-fit:cover then
+         cropped the extra off the scenario art. Fixed 2026-08-25; the same trap
+         is documented on quietoak's .hero-image img. */
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      transition: transform .5s var(--ease);
+    }
+    .world-card:hover img { transform: scale(1.04); }
+    .world-card .world-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 30%, rgba(6,3,18,0.55) 62%, rgba(6,3,18,0.93));
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 20px;
+    }
+    .world-card .world-genre {
+      align-self: flex-start;
+      font-size: 0.66rem; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--primary-dark);
+      background: var(--gold-grad);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .world-card h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      color: #fff;
+      margin-bottom: 5px;
+      padding-bottom: 0.08em;
+    }
+    .world-card .world-tagline {
+      font-size: 0.88rem;
+      color: rgba(245,241,232,0.82);
+      line-height: 1.5;
+    }
+    .adv-more {
+      text-align: center;
+      margin-top: 30px;
+      color: var(--muted-fg);
+      font-size: 0.95rem;
+    }
+    .adv-more strong { color: var(--accent); font-weight: 600; }
+
+    /* ===== FAQ ===== */
+    .faq-list { max-width: 740px; margin: 0 auto; }
+    details.faq {
+      padding: 4px 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(30,20,64,0.35), rgba(23,16,48,0.35));
+      margin-bottom: 12px;
+      transition: border-color .2s;
+    }
+    details.faq:hover { border-color: var(--border-strong); }
+    details.faq[open] { border-color: var(--border-strong); }
+    details.faq summary {
+      font-weight: 600; font-size: 1.02rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px;
+      padding: 15px 0;
+      color: var(--fg); text-wrap: balance;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after {
+      content: '+';
+      flex: 0 0 auto;
+      color: var(--accent);
+      font-weight: 400; font-size: 1.45rem;
+      line-height: 1;
+      transition: transform .25s var(--ease);
+    }
+    details.faq[open] summary::after { transform: rotate(45deg); }
+    /* The whole card row reacts to a tap, not only the words. */
+    details.faq summary { position: relative; }
+    details.faq summary::before { content: ''; position: absolute; inset: -4px -22px; }
+    details.faq[open] summary::before { bottom: 0; }
+    details.faq p {
+      padding-bottom: 18px;
+      color: var(--muted-fg);
+      font-size: 0.97rem; line-height: 1.75;
+    }
+
+    /* ===== DATA PATH (inside the "does the AI train on my stories?" answer) =====
+       The answer above, drawn: your input → our backend → Anthropic's Claude for
+       the next page (OpenAI as the failover) and OpenAI for scene art and voice
+       narration, stored on neither end. Same connector idiom as the branch map —
+       stretched SVG fans on wide, hairline drops on narrow. */
+    .datapath { margin: 2px 0 20px; }
+    .dp-flow {
+      display: grid;
+      grid-template-columns: 1fr 44px 1fr 44px 1.05fr;
+      align-items: center;
+    }
+    .dp-node {
+      position: relative;
+      padding: 11px 13px;
+      background: rgba(217,181,127,0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .dp-node.dp-hub {
+      border-color: var(--border-strong);
+      background: rgba(217,181,127,0.09);
+    }
+    .dp-node b {
+      display: block;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 600; font-size: 0.97rem; line-height: 1.3;
+      color: var(--accent-light);
+      padding-bottom: 0.08em;
+    }
+    .dp-node i {
+      display: block;
+      font-style: normal;
+      font-size: 0.78rem; line-height: 1.5;
+      color: var(--muted-fg);
+      margin-top: 2px;
+    }
+    /* Dashed qualifier chip: the thing above it is conditional, not the default
+       path (the Claude failover; scene art being Pro-only and metered). */
+    .dp-chip {
+      display: block;
+      margin-top: 9px;
+      padding: 5px 9px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 9px;
+      font-size: 0.74rem; line-height: 1.45;
+      color: var(--muted-fg);
+    }
+    .dp-ends {
+      position: relative;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .dp-fan { width: 100%; height: 100%; min-height: 88px; align-self: stretch; display: block; }
+    .dp-fan path {
+      fill: none;
+      stroke: var(--border-strong);
+      stroke-width: 1.4;
+      vector-effect: non-scaling-stroke;
+    }
+    /* Two provider destinations; the gold edge identifies the text provider. */
+    .dp-fan path.dp-live {
+      stroke: var(--accent);
+      stroke-width: 2;
+      filter: drop-shadow(0 0 5px rgba(217,181,127,0.35));
+    }
+    .dp-seal { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 16px; }
+    .dp-seal span {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(30,20,64,0.6), rgba(23,16,48,0.6));
+      font-size: 0.78rem; line-height: 1.5;
+      color: var(--muted-fg);
+    }
+    .dp-seal span::before { content: '✦'; color: var(--accent); font-size: 0.62rem; }
+    @media (max-width: 700px) {
+      /* Stack: the fans go, hairline drops carry the flow downward instead. */
+      .dp-flow { grid-template-columns: 1fr; }
+      .dp-fan { display: none; }
+      .dp-node.dp-hub, .dp-ends { margin-top: 30px; }
+      .dp-node.dp-hub::before, .dp-ends::before {
+        content: '';
+        position: absolute;
+        left: 50%; top: -24px;
+        width: 1px; height: 18px;
+        background: linear-gradient(180deg, transparent, var(--accent));
+      }
+    }
+
+    /* ===== CTA STRIP ===== */
+    .cta-strip {
+      text-align: center;
+      padding: 96px 24px 104px;
+      background:
+        radial-gradient(ellipse 60% 80% at center, var(--primary-glow), transparent 70%),
+        linear-gradient(180deg, var(--card), var(--bg-deeper));
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-strip .ornament { margin-bottom: 30px; }
+    .cta-strip h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700; font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      line-height: 1.22;
+      margin-bottom: 16px;
+    }
+    .cta-strip h2 em { font-style: italic; font-weight: 600; }
+    .cta-strip p {
+      color: var(--muted-fg);
+      font-size: 1.1rem; margin-bottom: 34px;
+      max-width: 540px; margin-left: auto; margin-right: auto;
+      line-height: 1.75;
+    }
+
+    /* ===== FOOTER ===== */
+    footer.site {
+      padding: 52px 24px 56px;
+      color: var(--tertiary-fg);
+      font-size: 0.9rem;
+      background: var(--bg-deeper);
+      border-top: 1px solid var(--border);
+    }
+    footer.site .footer-inner {
+      max-width: 1072px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      position: relative; z-index: 1;
+    }
+    footer.site .brand {
+      display: flex; align-items: center; gap: 12px;
+      color: var(--fg); font-weight: 700;
+    }
+    footer.site .brand img { width: 30px; height: 30px; border-radius: 7px; }
+    footer.site .brand small {
+      display: block;
+      color: var(--tertiary-fg); font-weight: 400; font-size: 0.8rem;
+    }
+    footer.site .links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-block: -8px; }
+    footer.site .links a { padding: 8px 0; color: var(--muted-fg); }
+    footer.site .links a:hover { color: var(--accent); }
+    footer.site .copyright {
+      width: 100%;
+      margin-top: 26px; padding-top: 22px;
+      border-top: 1px solid rgba(217,181,127,0.08);
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      footer.site .footer-inner { flex-direction: column; text-align: center; }
+      footer.site .brand { flex-direction: column; }
+      footer.site .links { justify-content: center; max-width: 240px; margin-left: auto; margin-right: auto; }
+    }
+
+    /* ===== Sibling apps strip (footer) ===== */
+    footer.site .hs-more {
+      width: 100%;
+      margin-top: 30px; padding-top: 26px;
+      border-top: 1px solid rgba(217,181,127,0.08);
+    }
+    footer.site .hs-more h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 600;
+      font-size: 1.06rem; line-height: 1.3;
+      color: var(--fg);
+      margin-bottom: 14px;
+      padding-bottom: 0.08em;   /* descender room, as elsewhere */
+    }
+    footer.site .hs-more-list { display: flex; flex-wrap: wrap; gap: 9px 10px; }
+    footer.site .hs-more-list a {
+      max-width: 100%;
+      padding: 6px 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--muted-fg);
+      font-size: 0.82rem; line-height: 1.5;
+      overflow-wrap: break-word;
+      transition: color .2s, background .2s, border-color .2s;
+    }
+    footer.site .hs-more-list a:hover {
+      color: var(--accent);
+      background: var(--card-2);
+      border-color: var(--border-strong);
+    }
+    @media (max-width: 640px) {
+      footer.site .hs-more { text-align: center; }
+      footer.site .hs-more-list { justify-content: center; }
+    }
+
+
+    /* StoryVault, October 2026: a painted entrance into the library. */
+    :root {
+      --bg: #100a21;
+      --bg-deeper: #090613;
+      --tertiary-fg: #b2a5bd;
+      --warm-grad: linear-gradient(115deg, #efdab1, #d5ad76);
+      --hero-art: url("art/vault-hero-20261030.webp");
+    }
+    body::before {
+      background:
+        radial-gradient(ellipse 75% 60% at 100% 25%, rgba(102,64,143,.12), transparent 70%),
+        radial-gradient(ellipse 60% 60% at 0% 85%, rgba(168,112,61,.09), transparent 70%);
+    }
+    body::after {
+      content: ''; pointer-events: none; position: fixed; inset: 0; z-index: 0; opacity: .16;
+      background-image: url("art/paper-grain.svg");
+    }
+    .skip-link { position: fixed; left: 16px; top: 12px; transform: translateY(calc(-100% - 24px)); max-width: calc(100% - 32px); z-index: 100; padding: 12px 18px; background: var(--accent-light); color: var(--bg-deeper); border-radius: 8px; }
+    .skip-link:focus { transform: none; color: var(--bg-deeper); }
+    section[id], #main, #narration { scroll-margin-top: calc(var(--nav-height, 5rem) + 24px); }
+    nav.site { background: rgba(16,10,33,.92); }
+    nav.site .links { gap: 20px; font-size: .84rem; }
+    .mobile-menu > summary { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+    .btn-nav { min-height: 44px; }
+    .btn-warm { color: var(--bg-deeper); box-shadow: 0 8px 34px rgba(185,132,65,.16), inset 0 1px 0 rgba(255,255,255,.35); }
+    .btn-warm:hover { color: var(--bg-deeper); box-shadow: 0 12px 34px rgba(185,132,65,.25); }
+    section.hero { isolation: isolate; padding: 56px 0 76px; }
+    section.hero::before {
+      content: ''; position: absolute; inset: 0; z-index: -2;
+      background-image: var(--hero-art);
+      background-size: cover; background-position: center;
+    }
+    section.hero::after {
+      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(90deg, rgba(16,10,33,.84), rgba(16,10,33,.46) 43%, rgba(16,10,33,.05) 73%, rgba(16,10,33,.18)),
+                  linear-gradient(0deg, var(--bg) 0%, transparent 27%, rgba(16,10,33,.12) 100%);
+    }
+    .hero-layout { gap: 48px; }
+    .hero-text { padding: 16px 0 30px; }
+    .hero-text h1 { font-size: clamp(2.75rem, 5.3vw, 4.25rem); line-height: 1.12; }
+    .hero-text .lede { color: #d3c9df; font-size: 1.08rem; }
+    .hero-eyebrow { background: rgba(22,13,36,.72); border-color: rgba(217,181,127,.32); }
+    .hero-trust { color: #c8bad2; gap: 10px 18px; font-size: .78rem; }
+    .hero-image .device-stage { width: min(100%, 310px); }
+    .device.device-hero { max-width: 310px; }
+    .hero-image::after { background: radial-gradient(ellipse at center, rgba(218,168,83,.15), transparent 65%); }
+    .hero-spark { animation: none; opacity: .55; }
+    .stats-strip { margin-top: 0; background: linear-gradient(110deg, rgba(51,33,62,.55), rgba(22,16,36,.8)); }
+    .stat-value { font-size: 2rem; }
+    .world-card { border-color: rgba(217,181,127,.26); }
+    .screen-card .screen-label strong { color: var(--accent-light); }
+    .cta-strip { background: radial-gradient(ellipse at center top, rgba(169,117,58,.14), transparent 70%), var(--bg-deeper); }
+    @media (max-width: 1090px) {
+      nav.site .links { display: none; }
+      .mobile-menu { display: block; }
+      nav.site .container { justify-content: flex-start; }
+      nav.site .brand { margin-right: auto; }
+    }
+    @media (min-width: 720px) and (max-width: 880px) {
+      .hero-layout { grid-template-columns: minmax(0, 1fr) 39%; gap: 24px; }
+      .hero-text h1 { font-size: clamp(2.3rem, 5.15vw, 2.75rem); }
+      .hero-eyebrow { letter-spacing: .12em; }
+      .hero-text .lede { font-size: 1rem; margin-bottom: 24px; }
+    }
+    /* Leave room for the caption and both arrows in landscape. */
+    @media (min-width: 720px) and (max-height: 880px) {
+      section.hero { padding: 24px 0 36px; }
+      .hero-image .device-stage { width: clamp(236px, calc(46svh - 78px), 310px); }
+      .gallery-controls[data-controls] { min-height: 56px; margin-top: 14px; }
+    }
+    @media (max-width: 719px) {
+      section.hero { padding: 42px 0 56px; }
+      section.hero::before { background-position: 68% center; }
+      section.hero::after { background: linear-gradient(180deg, rgba(16,10,33,.87), rgba(16,10,33,.6) 40%, rgba(16,10,33,.18) 72%, var(--bg)); }
+      .hero-layout { gap: 28px; }
+      .hero-text { padding: 0; }
+      .hero-text h1 { font-size: clamp(2.6rem, 8vw, 4rem); }
+      .hero-text .lede { max-width: 530px; margin-bottom: 24px; }
+      .hero-eyebrow { margin-bottom: 18px; }
+      .hero-buttons { margin-bottom: 20px; }
+      .hero-image .device-stage { width: 274px; }
+    }
+    @media (max-width: 560px) {
+      :root { --hero-art: url("art/vault-hero-20261030-mobile.webp"); }
+      .container { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+      .hero-text h1 { font-size: clamp(2rem, 10.8vw, 2.6rem); }
+      .hero-text .lede { font-size: 1rem; line-height: 1.7; }
+      .hero-buttons { gap: 10px; }
+      .btn-warm, .btn-outline { padding: 14px 18px; font-size: .9rem; }
+      .hero-trust { gap: 8px 14px; font-size: .73rem; }
+      .hero-eyebrow { font-size: .65rem; }
+      .gallery-controls { margin-bottom: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      body::after { display: none; }
+      nav.site { background: var(--bg); backdrop-filter: none; }
+    }
+
+
+    /* Keep native text enlargement within the page, including navigation. */
+    main { overflow-wrap: anywhere; }
+    nav.site .container { flex-wrap: wrap; }
+    .hero-layout > *, .adv-hero-grid > *, .features-grid > *, .plans > * { min-width: 0; }
+    .hero-image .device-stage { max-width: 100%; }
+    .mobile-links { max-width: calc(100vw - 24px); max-height: calc(100dvh - var(--nav-height, 5rem) - 20px); overflow-y: auto; }
+    .library-chip { max-width: 100%; white-space: normal; }
+    .world-card { display: grid; }
+    .world-card img { grid-area: 1 / 1; height: 100%; }
+    .world-card .world-overlay { position: relative; grid-area: 1 / 1; min-width: 0; }
+    @media (max-width: 560px) {
+      .screens-grid { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; scroll-padding-inline: 20px; }
+    }
+
+    .adventure-title { font: 600 clamp(1.8rem, 3vw, 2.7rem)/1.2 "Playfair Display", Georgia, serif; margin-bottom: 24px; }
+    .adventure-title em { color: var(--accent-light); }
+  </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "StoryVault",
+  "alternateName": "StoryVault: AI Adventures",
+  "applicationCategory": "EntertainmentApplication",
+  "operatingSystem": "iOS",
+  "description": "Step inside Dracula’s castle or invent a world of your own. Type your move and AI writes the next scene. Read all 84 classics offline and try 10 adventure turns free.",
+  "url": "https://hypersage.ai/storyvault/",
+  "author": {
+    "@type": "Organization",
+    "name": "HyperSage AI Labs LLC"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the AI just rewriting the original book?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The original book stays available to read. AI Adventure starts in the same world and lets you make choices the author never gave the characters. At Castle Dracula, for instance, you can turn back at the door."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if the AI says something off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open the menu at the top right and choose Undo last turn. Pick a different action or type your own to change the direction of the scene. The AI can make mistakes, including details that don’t fit the period."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the AI train on my stories?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nothing is sent to an AI provider until you allow AI sharing in the app. Story generation goes through our backend to Anthropic or OpenAI; OpenAI also provides scene art and the original cloud narrators. Optional ElevenLabs narrators require StoryVault Pro and separate permission before the passage and selected voice are sent to ElevenLabs. Anthropic and OpenAI exclude ordinary API content from model training by default, subject to the exceptions described in our privacy policy. ElevenLabs' applicable terms may allow it to use submitted content to improve its models. We never sell your input. The privacy policy explains each provider's data use and retention."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I read offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All 84 classics read fully offline. AI Adventure needs a connection, since every turn is written live."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I cancel Pro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You keep access through the end of the current period. Your saved adventures and your library stay on your device, and all 84 classics remain free to read. The 10 free AI Adventure turns are a one-time welcome for new readers, so if you have already used them, new AI turns need an active subscription."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is this different from AI Dungeon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "StoryVault pairs each of its 84 classics with a playable adventure. You can read the original chapter, step into a character’s shoes and explore how a different decision changes the story."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which devices does it run on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "StoryVault is for iPhone today, on iOS 17 or later."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I'm a teacher / parent / reviewer — how do I evaluate it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "StoryVault is rated 13+ on the App Store because of the community Tales feed. The bundled library is public-domain literature, and AI Adventure is instructed never to write explicit sexual content or anything that sexualizes minors. If a choice pushes that way, the story turns aside. Email support@hypersage.ai for review codes."
+      }
+    }
+  ]
+}
+</script>
+  <link rel="stylesheet" href="/assets/walkthrough.css?v=20261212b">
+  <script src="/assets/walkthrough.js?v=20261212b" defer></script>
+  <script src="/assets/voice-preview.js?v=20261213" defer></script>
+  <script src="/v.js" defer></script>
+<link rel="stylesheet" href="/assets/preview.css?v=20261230map">
+<script defer src="/assets/preview.js?v=20261230map"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site" aria-label="Main navigation">
+    <div class="container">
+      <a class="brand" href="#top" aria-label="StoryVault home">
+        <img src="app-icon-192.png?v=20261211b" alt="" width="640" height="640">
+        StoryVault
+      </a>
+      <div class="links">
+        <a href="#how">How it works</a>
+        <a href="#worlds">Explore worlds</a>
+        <a href="#features">Features</a>
+        <a href="#screens">Screens</a>
+        <a href="#plans">Pro</a>
+        <a href="#faq">FAQ</a>
+        <a href="support.html">Support</a>
+      </div>
+      <a href="https://apps.apple.com/app/id6792759454" class="btn-nav" target="_blank" rel="noopener" aria-label="Download StoryVault: AI Adventures on the App Store">Download</a>
+      <details class="mobile-menu">
+        <summary aria-label="Navigation menu">☰</summary>
+        <div class="mobile-links">
+          <a href="#how">How it works</a>
+          <a href="#worlds">Explore worlds</a>
+          <a href="#features">Features</a>
+          <a href="#screens">Screens</a>
+          <a href="#plans">Pro</a>
+          <a href="#faq">FAQ</a>
+          <a href="support.html">Support</a>
+        </div>
+      </details>
+    </div>
+  </nav>
+
+  <main id="main" tabindex="-1">
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-layout">
+        <div class="hero-text">
+          <span class="hero-eyebrow">AI adventures for iPhone</span>
+          <h1>Branching tales,<br><span class="italic-anything grad">written with you.</span></h1>
+          <p class="lede">Dracula invites you into his castle. Take his hand, search for a way out or type your own move. The AI writes the next scene around your choice.</p>
+          <div class="hero-buttons">
+            <a href="https://apps.apple.com/app/id6792759454" class="btn-warm" target="_blank" rel="noopener" aria-label="Download StoryVault: AI Adventures on the App Store">
+              <span>Download on the App Store</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#adventure" class="btn-outline">Step inside <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-trust">
+            <span>84 free classics</span>
+            <span>No account needed</span>
+            <span>10 free AI turns</span>
+          </div>
+        </div>
+        <div class="hero-image">
+          <span class="hero-spark s1" aria-hidden="true">✦</span>
+          <span class="hero-spark s2" aria-hidden="true">✦</span>
+          <span class="hero-spark s3" aria-hidden="true">✦</span>
+          <span class="hero-spark s4" aria-hidden="true">✦</span>
+          <div class="device-stage" data-walkthrough="gallery">
+            <div class="device device-hero">
+              <div class="hero-carousel" data-frames id="book-gallery" role="group" aria-roledescription="carousel" aria-label="StoryVault app screenshots">
+                <img data-caption="Dracula · Scene art with Pro" data-current data-allow-duplicate="true" src="screenshots/release135-adventure.webp?v=20261212a" width="900" height="1955" alt="An illustrated Dracula adventure in StoryVault Pro, with the castle scene, story passage, Listen control, three choices and a field for your own response." fetchpriority="high">
+                <img data-caption="Write your own story" aria-hidden="true" data-allow-duplicate="true" src="screenshots/write-story.jpg?v=20261212a" width="720" height="1564" alt="Write Your Own Story composer in light mode — quick-start flavors and Help build my brief" loading="lazy">
+                <img data-caption="Explore original worlds" aria-hidden="true" data-allow-duplicate="true" src="screenshots/release135-worlds.webp?v=20261212a" width="900" height="1955" alt="StoryVault Original Worlds catalog with painted covers for Beowulf at Heorot, The Scribes of the Veiled Mere, The Same Day at Vialdi and Veilkeep Manor." loading="lazy">
+                <img data-caption="Your literary home" aria-hidden="true" src="screenshots/home.jpg?v=20261212a" width="720" height="1564" loading="lazy" alt="StoryVault home in light mode — Continue Reading Alice's Adventures in Wonderland, Write a Story and AI Adventure buttons, and Most Popular classics">
+                <img data-caption="A quieter reading view" aria-hidden="true" src="screenshots/reader-dark.jpg?v=20261027a" width="720" height="1564" alt="The reader in dark mode — Alice in Wonderland in a clean night-reading view" loading="lazy">
+                <img data-caption="Your personal vault" aria-hidden="true" data-allow-duplicate="true" src="screenshots/library.jpg?v=20261212a" width="720" height="1564" alt="Your Vault library in light mode — the Prismshard Heist adventure beside Alice, Dracula, and Frankenstein" loading="lazy">
+              </div>
+            </div>
+            <div class="gallery-controls" data-controls hidden role="group" aria-label="App screenshot gallery">
+              <button type="button" id="gallery-prev" data-prev aria-controls="book-gallery" aria-label="Previous app screenshot">←</button>
+              <p id="gallery-caption" aria-live="polite"><span data-legend>Dracula · Scene art with Pro</span><small data-position>1 / 6</small></p>
+              <button type="button" id="gallery-next" data-next aria-controls="book-gallery" aria-label="Next app screenshot">→</button>
+            </div>
+            <div role="status"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="stats-strip reveal">
+      
+      <div class="stat">
+        <span class="stat-value grad">84</span>
+        <span class="stat-label">Classics included</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value grad">250+</span>
+        <span class="stat-label">AI scenarios</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value grad">∞</span>
+        <span class="stat-label">Unique runs</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value grad">Free</span>
+        <span class="stat-label">To start reading</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-block adventure-section" id="how" aria-labelledby="adventure-heading">
+    <div class="container">
+      <span class="section-anchor" id="adventure" aria-hidden="true"></span>
+      <div class="adventure-intro reveal">
+        <div class="section-eyebrow center">How the adventure&nbsp;unfolds</div>
+        <h2 id="adventure-heading">Your choice writes<br><em class="grad">the next page.</em></h2>
+      </div>
+      <ol class="journey-steps reveal" aria-label="How AI Adventure works">
+        <li><span class="journey-number" aria-hidden="true">01</span><div><h3>Pick a world</h3><p>Start with a classic, a scenario or your own idea.</p></div></li>
+        <li><span class="journey-number" aria-hidden="true">02</span><div><h3>Read the scene</h3><p>Meet the characters and see what’s at stake.</p></div></li>
+        <li><span class="journey-number" aria-hidden="true">03</span><div><h3>Make your move</h3><p>Pick a suggested action or type your own.</p></div></li>
+      </ol>
+
+      <div class="adv-hero-grid">
+        <div class="reveal">
+          <div class="device-stage">
+            <div class="device">
+              <img data-allow-duplicate="true" src="screenshots/release135-adventure.webp?v=20261212a" width="900" height="1955" alt="An illustrated Dracula adventure in StoryVault Pro, with the castle scene, story passage, Listen control, three choices and a field for your own response." loading="lazy">
+            </div>
+            <p class="turn-player-caption">Dracula in StoryVault Pro · Illustrated scene</p>
+          </div>
+        </div>
+        <div class="turn-panel reveal">
+          <div class="turn-kicker">Dracula · at the castle threshold</div>
+          <h3 class="adventure-title">The door opens.<br><em>What do you do?</em></h3>
+          <p class="prose">At Dracula’s castle, a pale figure waits with a silver lamp. Do you enter, escape, or stand your ground?</p>
+          <p class="turn-example-label">Example choices in the app</p>
+          <ol class="turn-choices" aria-label="Example choices shown in the app">
+            <li class="turn-choice"><span class="n" aria-hidden="true">1</span> Search the courtyard for a way out.</li>
+            <li class="turn-choice"><span class="n" aria-hidden="true">2</span> Step inside and take the Count’s hand.</li>
+            <li class="turn-choice"><span class="n" aria-hidden="true">3</span> Raise your crucifix and refuse to enter.</li>
+          </ol>
+          <div class="turn-custom">Or write your own response in the app.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section-block worlds-section" id="worlds" aria-labelledby="worlds-heading">
+    <div class="container">
+      <div class="section-eyebrow center">250+ doors, one vault</div>
+      <h2 id="worlds-heading" style="text-align:center;" class="reveal">Pick a world. <em class="grad">Any world.</em></h2>
+      <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Inherit a haunted house, plan a heist or board a deserted ship. These six adventures show where the story starts. You decide where it goes.</p>
+
+      <div class="adv-worlds-grid reveal-stagger">
+        <div class="world-card">
+          <img src="art/scenario-veilkeep-20261212.webp" width="768" height="960" alt="Veilkeep Manor — a brooding gothic manor at dusk, painted cover" loading="lazy">
+          <div class="world-overlay">
+            <span class="world-genre">Horror</span>
+            <h3>Veilkeep Manor</h3>
+            <p class="world-tagline">Inherit a house that doesn't want you</p>
+          </div>
+        </div>
+        <div class="world-card">
+          <img src="art/scenario-prismshard-20261212.webp" width="768" height="960" alt="The Prismshard Heist — a jeweled relic in a warded temple, painted cover" loading="lazy">
+          <div class="world-overlay">
+            <span class="world-genre">Fantasy</span>
+            <h3>The Prismshard Heist</h3>
+            <p class="world-tagline">One night to steal a god's eye</p>
+          </div>
+        </div>
+        <div class="world-card">
+          <img src="art/scenario-ironbridge-20261212.webp" width="768" height="960" alt="Ironbridge Drift — a derelict cargo ship adrift between stars, painted cover" loading="lazy">
+          <div class="world-overlay">
+            <span class="world-genre">Sci-fi</span>
+            <h3>Ironbridge Drift</h3>
+            <p class="world-tagline">A derelict cargo ship between stars</p>
+          </div>
+        </div>
+        <div class="world-card">
+          <img src="art/scenario-blackbird-20261212.webp" width="768" height="960" alt="The Blackbird Job — a noir Los Angeles night, painted cover" loading="lazy">
+          <div class="world-overlay">
+            <span class="world-genre">Mystery</span>
+            <h3>The Blackbird Job</h3>
+            <p class="world-tagline">A widow in a black hat, a missing brother, and an LA night that won't end</p>
+          </div>
+        </div>
+        <div class="world-card">
+          <img src="art/scenario-salted-king-20261212.webp" width="768" height="960" alt="The Salted King — a pirate sloop meeting a galleon at moonrise, painted cover" loading="lazy">
+          <div class="world-overlay">
+            <span class="world-genre">Adventure</span>
+            <h3>The Salted King</h3>
+            <p class="world-tagline">A pirate sloop, a Spanish galleon at moonrise, and a captain who knows your face</p>
+          </div>
+        </div>
+        <div class="world-card">
+          <img src="art/scenario-coltspur-20261212.webp" width="768" height="960" alt="Dust at Coltspur — a frontier mining town at dusk, painted cover" loading="lazy">
+          <div class="world-overlay">
+            <span class="world-genre">Western</span>
+            <h3>Dust at Coltspur</h3>
+            <p class="world-tagline">A mining town that buried its last marshal quietly</p>
+          </div>
+        </div>
+      </div>
+      <p class="adv-more reveal">Explore <strong>250+ scenarios</strong> across myth, folklore, history, stage, screen and epic poetry, including an adventure for each of the <strong>84 classics</strong>.</p>
+    </div>
+  </section>
+
+  <section class="section-block" id="features">
+    <div class="container">
+      <div class="section-eyebrow">What's inside</div>
+      <h2 class="reveal">Every classic. <em class="grad">Every choice.</em></h2>
+      <p class="lede reveal">An AI storyteller that plays along, and a quiet reader for the books themselves.</p>
+
+      <div class="features-grid reveal-stagger">
+        <div class="feature-card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C10.3 4.2 8 3.6 4.8 3.6a.8.8 0 0 0-.8.8v12.4a.8.8 0 0 0 .8.8c3.2 0 5.5.6 7.2 1.9 1.7-1.3 4-1.9 7.2-1.9a.8.8 0 0 0 .8-.8V4.4a.8.8 0 0 0-.8-.8C16 3.6 13.7 4.2 12 5.5z"/><path d="M12 5.5V19.5"/></svg></div>
+          <h3>Live a classic</h3>
+          <p>Eighty-four public-domain books come with the app, Pride &amp; Prejudice and Treasure Island among them. Each has an AI Adventure that drops you into its world.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.4L12 17l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M18.5 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></div>
+          <h3>Invent your own world</h3>
+          <p>Give the AI a title, a cast and a starting point. Review the outline, then play through the story one decision at a time.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5l6 6-9 9c-1.3 1.3-3.2 1.6-4.4.4-1.2-1.2-.9-3.1.4-4.4z"/><path d="M11 7l6 6"/><path d="M7 15.5c-1.6.4-2.5 1.6-3 3.5 1.9-.5 3.1-1.4 3.5-3"/></svg></div>
+          <h3>See your story take shape</h3>
+          <p>Every book and new adventure gets its own cover. With Pro, you can watch scenes unfold in four styles, from Ink &amp; Watercolor to Cinematic Noir.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="4.5" height="15" rx="1"/><rect x="9.5" y="4.5" width="4.5" height="15" rx="1"/><path d="M15.4 5.6l3.8 1 .9 13.4-4.2-1.1z" transform="rotate(-6 17 12)"/></svg></div>
+          <h3>Read at your own pace</h3>
+          
+          <p>Saved books open in a clean reader. Set the text size, pick serif or sans, go sepia or dark, and have the chapter read aloud. It remembers where you left off.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 5.5H4.5V7a3 3 0 0 0 3 3M17 5.5h2.5V7a3 3 0 0 1-3 3"/><path d="M12 13v3M9 20h6M10 20l.5-4h3l.5 4"/></svg></div>
+          <h3>Earn the trophies</h3>
+          <p>Achievements mark the books and scenarios you finish, the moves you write yourself, and how widely you read. Stats keep count of your library, finished reads, and turns played.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5v5.2c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V5.5z"/><rect x="9.3" y="10.8" width="5.4" height="4.5" rx="1"/><path d="M10.4 10.8V9.6a1.6 1.6 0 0 1 3.2 0v1.2"/></svg></div>
+          <h3>Save on your device</h3>
+          
+          <p>Your saved adventures and reading progress live on your device. No account is needed to read or play. AI sharing is optional, and ElevenLabs narration needs a separate permission. See our <a href="privacy.html">privacy policy</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="screens">
+    <div class="container">
+      <div class="section-eyebrow center">A look inside</div>
+      <h2 style="text-align:center;" class="reveal">From page to <em class="grad">play.</em></h2>
+      <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Browse the library, choose an adventure and follow along in the reader. These are real StoryVault screens.</p>
+      <div class="screens-grid reveal-stagger" tabindex="0" role="region" aria-label="App screenshots">
+        <div class="screen-card">
+          <div class="device-stage">
+            <div class="device">
+              
+              <img src="screenshots/home-dark.jpg?v=20261212a" width="720" height="1564" alt="StoryVault home in dark mode — Continue Your Tale: The Prismshard Heist, AI Adventure and Write a Story buttons, Most Popular shelf" loading="lazy">
+            </div>
+          </div>
+          <div class="screen-label">
+            <strong>Your literary home</strong>
+            Pick up where you left off
+          </div>
+        </div>
+        <div class="screen-card">
+          <div class="device-stage">
+            <div class="device">
+              <img data-allow-duplicate="true" src="screenshots/release135-worlds.webp?v=20261212a" width="900" height="1955" alt="StoryVault Original Worlds catalog with painted covers for Beowulf at Heorot, The Scribes of the Veiled Mere, The Same Day at Vialdi and Veilkeep Manor." loading="lazy">
+            </div>
+          </div>
+          <div class="screen-label">
+            <strong>AI Adventure</strong>
+            Worlds that branch every turn
+          </div>
+        </div>
+        <div class="screen-card">
+          <div class="device-stage">
+            <div class="device">
+              <img src="screenshots/reader.jpg?v=20261027a" width="720" height="1564" alt="The reader — Alice in Wonderland open to Chapter 1 in a clean, minimal reading view with chapter narration" loading="lazy">
+            </div>
+          </div>
+          <div class="screen-label">
+            <strong>Reader</strong>
+            Clean pages, chapters read aloud
+          </div>
+        </div>
+        <div class="screen-card">
+          <div class="device-stage">
+            <div class="device">
+              <img data-allow-duplicate="true" src="screenshots/library.jpg?v=20261212a" width="720" height="1564" alt="Your Vault — the Prismshard Heist adventure beside Alice in Wonderland, Dracula, and Frankenstein, with genre pills and reading progress" loading="lazy">
+            </div>
+          </div>
+          <div class="screen-label">
+            <strong>Your vault</strong>
+            Genre and progress at a glance
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block tight" id="daynight" style="background: linear-gradient(180deg, rgba(23,16,48,0.0), rgba(23,16,48,0.5) 18%, rgba(23,16,48,0.5) 82%, rgba(23,16,48,0.0));">
+    <div class="container">
+      <div class="section-eyebrow center">Day &amp; night</div>
+      <h2 style="text-align:center;" class="reveal">Read&nbsp;it. Write&nbsp;it. <em class="grad">Live&nbsp;it.</em></h2>
+      <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Warm parchment by day, deep violet after dark. Shape a new story, choose a character, and find a voice for the journey.</p>
+      <div class="screens-grid reveal-stagger" tabindex="0" role="region" aria-label="More app screenshots">
+        <div class="screen-card">
+          <div class="device-stage">
+            <div class="device">
+              <img src="/assets/showcase/dec29/story-alice-sm.webp" data-full="/assets/showcase/dec29/story-alice.webp" width="430" height="934" loading="lazy" alt="Alice’s Adventures in Wonderland with options to read the full book, start an adventure or save to the library.">
+            </div>
+          </div>
+          <div class="screen-label">
+            <strong>Book detail</strong>
+            Painted cover, blurb, first pages
+          </div>
+        </div>
+        <div class="screen-card">
+          <div class="device-stage">
+            <div class="device">
+              <img data-allow-duplicate="true" src="screenshots/write-story.jpg?v=20261212a" width="720" height="1564" alt="Write Your Own Story — quick-start flavors like Heist Caper and Haunted Mystery, plus a Help build my brief button that drafts a brief you can edit" loading="lazy">
+            </div>
+          </div>
+          <div class="screen-label">
+            <strong>Write a story</strong>
+            Quick starts, or a premise drafted for you
+          </div>
+        </div>
+        <div class="screen-card">
+          <div class="device-stage">
+            <div class="device">
+              <img src="screenshots/release135-narrators.webp?v=20261212a" width="900" height="1955" alt="StoryVault narrator picker with Storyteller selected, Adventurer and Mystery Pro voices, and the original narrator Ember below." loading="lazy">
+            </div>
+          </div>
+          <div class="screen-label">
+            <strong>Find your voice</strong>
+            Preview a narrator for the next chapter
+          </div>
+        </div>
+        <div class="screen-card">
+          <div class="device-stage">
+            <div class="device">
+              <img src="screenshots/release135-characters.webp?v=20261212a" width="900" height="1955" alt="Choose your character in Jane Eyre, with Jane selected and Edward Rochester, Mrs. Fairfax, Bertha Mason and St. John Rivers available below." loading="lazy">
+            </div>
+          </div>
+          <div class="screen-label">
+            <strong>Become the character</strong>
+            Enter the story from a new point of view
+          </div>
+        </div>
+      </div>
+      <figure class="narration" id="narration" data-voice-preview>
+        <figcaption>Hear one scene three ways. Preview the new Adventurer and Mystery voices alongside Storyteller.</figcaption>
+        <div class="narrators" role="group" aria-label="Narrator previews">
+          <a href="audio/20261031/storyteller.mp3" data-sample="Storyteller"><span><img src="audio-art/storyteller.webp" width="48" height="48" loading="lazy" alt=""></span>Storyteller</a>
+          <a href="audio/20261214/adventurer.mp3" data-sample="Adventurer"><span><img src="audio-art/adventurer.webp" width="48" height="48" loading="lazy" alt=""></span>Adventurer</a>
+          <a href="audio/20261214/mystery.mp3" data-sample="Mystery"><span><img src="audio-art/mystery.webp" width="48" height="48" loading="lazy" alt=""></span>Mystery</a>
+        </div>
+        <div role="status"></div>
+        <details>
+          <summary>Read the scene</summary>
+          <p>Mara held the lantern above the old map. Beyond the river, a tower shone through the mist. "We have until sunrise," she said. Finn smiled, but kept one hand on the little brass key. Then the bridge began to tremble. They ran, boots ringing over the wooden boards, and reached the far bank just as a bell sounded from the tower. Once. Twice. Three times. The door was open now. Inside, someone had set a place for each of them. "Welcome home," whispered a voice neither of them knew.</p>
+        </details>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section-block tight">
+    <div class="container">
+      <div class="section-eyebrow center">The library</div>
+      <h2 style="text-align:center;" class="reveal"><em class="grad">Eighty-four</em> classics, free forever</h2>
+      <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Public domain, readable offline, and yours to keep.</p>
+      <div class="library-tape reveal">
+        <div class="library-chip"><em>Dracula</em> · Bram Stoker</div>
+        <div class="library-chip"><em>Frankenstein</em> · Mary Shelley</div>
+        <div class="library-chip"><em>Pride and Prejudice</em> · Jane Austen</div>
+        <div class="library-chip"><em>Sherlock Holmes</em> · A. Conan Doyle</div>
+        <div class="library-chip"><em>Treasure Island</em> · R. L. Stevenson</div>
+        <div class="library-chip"><em>The Odyssey</em> · Homer</div>
+        <div class="library-chip"><em>Alice in Wonderland</em> · Lewis Carroll</div>
+        <div class="library-chip"><em>Jane Eyre</em> · Charlotte Brontë</div>
+        <div class="library-chip"><em>The Time Machine</em> · H. G. Wells</div>
+        <div class="library-chip"><em>The Count of Monte Cristo</em> · A. Dumas</div>
+        <div class="library-chip"><em>Wuthering Heights</em> · Emily Brontë</div>
+        <div class="library-chip"><em>Carmilla</em> · J. Sheridan Le Fanu</div>
+        
+        <div class="library-chip">+ 72 more</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="plans" style="background: linear-gradient(180deg, rgba(23,16,48,0.0), rgba(23,16,48,0.5) 18%, rgba(23,16,48,0.5) 82%, rgba(23,16,48,0.0));">
+    <div class="container">
+      <div class="section-eyebrow center">StoryVault Pro</div>
+      <h2 style="text-align:center;" class="reveal">Free to read. <em class="grad">Pro to keep playing.</em></h2>
+      
+      <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Read all 84 classics for free. Try 10 turns in AI Adventure, then continue with 3,000 turns a month on Pro.</p>
+
+      <div class="plans reveal-stagger">
+        <div class="plan">
+          <h3>Monthly</h3>
+          <div class="price grad">$9.99</div>
+          <div class="period">per month, cancel anytime</div>
+          <ul>
+            <li>3,000 AI Adventure turns a month</li>
+            <li>Unlimited custom premises</li>
+            <li>Unlimited saved adventures</li>
+            
+            <li>About 80 minutes a day with the original cloud voices, plus a separate, smaller allowance for optional ElevenLabs voices</li>
+            <li>AI-painted scene art as you play</li>
+            
+            <li>All four illustration styles: Painterly Classic, Ink &amp; Watercolor, Cinematic Noir, Modern Illustrated</li>
+          </ul>
+        </div>
+        
+        <div class="plan featured">
+          <h3>Annual</h3>
+          <div class="price grad">$59.99</div>
+          <div class="period">per year — save 50% vs. monthly</div>
+          <ul>
+            <li>Everything in Monthly</li>
+            <li>7-day free trial</li>
+            <li>Renews yearly, cancel anytime</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="faq">
+    <div class="container">
+      <div class="section-eyebrow center">Common questions</div>
+      <h2 style="text-align:center;" class="reveal">FAQ</h2>
+      <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Everything readers and parents ask us.</p>
+      <div class="faq-list reveal">
+        <details class="faq">
+          <summary>Is the AI just rewriting the original book?</summary>
+          <p>No. The original book stays available to read. AI Adventure starts in the same world and lets you make choices the author never gave the characters. At Castle Dracula, for instance, you can turn back at the door.</p>
+        </details>
+        <details class="faq">
+          <summary>What if the AI says something off?</summary>
+          <p>Open the menu at the top right and choose Undo last turn. Pick a different action or type your own to change the direction of the scene. The AI can make mistakes, including details that don’t fit the period.</p>
+        </details>
+        <details class="faq">
+          <summary>Does the AI train on my stories?</summary>
+          
+          <p>Nothing is sent to an AI provider until you allow AI sharing in the app. Story generation goes through our backend to Anthropic or OpenAI; OpenAI also provides scene art and the original cloud narrators. Optional ElevenLabs narrators require StoryVault Pro and separate permission before the passage and selected voice are sent to ElevenLabs. Anthropic and OpenAI exclude ordinary API content from model training by default, subject to the exceptions described in our privacy policy. ElevenLabs' applicable terms may allow it to use submitted content to improve its models. We never sell your input. The privacy policy explains each provider's data use and retention.</p>
+          
+          <figure class="datapath" aria-hidden="true">
+            <div class="dp-flow">
+              <div class="dp-node">
+                <b>Your input</b>
+              </div>
+              <svg class="dp-fan" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                <path class="dp-live" d="M0,50 H100"/>
+              </svg>
+              <div class="dp-node dp-hub">
+                <b>Our backend</b>
+                <i>forwards requests; narration audio may be cached</i>
+              </div>
+              <svg class="dp-fan" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                <path class="dp-live" d="M0,50 C45,50 55,28 100,28"/>
+                <path d="M0,50 C45,50 55,80 100,80"/>
+              </svg>
+              <div class="dp-ends">
+                <div class="dp-node">
+                  <b>Anthropic's Claude</b>
+                  <i>writes the next page</i>
+                  <span class="dp-chip">OpenAI as a failover</span>
+                </div>
+                <div class="dp-node">
+                  <b>OpenAI / optional ElevenLabs</b>
+                  <i>OpenAI: scene art and original narration. ElevenLabs: Pro narration with separate permission</i>
+                  <span class="dp-chip">ElevenLabs and scene art with Pro</span>
+                </div>
+              </div>
+            </div>
+            <div class="dp-seal">
+              <span>Sent to AI only after you allow it</span>
+              <span>We never sell your input</span>
+              <span>Provider data use varies; see the privacy policy</span>
+            </div>
+          </figure>
+        </details>
+        <details class="faq">
+          <summary>Can I read offline?</summary>
+          <p>Yes. All 84 classics read fully offline. AI Adventure needs a connection, since every turn is written live.</p>
+        </details>
+        <details class="faq">
+          <summary>What happens if I cancel Pro?</summary>
+          <p>You keep access through the end of the current period. Your saved adventures and your library stay on your device, and all 84 classics remain free to read. The 10 free AI Adventure turns are a one-time welcome for new readers, so if you have already used them, new AI turns need an active subscription.</p>
+        </details>
+        <details class="faq">
+          <summary>How is this different from AI Dungeon?</summary>
+          <p>StoryVault pairs each of its 84 classics with a playable adventure. You can read the original chapter, step into a character’s shoes and explore how a different decision changes the story.</p>
+        </details>
+        <details class="faq">
+          
+          <summary>Which devices does it run on?</summary>
+          <p>StoryVault is for iPhone today, on iOS 17 or later.</p>
+        </details>
+        <details class="faq">
+          <summary>I'm a teacher / parent / reviewer — how do I evaluate it?</summary>
+          
+          <p>StoryVault is rated 13+ on the App Store because of the community Tales feed. The bundled library is public-domain literature, and AI Adventure is instructed never to write explicit sexual content or anything that sexualizes minors. If a choice pushes that way, the story turns aside. Email <a href="mailto:support@hypersage.ai">support@hypersage.ai</a> for review codes.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div class="ornament" aria-hidden="true">✦</div>
+    <h2 class="reveal">The page is <em class="grad">open.</em></h2>
+    <p class="reveal">Open one of 84 free classics, then try your first 10 turns in AI Adventure.</p>
+    <a href="https://apps.apple.com/app/id6792759454" class="btn-warm" target="_blank" rel="noopener" aria-label="Download StoryVault: AI Adventures on the App Store">
+      <span>Download on the App Store</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </section>
+
+  </main>
+  <footer class="site">
+    <div class="footer-inner">
+      <div class="brand">
+        <img src="app-icon-192.png?v=20261211b" alt="" width="640" height="640" loading="lazy">
+        <span>StoryVault
+          <small>Branching tales, written with you.</small>
+        </span>
+      </div>
+      <div class="links">
+        <a href="#how">How it works</a>
+        <a href="#plans">Pro</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+        <a href="mailto:support@hypersage.ai">Contact</a>
+        
+      </div>
+      <div class="copyright">© 2026 <a href="https://hypersage.ai/" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">HyperSage AI Labs LLC</a>.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll-reveal: progressive enhancement only — without JS everything
+    // stays visible (the hiding styles are scoped under html.js).
+    document.documentElement.classList.add('js');
+    const io = 'IntersectionObserver' in window
+      ? new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          }
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
+      : null;
+    document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => {
+      if (io) io.observe(el); else el.classList.add('in');
+    });
+  </script>
+  <script>
+    (() => {
+      const nav = document.querySelector('nav.site');
+      const sizeNav = () => document.documentElement.style.setProperty('--nav-height', `${nav.getBoundingClientRect().height}px`);
+      sizeNav();
+      if ('ResizeObserver' in window) new ResizeObserver(sizeNav).observe(nav);
+      // Late web fonts can shift the narrator heading under the fixed nav.
+      if (location.hash === '#narration') {
+        window.addEventListener('load', async () => {
+          await document.fonts.ready;
+          const samples = document.querySelector('#narration');
+          const top = samples.getBoundingClientRect().top;
+          if (samples.matches(':target') && top > -100 && top < nav.offsetHeight) {
+            samples.scrollIntoView({ block: 'start', behavior: 'instant' });
+          }
+        }, { once: true });
+      }
+      document.querySelectorAll('.mobile-links a').forEach(link => {
+        link.addEventListener('click', () => { document.querySelector('.mobile-menu').open = false; });
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          const menu = document.querySelector('.mobile-menu');
+          if (menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+        }
+      });
+      document.addEventListener('pointerdown', event => {
+        const menu = document.querySelector('.mobile-menu');
+        if (menu.open && !menu.contains(event.target)) menu.open = false;
+      });
+    })();
+  </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const register = window.studioScreens;
+  if (!register) return;
+  const images = [...document.querySelectorAll('.device-stage .device img')].filter(img => !img.closest('[data-frames]'));
+  register({targets:images, items:() => images.map(img => ({
+    img, title:img.closest('.screen-card')?.querySelector('.screen-label strong')?.textContent || 'Make your move in Dracula'
+  }))});
+});
+</script>
+</body>
+</html>

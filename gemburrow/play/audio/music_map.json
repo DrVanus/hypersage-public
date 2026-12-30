@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "sampleRate": 44100,
+  "tracks": {
+    "music_shop": {
+      "file": "music_shop.m4a",
+      "samples": 6109120,
+      "loop": true,
+      "sfxMode": "percussive",
+      "title": "The Little Gem Shop",
+      "durationSeconds": 138.52879818594104
+    },
+    "music_dig": {
+      "file": "music_dig.m4a",
+      "samples": 6234048,
+      "loop": true,
+      "sfxMode": "percussive",
+      "title": "The Gemkeeper\u2019s Shift",
+      "durationSeconds": 141.36163265306124
+    },
+    "music_dig_alt": {
+      "file": "music_dig_alt.m4a",
+      "samples": 6242240,
+      "loop": true,
+      "sfxMode": "percussive",
+      "title": "Lantern Veins",
+      "durationSeconds": 141.54739229024943
+    },
+    "music_perfect": {
+      "file": "music_perfect.m4a",
+      "samples": 793536,
+      "loop": false,
+      "sfxMode": "percussive",
+      "title": "A Pocketful of Stars",
+      "durationSeconds": 17.994013605442177
+    }
+  }
+}

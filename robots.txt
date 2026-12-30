@@ -1,0 +1,15 @@
+# hypersage.ai crawl rules.
+#
+# This is the only robots.txt in force for this host: a crawler reads robots.txt
+# from an origin root, and every product site is a subfolder of this one origin,
+# so the rules below cover all of them. Subfolder copies are inert; their Sitemap
+# lines point at canonical hypersage.ai URLs so a direct request does not
+# advertise a retired host.
+User-agent: *
+Allow: /
+
+Disallow: /fleet/
+Disallow: /tools/
+Disallow: /.claude/
+
+Sitemap: https://hypersage.ai/sitemap.xml

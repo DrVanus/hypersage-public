@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Hoardling — defend the sleeping dragon's hoard. Hold the chokepoints; kill the carrier and the coins fly home.">
+  <title>Hoardling</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#17100e">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HyperSage">
+  <meta property="og:title" content="Hoardling">
+  <meta property="og:description" content="Build machines with Wick, catch fleeing thieves and defend the hoard. Play solo or challenge a friend to eight waves.">
+  <meta property="og:url" content="https://hypersage.ai/hoardling/">
+  <meta property="og:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213b">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hoardling">
+  <meta name="twitter:description" content="Guard the hoard with Wick. Play solo or challenge a friend to eight waves.">
+  <meta name="twitter:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213b">
+  <link rel="manifest" href="manifest.json?v=d639f8d39b">
+  <link rel="icon" type="image/png" sizes="192x192" href="art/icon-192.png?v=d639f8d39b">
+  <link rel="apple-touch-icon" href="art/icon-180.png?v=d639f8d39b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Hoardling">
+  <style>
+    html,body{margin:0;height:100%;background:#17100e;overflow:hidden}
+    #boot{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;gap:18px;
+      background:radial-gradient(120% 80% at 50% 38%,#2a1710 0%,#17100e 55%,#0c0705 100%);
+      font-family:Georgia,"Times New Roman",serif;text-align:center;
+      padding:0 24px;transition:opacity .38s ease}
+    #boot.gone{opacity:0;pointer-events:none}
+    #boot-mark{font-size:clamp(34px,11vw,54px);font-weight:700;letter-spacing:.02em;
+      color:#ffd75e;text-shadow:0 2px 0 #7a4a12,0 0 34px rgba(255,180,60,.34)}
+    #boot-sub{font-style:italic;font-size:clamp(13px,4vw,17px);color:#ff9a3c;opacity:.92}
+    #boot-track{width:min(220px,56vw);height:5px;border-radius:3px;
+      background:rgba(255,233,196,.13);overflow:hidden}
+    #boot-fill{height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;
+      will-change:transform;background:linear-gradient(90deg,#ff9a3c,#ffd75e);
+      box-shadow:0 0 12px rgba(255,190,80,.65);transition:transform .22s ease-out}
+    #boot-note{font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.10em;
+      text-transform:uppercase;color:rgba(255,233,196,.46)}
+    @media(max-width:440px){
+      #boot{gap:4.09vw}
+      #boot-track{width:50vw;height:1.136vw}
+      #boot-sub{font-size:max(13px,3.864vw)}
+    }
+    #boot-legal{position:absolute;bottom:max(14px,var(--hoardling-safe-bottom,env(safe-area-inset-bottom)));
+      font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.04em}
+    #boot-legal a{color:rgba(255,233,196,.52);text-decoration:none;padding:6px 8px}
+    #boot-legal a:hover{color:#ffd75e;text-decoration:underline}
+    #boot-legal span{color:rgba(255,233,196,.28)}
+    #boot-ember{position:absolute;width:5px;height:5px;border-radius:50%;
+      background:#ffb43c;filter:blur(1px);opacity:0;
+      animation:emb 3.4s ease-in-out infinite}
+    @keyframes emb{0%{transform:translate(0,60px) scale(.5);opacity:0}
+      22%{opacity:.85}100%{transform:translate(16px,-150px) scale(1.1);opacity:0}}
+    @media (prefers-reduced-motion:reduce){
+      #boot-ember{display:none}#boot-fill{transition:none}#boot{transition:none}}
+  </style>
+  <link rel="stylesheet" href="style.css?v=d639f8d39b">
+</head>
+<body>
+  <div id="game-wrap">
+    <div id="safe-probe" style="position:absolute;visibility:hidden;pointer-events:none;
+         padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);"></div>
+    <canvas id="game-canvas" tabindex="0" aria-label="Hoardling battlefield. Press H for the field guide and keyboard controls."></canvas>
+  </div>
+  <div id="player-ui" data-game-ui>
+    <div class="guide-hits" aria-label="Game controls"></div>
+    <div class="guide-placement" hidden></div>
+    <div class="guide-scout" role="status" aria-live="polite" aria-atomic="true"></div>
+    <button class="guide-launch" type="button" hidden>How to play</button>
+    <div class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title" hidden>
+      <section class="guide-panel">
+        <header class="guide-header"><div><p class="guide-kicker">HOARDLING</p><h2 id="guide-title">Wick’s field guide</h2></div><button class="guide-close" type="button">Close guide</button></header>
+        <nav class="guide-tabs" aria-label="Guide sections"></nav>
+        <div class="guide-body"></div>
+      </section>
+    </div>
+  </div>
+  <div id="boot" role="status" aria-live="polite">
+    <div id="boot-ember"></div>
+    <div id="boot-mark">HOARDLING</div>
+    <div id="boot-sub">Too young for dragonfire, so he built his own.</div>
+    <div id="boot-track"><div id="boot-fill"></div></div>
+    <div id="boot-note">stoking the forge</div>
+    <div id="boot-legal">
+      <a href="https://hypersage.ai/hoardling/privacy.html">Privacy</a><span>·</span><a href="https://hypersage.ai/hoardling/terms.html">Terms</a>
+    </div>
+  </div>
+  <script>window.__BUILD__="d639f8d39b";window.__ART_EXT__="webp";</script>
+  <script>(function(){var B=window.__BUILD__;function chk(){fetch("build.txt?ts="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t||t===B)return;try{if(sessionStorage.getItem("hl.rl")===t)return;sessionStorage.setItem("hl.rl",t);}catch(e){}location.reload();}).catch(function(){});}chk();document.addEventListener("visibilitychange",function(){if(!document.hidden)chk();});})();</script>
+  <script src="lb-config.js?v=d639f8d39b"></script>
+  <script src="game.js?v=d639f8d39b" defer></script>
+</body>
+</html>

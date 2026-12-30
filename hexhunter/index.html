@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-itunes-app" content="app-id=6792798732">
+  
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0C0A14">
+  <title>Hexhunter 1.7 — Hunt &amp; Survival on iPhone</title>
+  <meta name="description" content="Play Hexhunter 1.7 free on iPhone as Vess or Kael. Choose a 15-minute Hunt or fight until you fall in Survival. Unlock All adds seven hunters in one purchase.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://hypersage.ai/hexhunter/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hexhunter — Survive the Horde. Draft Your Doom.">
+  <meta property="og:description" content="Play Hexhunter 1.7 free on iPhone as Vess or Kael. Choose a 15-minute Hunt or fight until you fall in Survival. Unlock All adds seven hunters in one purchase.">
+  <meta property="og:url" content="https://hypersage.ai/hexhunter/">
+  <meta property="og:site_name" content="Hexhunter">
+  <meta property="og:image" content="https://hypersage.ai/hexhunter/og-image.png?v=20261222c">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A hooded hunter faces a horde beneath a moonlit cathedral in Hexhunter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hexhunter — Survive the Horde. Draft Your Doom.">
+  <meta name="twitter:description" content="Play Hexhunter 1.7 free on iPhone as Vess or Kael. Choose a 15-minute Hunt or fight until you fall in Survival. Unlock All adds seven hunters in one purchase.">
+  <meta name="twitter:image" content="https://hypersage.ai/hexhunter/og-image.png?v=20261222c">
+  <meta name="twitter:image:alt" content="A hooded hunter faces a horde beneath a moonlit cathedral in Hexhunter.">
+
+  <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
+  <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
+
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0C0A14;          /* obsidian — matches the game */
+      --bg-2: #120E1F;        /* raised panel */
+      --surface: #16101F;
+      --card: #17121F;
+      --card-soft: #1E1830;
+      --fg: #ECE7F5;          /* bone-white ink */
+      --muted-fg: #B9ADCA;    /* muted lilac ink */
+      /* Raised from #7A7092 so 0.74–0.92rem labels clear AA over the fixed
+         violet atmosphere instead of only against the flat page colour. */
+      --tertiary-fg: #A296B8;
+      --primary: #8B5CF6;     /* arcane violet */
+      --primary-bright: #A78BFA;
+      --primary-dark: #6D28D9;
+      --gold: #D4AF37;        /* evolution gold */
+      --gold-bright: #F0D875;
+      --blood: #C1121F;       /* revenant / danger */
+      --border: rgba(167,139,250,0.14);
+      --border-strong: rgba(167,139,250,0.28);
+      --violet-glow: rgba(139,92,246,0.22);
+      --gold-glow: rgba(212,175,55,0.18);
+      --radius: 0.75rem;
+      --radius-lg: 1.15rem;
+    }
+
+    html { scroll-behavior: smooth; color-scheme: dark; background: var(--bg); }
+
+    body {
+      overflow-wrap: anywhere;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Gothic atmosphere — a slow wash of violet and ember rising from the dark,
+       plus a faint vignette. Pure CSS; should feel like candle-lit crypt air. */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 90% 60% at 15% -5%, rgba(139,92,246,0.16), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 90% 5%, rgba(212,175,55,0.07), transparent 60%),
+        radial-gradient(ellipse 80% 60% at 50% 108%, rgba(109,40,217,0.14), transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    /* Inner vignette to darken the page edges — a dark-fantasy frame. */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      box-shadow: inset 0 0 220px 40px rgba(0,0,0,0.65);
+      pointer-events: none; z-index: 0;
+    }
+    /* On a phone that frame would lie over the words themselves. */
+    @media (max-width: 760px) { body::after { display: none; } }
+
+    h1, h2, h3, .brand, .plan h3 { font-family: 'Cinzel', Georgia, 'Times New Roman', serif; }
+    h2, h3 { text-wrap: balance; }
+    @media (min-width: 341px) { .sentence { display: inline-block; } }
+    .section-block > .container > .lede, .about-card p, footer.site .copyright { text-wrap: balance; }
+    @media (max-width: 900px) { .hero-text p, .showcase-copy .lede { text-wrap: balance; } }
+
+    a { color: var(--primary-bright); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--gold-bright); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+    /* ===== NAV ===== */
+    nav.site {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(12,10,20,0.78);
+      backdrop-filter: saturate(150%) blur(16px);
+      -webkit-backdrop-filter: saturate(150%) blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav.site .container {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 13px; padding-bottom: 13px;
+    }
+    nav.site .brand {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 800; color: var(--fg); font-size: 1.2rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    nav.site .brand img { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 0 20px var(--violet-glow); }
+    nav.site .links { display: flex; gap: 22px; font-size: 0.88rem; flex-wrap: nowrap; white-space: nowrap; }
+    nav.site .links a { color: var(--muted-fg); font-weight: 600; letter-spacing: 0.02em; }
+    nav.site .links a:hover { color: var(--primary-bright); }
+
+    /* Mobile menu (no JS) — a <details> hamburger. */
+    .mobile-menu { display: none; position: relative; }
+    .mobile-menu > summary {
+      list-style: none; cursor: pointer; padding: 6px 11px;
+      border: 1px solid var(--border-strong); border-radius: 10px;
+      color: var(--primary-bright); font-weight: 800; font-size: 1.1rem; line-height: 1.3;
+    }
+    .mobile-menu > summary::-webkit-details-marker { display: none; }
+    .mobile-menu[open] > summary { background: var(--card-soft); }
+    .mobile-links {
+      position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+      display: flex; flex-direction: column; gap: 2px; min-width: 190px;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 14px; padding: 8px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain;
+    }
+    .mobile-links a { color: var(--fg); font-weight: 600; padding: 10px 12px; border-radius: 8px; }
+    .mobile-links a:hover { background: var(--card-soft); color: var(--primary-bright); }
+    @media (max-width: 860px) {
+      nav.site .links { display: none; }
+      .mobile-menu { display: block; }
+    }
+
+    /* ===== HERO ===== */
+    section.hero { position: relative; padding: 48px 0 44px; overflow: hidden; isolation: isolate; }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: url('assets/art/lone-hunter.webp?v=20261213b');
+      background-size: cover; background-position: center 33%;
+      opacity: .86;
+    }
+    .hero-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(12,10,20,.94), rgba(12,10,20,.74) 35%, rgba(12,10,20,.14) 59%, rgba(12,10,20,.42) 90%),
+                  linear-gradient(180deg, rgba(12,10,20,.08) 55%, var(--bg) 100%);
+    }
+    .hero .container { position: relative; z-index: 1; }
+    .hero-layout {
+      display: grid; grid-template-columns: 1.18fr 0.82fr;
+      gap: 64px; align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero-layout { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.22em; color: var(--gold-bright);
+      text-transform: uppercase;
+      margin-bottom: 22px; padding: 7px 16px;
+      background: var(--gold-glow);
+      border: 1px solid rgba(212,175,55,0.30); border-radius: 999px;
+    }
+    .hero-text h1 {
+      font-weight: 800;
+      font-size: clamp(2.35rem, 4.6vw, 3.7rem);
+      line-height: 1.18; letter-spacing: 0.01em; padding-bottom: 0.1em;
+      max-width: 8em; margin-bottom: 20px;
+      text-shadow: 0 2px 30px rgba(0,0,0,0.6);
+    }
+    .hero-text h1 .glow { color: var(--primary-bright); text-shadow: 0 0 34px var(--violet-glow); }
+    .hero-text h1 .doom { color: var(--gold); text-shadow: 0 0 34px var(--gold-glow); }
+    .hero-text .lede {
+      font-size: 1.16rem; color: var(--muted-fg);
+      max-width: 540px; margin-bottom: 32px;
+    }
+    @media (max-width: 900px) { .hero-text .lede { margin-left: auto; margin-right: auto; } }
+    .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+    @media (max-width: 900px) { .hero-buttons { justify-content: center; } }
+    .release-note { margin-top: 18px; color: var(--muted-fg); font-size: .9rem; max-width: 540px; }
+    .release-note strong { color: var(--gold-bright); }
+    @media (max-width: 900px) { .release-note { margin-left: auto; margin-right: auto; } }
+    .preview-caption { margin-top: 14px; color: var(--gold-bright); font-size: .8rem; text-align: center; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 28px;
+      background: linear-gradient(135deg, #7748e7, var(--primary-dark));
+      color: #fff; font-weight: 800; font-size: 1rem;
+      border-radius: var(--radius);
+      letter-spacing: 0.02em;
+      transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 10px 30px rgba(139,92,246,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(139,92,246,0.5); color: #fff; }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 24px; color: var(--fg);
+      background: rgba(30,24,48,0.5);
+      border: 1px solid var(--border-strong); border-radius: var(--radius);
+      font-weight: 700; font-size: 1rem;
+      transition: background .2s, border-color .2s, color .2s;
+    }
+    #gameplay { border-color: #c58e4a99; background: #271a1e; color: var(--gold-bright); scroll-margin-top: 35vh; }
+    #gameplay:hover, #gameplay:focus-visible { background: #392426; border-color: var(--gold-bright); }
+    .btn-ghost:hover { background: var(--card-soft); border-color: var(--gold); color: var(--gold-bright); }
+
+    .hero-art { position: relative; display: flex; justify-content: center; }
+    /* The column must carry the width: its only content (the carousel) is
+       absolutely-positioned images with no intrinsic size, so a shrink-to-fit
+       flex item would collapse to nothing without an explicit width. */
+    .hero-art .carousel-column { width: 100%; max-width: 298px; }
+    .hero-art .device {
+      width: 100%; padding: 12px; display: block;
+      background: linear-gradient(160deg, #241b3a, #100b1b);
+      border-radius: 42px; border: 1px solid var(--border-strong);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 0 1px var(--border-strong), 0 0 60px var(--violet-glow);
+    }
+    .hero-art .device img { width: 100%; display: block; border-radius: 32px; }
+    .hero-art::after {
+      content: ''; position: absolute; inset: -20px;
+      background: radial-gradient(ellipse at center, var(--violet-glow), transparent 68%);
+      pointer-events: none; z-index: -1;
+    }
+
+    /* Hero carousel — crossfades gameplay screenshots inside the phone frame. */
+    .hero-art .carousel {
+      position: relative; overflow: hidden;
+      border-radius: 32px; aspect-ratio: 750 / 1334;
+      background: #0C0A14; isolation: isolate;
+    }
+    .hero-art .carousel img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 32px;
+      opacity: 0;
+    }
+    .hero-art .carousel img[loading="lazy"] { display: none; }
+    .hero-art .carousel img.active { opacity: 1; z-index: 1; }
+    .carousel-dots button:disabled { opacity: .4; cursor: default; }
+    .hero-art .carousel-column { display: flex; flex-direction: column; align-items: center; }
+    .carousel-dots { display: flex; justify-content: center; gap: 5px; margin-top: 20px; }
+    .carousel-dots button {
+      width: 24px; height: 24px; padding: 0; border: 0; cursor: pointer;
+      display: grid; place-items: center; background: transparent;
+    }
+    .carousel-dots button::before {
+      content: ''; width: 8px; height: 8px; border-radius: 999px;
+      background: rgba(167,139,250,0.58);
+      transition: width .3s ease, background .3s ease, box-shadow .3s ease;
+    }
+    .carousel-dots button:hover::before { background: var(--primary-bright); }
+    .carousel-dots button.active::before {
+      width: 20px; background: var(--primary-bright);
+      box-shadow: 0 0 12px var(--violet-glow);
+    }
+    .carousel-dots button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .carousel-pause {
+      min-height: 44px; margin-top: 4px; padding: 8px 14px;
+      border: 1px solid var(--border-strong); border-radius: 999px;
+      background: transparent; color: var(--muted-fg);
+      font: 600 .84rem/1.3 'Inter', sans-serif; cursor: pointer;
+    }
+    .carousel-pause:hover { color: var(--fg); border-color: var(--primary-bright); }
+
+    /* ===== DRAFT FAN (signature visual — the level-up draft, pure CSS/SVG) ===== */
+    .draft-strip { padding: 0 0 56px; text-align: center; }
+    .draft-fan {
+      display: flex; justify-content: center; align-items: flex-end;
+      padding: 30px 0 12px; margin-bottom: 22px;
+    }
+    .draft-card {
+      position: relative;
+      /* Let the rotated outer cards shrink continuously on narrow screens. */
+      width: clamp(min(30.5vw, 108px), 28vw, 158px); aspect-ratio: 5 / 7;
+      margin: 0 -22px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 13px;
+      background: linear-gradient(168deg, var(--card-soft), var(--card) 55%, #100B1B);
+      border: 1px solid var(--border-strong); border-radius: 16px;
+      box-shadow: 0 20px 46px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06);
+      transform-origin: 50% 120%;
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    /* Inner hairline frame, echoing the game's illustrated draft cards. */
+    .draft-card::before {
+      content: ''; position: absolute; inset: 7px;
+      border: 1px solid var(--border); border-radius: 11px;
+      pointer-events: none;
+    }
+    .draft-card::after {
+      content: '\2726'; position: absolute; top: 13px; left: 0; right: 0;
+      font-size: 0.7rem; line-height: 1; color: var(--gold); opacity: 0.8;
+      text-shadow: 0 0 10px var(--gold-glow);
+    }
+    .draft-card svg { width: 42px; height: 42px; color: var(--primary-bright); filter: drop-shadow(0 0 10px var(--violet-glow)); }
+    .draft-card .card-label {
+      font-family: 'Cinzel', serif; font-size: 0.66rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+    }
+    .draft-card.fan-left  { transform: rotate(-9deg) translateY(14px); z-index: 1; }
+    .draft-card.fan-right { transform: rotate(9deg) translateY(14px); z-index: 1; }
+    .draft-card.fan-mid {
+      transform: translateY(-10px); z-index: 2;
+      border-color: rgba(167,139,250,0.45);
+      box-shadow: 0 26px 56px rgba(0,0,0,0.6), 0 0 44px var(--violet-glow), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .draft-card.fan-mid svg { color: var(--gold-bright); filter: drop-shadow(0 0 10px var(--gold-glow)); }
+    /* Progressive enhancement: the fan spreads on hover. The global
+       prefers-reduced-motion block below flattens the transition. */
+    @media (hover: hover) and (min-width: 390px) {
+      .draft-fan:hover .fan-left  { transform: rotate(-13deg) translate(-10px, 12px); }
+      .draft-fan:hover .fan-mid   { transform: translateY(-18px); }
+      .draft-fan:hover .fan-right { transform: rotate(13deg) translate(10px, 12px); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes draft-star-glow { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+      .draft-card.fan-mid::after { animation: draft-star-glow 3.2s ease-in-out infinite; }
+    }
+    .draft-note { color: var(--muted-fg); font-size: 0.98rem; max-width: 560px; margin: 0 auto; }
+    .draft-note b { color: var(--fg); font-weight: 600; }
+    .draft-tally {
+      margin-top: 12px; font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold);
+    }
+    @media (max-width: 460px) {
+      .draft-card { margin: 0 -10px; }
+      .draft-card svg { width: 34px; height: 34px; }
+    }
+    @media (max-width: 350px) { .draft-card .card-label { font-size: .6rem; } }
+
+    /* ===== SECTION ===== */
+    section { position: relative; }
+    .section-block { padding: 80px 0; }
+    .section-block.tight { padding: 56px 0; }
+    .section-eyebrow { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-bright); margin-bottom: 14px; }
+    .section-block h2 {
+      font-weight: 800; font-size: clamp(2rem, 4.2vw, 2.9rem);
+      line-height: 1.22; letter-spacing: 0.01em; margin-bottom: 16px;
+    }
+    .section-block h2 em { font-style: normal; color: var(--primary-bright); }
+    .section-block h2 .gold { color: var(--gold); }
+    .section-block .lede { color: var(--muted-fg); font-size: 1.08rem; max-width: 660px; margin-bottom: 48px; }
+
+    .panel { background: linear-gradient(180deg, var(--bg-2), var(--bg)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    /* ===== FEATURES ===== */
+    .features-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; --cols: 3; }
+    .features-grid > * { flex: 0 0 calc((100% - (var(--cols) - 1) * 20px) / var(--cols) - .05px); min-width: 0; }
+    #features .features-grid { --cols: 4; }
+    @media (max-width: 1109px) { #features .features-grid { --cols: 2; } }
+    @media (max-width: 839px) { .features-grid { --cols: 2; } }
+    /* A last card without a partner takes the whole row. */
+    @media (min-width: 570px) and (max-width: 839px) { .features-grid > :last-child:nth-child(odd) { flex-basis: 100%; } }
+    @media (max-width: 569px) { .features-grid, #features .features-grid { --cols: 1; } }
+    .feature-card {
+      padding: 30px 26px; background: var(--card);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      position: relative; overflow: hidden;
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .feature-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      opacity: 0.5; transition: opacity .2s;
+    }
+    .feature-card:hover { transform: translateY(-5px); border-color: var(--border-strong); box-shadow: 0 20px 46px rgba(0,0,0,0.5); }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-card .glyph {
+      width: 54px; height: 54px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(150deg, rgba(240,216,117,0.20), rgba(212,175,55,0.06));
+      border: 1px solid rgba(212,175,55,0.40);
+      margin-bottom: 18px; color: var(--gold-bright);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), 0 8px 20px rgba(212,175,55,0.10);
+    }
+    .feature-card .glyph svg { width: 27px; height: 27px; display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.4)); }
+    .feature-card h3 { font-weight: 700; font-size: 1.3rem; line-height: 1.2; margin-bottom: 10px; letter-spacing: 0.01em; }
+    .feature-card p { color: var(--muted-fg); font-size: 0.98rem; }
+    .feature-card .stat { display: block; margin-top: 14px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
+
+    /* The same painted terrace and attack portraits used by the hunter picker. */
+    #heroes { container: hunters / inline-size; }
+    #heroes .lede { max-width: 760px; margin-bottom: 28px; }
+    .roster {
+      display: grid; grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 8px; margin: 0 0 14px;
+    }
+    .roster button {
+      display: flex; align-items: center; flex-direction: column; justify-content: center;
+      font: 600 .84rem/1.4 'Inter', sans-serif; color: var(--muted-fg);
+      border: 1px solid var(--border); border-radius: 12px;
+      background: linear-gradient(#292039, #17121e); min-height: 46px;
+      padding: 5px 0 9px; cursor: pointer; overflow-wrap: anywhere;
+    }
+    .roster img { display: block; width: 74px; max-width: 100%; height: auto; }
+    .roster button:hover { color: var(--fg); border-color: var(--primary-bright); }
+    .roster button[aria-pressed="true"] {
+      background: radial-gradient(ellipse at top, #624933, #261c20);
+      border-color: var(--gold-bright); color: var(--gold-bright);
+      box-shadow: inset 0 -3px var(--gold), 0 0 20px rgba(212,175,55,.09);
+    }
+    .roster button:focus-visible, .clip-link:focus-visible {
+      outline: 3px solid var(--gold-bright); outline-offset: 3px;
+    }
+    .hunter:not([hidden]) {
+      display: grid; grid-template-columns: 50% 1fr; align-items: center;
+      background: #120f1a; border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 14px;
+    }
+    .ossuary { --arena: url('assets/hunt14/ossuary.webp'); }
+    .frostvault { --arena: url('assets/hunt14/frostvault.webp'); }
+    .ashlands { --arena: url('assets/hunt14/ashlands.webp'); }
+    .hunter-art {
+      position: relative; display: grid; place-items: center; align-self: stretch;
+      background: linear-gradient(90deg, transparent 66%, #120f1a),
+                  linear-gradient(0deg, #120f1a66, transparent 35%),
+                  var(--arena) center / cover;
+    }
+    .hunter-art::before {
+      content: ''; position: absolute; width: 54%; height: 12%; bottom: calc(50% - min(15.7cqi, 162px));
+      border-radius: 100%; background: radial-gradient(ellipse, #05030bdb, transparent 70%);
+    }
+    .hunter-art img {
+      width: min(100%, 36cqi, 374px); height: auto;
+      filter: drop-shadow(0 5px 10px rgba(0,0,0,.65));
+    }
+    .hunter-info { padding: 32px 9% 32px 2%; }
+    .hunter-info h3 { overflow-wrap: anywhere; line-height: 1.15; font-size: clamp(1.8rem, 4cqi, 2.85rem); }
+    .hunter-info h3 span {
+      display: block; margin-bottom: 6px; color: var(--gold-bright);
+      font: 700 .74rem/1.4 'Inter', sans-serif; text-transform: uppercase; letter-spacing: .18em;
+    }
+    .hunter-info p { color: var(--muted-fg); margin: 12px 0; line-height: 1.55; }
+    .hunter-info b { font-weight: 600; color: var(--fg); }
+    .hunter-info .access { display: block; margin-top: 8px; color: var(--gold-bright); font-size: .91rem; font-weight: 600; }
+    .hunter-info .stat-line { color: var(--primary-bright); font-size: .84rem; font-weight: 600; }
+    .clip-link {
+      display: inline-flex; align-items: center; gap: 10px; margin-top: 8px;
+      color: var(--gold-bright); border: 1px solid rgba(212,175,55,.48);
+      border-radius: 30px; font: 700 .91rem/1.35 'Inter',sans-serif;
+      padding: 12px 20px; min-height: 46px; background: rgba(212,175,55,.075);
+    }
+    .clip-link svg { flex: none; }
+    .clip-link:hover { color: #140e1f; background: var(--gold-bright); }
+    @container hunters (max-width: 54rem) {
+      .roster { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .roster button { flex-direction: row; padding: 3px 6px; gap: 3px; }
+      .roster img { width: 42px; }
+    }
+    @container hunters (max-width: 39rem) {
+      .hunter:not([hidden]) { grid-template-columns: 1fr; }
+      .hunter-art { background: linear-gradient(0deg, #120f1a, transparent 25%), var(--arena) center / cover; }
+      .hunter-art img { width: min(70cqi, 272px); }
+      .hunter-art::before { bottom: 2%; }
+      .hunter-info { padding: 4px 16px 22px; text-align: center; text-wrap: balance; }
+      .hunter-info p { font-size: .94rem; margin: 10px 0; }
+      .roster img { width: 34px; }
+    }
+    @container hunters (max-width: 24rem) {
+      .roster button { flex-direction: column; padding: 2px 3px 6px; font-size: .8rem; }
+      .roster img { width: 40px; }
+    }
+
+    /* ===== BIOMES ===== */
+    .biomes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    @media (max-width: 820px) { .biomes-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; } }
+    .biome-card {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid var(--border-strong);
+      min-height: 320px; display: flex; flex-direction: column; justify-content: flex-end;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .biome-card:hover { transform: translateY(-5px); box-shadow: 0 24px 56px rgba(0,0,0,0.55); }
+    .biome-card .biome-img { position: absolute; inset: 0; background-size: cover; background-position: center; z-index: 0; }
+    .biome-card .biome-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(12,10,20,0.15) 0%, rgba(12,10,20,0.55) 45%, rgba(12,10,20,0.94) 100%); }
+    .biome-card .biome-body { position: relative; z-index: 2; padding: 24px 22px 26px; }
+    .biome-card .biome-num { font-family: 'Cinzel', serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; color: var(--gold); text-transform: uppercase; margin-bottom: 4px; }
+    .biome-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; letter-spacing: 0.01em; }
+    .biome-card p { color: var(--muted-fg); font-size: 0.94rem; margin-bottom: 12px; }
+    .biome-card .boss {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em;
+      color: var(--fg); padding: 6px 12px;
+      background: rgba(193,18,31,0.16); border: 1px solid rgba(193,18,31,0.4);
+      border-radius: 999px;
+    }
+    .biome-card .boss::before { content: '☠'; color: var(--blood); font-size: 0.95rem; }
+
+    /* ===== WEAPONS STRIP ===== */
+    .weapons-band { text-align: center; }
+    .weapon-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 900px; margin: 0 auto; }
+    .weapon-chip {
+      font-size: 0.88rem; font-weight: 600; color: var(--muted-fg);
+      padding: 9px 16px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 999px; transition: color .2s, border-color .2s, background .2s;
+    }
+    .weapon-chip:hover { color: var(--fg); border-color: var(--border-strong); background: var(--card-soft); }
+    .weapon-chip.evo { color: var(--gold); border-color: rgba(212,175,55,0.4); background: var(--gold-glow); }
+    .weapon-chip.evo::before { content: '✦ '; }
+    .evo-note { margin-top: 26px; font-size: 0.92rem; color: var(--tertiary-fg); }
+    .evolution-guide { max-width: 780px; margin: 28px auto 0; text-align: left; }
+    .evolution-guide dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; margin-top: 16px; }
+    .evolution-guide dl div { padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .evolution-guide dt { color: var(--fg); font-weight: 700; }
+    .evolution-guide dd { color: var(--muted-fg); font-size: .92rem; }
+    @media (max-width: 440px) { .evolution-guide dl { grid-template-columns: 1fr; } }
+    .evo-note b { color: var(--gold); }
+
+    /* Ascension flow — decorative CSS/SVG restatement of the evo-note rule
+       ("max a weapon with its paired passive and it ascends"), in the same
+       card idiom as the draft fan. Names no specific pairing. */
+    .evo-flow { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 36px auto 0; }
+    .evo-step {
+      position: relative;
+      width: clamp(84px, 20vw, 122px); aspect-ratio: 5 / 7;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
+      background: linear-gradient(168deg, var(--card-soft), var(--card) 55%, #100B1B);
+      border: 1px solid var(--border-strong); border-radius: 13px;
+      box-shadow: 0 16px 38px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .evo-step::before {
+      content: ''; position: absolute; inset: 6px;
+      border: 1px solid var(--border); border-radius: 9px; pointer-events: none;
+    }
+    .evo-step svg { width: 32px; height: 32px; color: var(--primary-bright); filter: drop-shadow(0 0 10px var(--violet-glow)); }
+    .evo-label {
+      font-family: 'Cinzel', serif; font-size: 0.69rem; font-weight: 700;
+      /* 0.6rem was 9.6px and the phone override took it to 8.64px. Cinzel is a
+         high-contrast serif — its thin strokes are the first thing to disappear
+         at that size on a dark ground. 0.69rem = 11.04px, this estate's floor. */
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-fg);
+      line-height: 1.5; padding: 0 8px;
+    }
+    .evo-op { flex: 0 0 auto; font-size: 1.35rem; font-weight: 600; color: var(--tertiary-fg); }
+    .evo-step.evo-result {
+      border-color: rgba(212,175,55,0.5);
+      box-shadow: 0 16px 38px rgba(0,0,0,0.55), 0 0 40px var(--gold-glow), inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .evo-step.evo-result svg { width: 36px; height: 36px; color: var(--gold-bright); filter: drop-shadow(0 0 12px var(--gold-glow)); }
+    .evo-step.evo-result .evo-label { color: var(--gold); }
+    .evo-step.evo-result::after {
+      content: '\2726'; position: absolute; top: 11px; left: 0; right: 0;
+      font-size: 0.68rem; line-height: 1; color: var(--gold-bright);
+      text-shadow: 0 0 10px var(--gold-glow); opacity: 0.85;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes evo-star-glow { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+      .evo-step.evo-result::after { animation: evo-star-glow 3.2s ease-in-out infinite; }
+    }
+    /* Wider cards and tighter letters on phones keep "ASCENDED" inside the inner frame. */
+    @media (max-width: 460px) {
+      .evo-flow { gap: 5px; }
+      .evo-step { width: clamp(80px, 25vw, 100px); gap: 7px; }
+      .evo-label { letter-spacing: 0.06em; padding: 0 4px; }
+    }
+    @media (max-width: 400px) {
+      .evo-step svg { width: 26px; height: 26px; }
+      .evo-step.evo-result svg { width: 30px; height: 30px; }
+    }
+    @media (max-width: 350px) {
+      .evo-flow { gap: 3px; }
+      .evo-step::before { inset: 4px; }
+      .evo-label { letter-spacing: 0.02em; padding: 0 2px; }
+    }
+
+    /* ===== GALLERY ===== */
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px; }
+    @media (max-width: 820px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+    @media (max-width: 440px) { .gallery-grid { grid-template-columns: 1fr; max-width: 320px; margin-left: auto; margin-right: auto; } }
+    .art-card {
+      position: relative; overflow: hidden; border-radius: var(--radius-lg);
+      background: var(--card); border: 1px solid var(--border-strong);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.5); transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .art-card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 24px 56px rgba(0,0,0,0.6), 0 0 40px var(--violet-glow); }
+    .art-card img { width: 100%; height: auto; aspect-ratio: 1; display: block; }
+    .art-card .art-cap { padding: 0 16px 16px; }
+    .art-card .art-name { font-size: 1.06rem; font-weight: 700; color: var(--fg); letter-spacing: 0.01em; }
+
+    /* ===== DEVICE SHOTS (phone frames, reused across showcase sections) ===== */
+    .screen-card { text-align: center; }
+    .screen-frame {
+      position: relative; border-radius: 26px; padding: 8px;
+      background: linear-gradient(180deg, #221a33, #14101f);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(0,0,0,0.4);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .screen-card:hover .screen-frame { transform: translateY(-6px); border-color: var(--primary); box-shadow: 0 30px 64px rgba(0,0,0,0.65), 0 0 44px var(--violet-glow); }
+    /* height:auto is LOAD-BEARING, do not drop it. Every capture carries HTML
+       width/height attributes, which map to a presentational `height` of the
+       intrinsic pixel value. aspect-ratio only computes a dimension when the
+       other one is auto, so without this the frames rendered their images at
+       full intrinsic height — 1560px and 1799px tall in a 126-250px column,
+       spilling down the page. Fixed 2026-08-24; it had been live since these
+       captures were wired in. */
+    .screen-frame img { width: 100%; height: auto; display: block; border-radius: 19px; aspect-ratio: 900 / 1955; object-fit: cover; }
+    .screen-kind { font-family: 'Cinzel', serif; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin: 18px 0 3px; }
+    .screen-name { font-size: 1.02rem; font-weight: 700; color: var(--fg); }
+
+    /* ===== SHOWCASE (dedicated feature sections, screenshot-driven) ===== */
+    .showcase { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 56px; align-items: center; }
+    .showcase.reverse .showcase-media { order: -1; }
+    .showcase-copy .section-eyebrow { margin-bottom: 12px; }
+    .showcase-copy h2 { font-weight: 800; font-size: clamp(1.9rem, 3.9vw, 2.7rem); line-height: 1.22; letter-spacing: 0.01em; margin-bottom: 14px; }
+    .showcase-copy h2 em { font-style: normal; color: var(--primary-bright); }
+    .showcase-copy h2 .gold { color: var(--gold); }
+    .showcase-copy p.lede { color: var(--muted-fg); font-size: 1.06rem; max-width: 520px; margin-bottom: 22px; }
+    .preview-source { margin-top: 20px; font-size: .85rem; line-height: 1.5; color: var(--muted-fg); }
+    .showcase-points { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    /* Block, not flex: as flex items the bold lead-in and the sentence became two
+       columns and the lead-in squeezed to a word per line ("Unlock / by / playing"). */
+    .showcase-points li { display: block; position: relative; padding-left: 26px; color: var(--muted-fg); font-size: 0.98rem; line-height: 1.5; }
+    .showcase-points li b { color: var(--fg); font-weight: 600; }
+    .showcase-points li::before {
+      content: '✦'; color: var(--gold); position: absolute; left: 0; top: 0; font-size: 0.9rem; line-height: 1.6;
+      filter: drop-shadow(0 0 8px var(--gold-glow));
+    }
+
+    /* A row of 2-3 phone frames beside the copy. Reuses .screen-card / .screen-frame. */
+    .phone-row { display: flex; justify-content: center; align-items: flex-end; gap: 18px; }
+    .phone-row .screen-card { flex: 1 1 0; min-width: 0; max-width: 224px; }
+    /* Gentle stagger so the frames read as a fanned arch, not a flat strip:
+       lift the middle frame of a 3-set (and the far frame of a 2-set). */
+    .phone-row.stagger .screen-card:nth-child(even) { transform: translateY(-20px); }
+    /* Single-phone showcases (e.g. Biomes) center one comfortably-sized frame. */
+    .phone-row.single { justify-content: center; }
+    .phone-row.single .screen-card { max-width: 268px; }
+    .phone-row .screen-frame img { aspect-ratio: auto; }
+    .phone-row .screen-kind { margin-top: 14px; }
+    .phone-row .screen-name { font-size: 0.94rem; }
+    .phone-row figcaption { position: relative; z-index: 1; } /* above the phone's drop shadow */
+
+    @media (max-width: 900px) {
+      .showcase { grid-template-columns: 1fr; gap: 32px; }
+      .showcase .showcase-media, .showcase.reverse .showcase-media { order: 2; }
+      .showcase-copy { text-align: center; }
+      .showcase-copy p.lede { margin-left: auto; margin-right: auto; }
+      .showcase-points { max-width: 460px; margin: 0 auto; text-align: left; }
+      /* 520px across three frames left each phone ~161px wide — narrower than the
+         224px the frames are designed for. Give the stacked layout the room it
+         already had at desktop width instead of squeezing it. */
+      .phone-row { max-width: 720px; margin: 0 auto; }
+    }
+    /* Below ~600px three phones abreast shrank each capture to ~93px, at which
+       scale every line of in-app text inside them is grey texture rather than
+       words — the frames stop being evidence of anything. One frame per view in
+       a snap-scroller keeps them near their designed 224px+; the next frame
+       peeks in at the edge so the swipe is visible rather than hidden. */
+    @media (max-width: 600px) {
+      .phone-row {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+      }
+      .phone-row::-webkit-scrollbar { display: none; }
+      .phone-row .screen-card {
+        flex: 0 0 min(78%, 300px);
+        max-width: none;
+        scroll-snap-align: start;
+      }
+      /* A row you can swipe runs to the edge of the screen. */
+      .phone-row:not(.single) { margin-inline: -22px; padding: 12px 22px 44px; scroll-padding: 0 22px; }
+      /* One-frame showcases have nothing to scroll: keep them centred. */
+      .phone-row.single { justify-content: center; overflow-x: visible; }
+      .phone-row.single .screen-card { flex: 0 0 min(80%, 300px); }
+      .phone-row.stagger .screen-card:nth-child(even) { transform: none; }
+    }
+    @media (max-width: 460px) {
+      .phone-row { gap: 11px; }
+      .phone-row .screen-name { font-size: 0.82rem; }
+      .phone-row .screen-frame { padding: 6px; border-radius: 20px; }
+      .phone-row .screen-frame img { border-radius: 15px; }
+    }
+
+    /* Sub-grids that sit under a showcase intro keep their own top margin. */
+    .showcase-detail { margin-top: 56px; }
+
+    /* ===== FAQ ===== */
+    .faq-list { max-width: 760px; margin: 0 auto; }
+    details.faq { padding: 18px 0; border-bottom: 1px solid var(--border); }
+    details.faq summary {
+      font-weight: 700; font-size: 1.05rem; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      color: var(--fg); text-wrap: balance;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after {
+      content: '+'; color: var(--gold); font-weight: 400; font-size: 1.4rem;
+      line-height: 1; flex: 0 0 auto; transition: transform .2s;
+    }
+    details.faq[open] summary::after { transform: rotate(45deg); }
+    details.faq p a, #unlocks .lede a { text-decoration: underline; text-underline-offset: .18em; }
+    details.faq p { margin-top: 12px; color: var(--muted-fg); font-size: 0.98rem; line-height: 1.7; }
+    /* The whole row reacts to a tap, not only the words. */
+    details.faq summary { position: relative; }
+    details.faq summary::before { content: ''; position: absolute; inset: -18px 0; }
+    details.faq[open] summary::before { bottom: 0; }
+
+    /* ===== ABOUT ===== */
+    .about-card {
+      display: flex; gap: 26px; align-items: center;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 34px 32px;
+      max-width: 820px; margin: 0 auto;
+    }
+    @media (max-width: 640px) { .about-card { flex-direction: column; text-align: center; } }
+    @media (min-width: 641px) and (max-width: 900px) { .about-card .section-eyebrow { justify-content: flex-start; } .about-card .section-eyebrow::after { display: none; } }
+    .about-card img { width: 84px; height: 84px; border-radius: 19px; flex: 0 0 auto; box-shadow: 0 10px 26px rgba(0,0,0,0.5), 0 0 18px var(--violet-glow); }
+    .about-card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.02em; }
+    .about-card p { color: var(--muted-fg); font-size: 1rem; }
+    .about-card a { font-weight: 700; }
+
+    /* ===== CTA ===== */
+    .cta-strip {
+      text-align: center; padding: 86px 24px;
+      background:
+        radial-gradient(ellipse at center, var(--violet-glow), transparent 70%),
+        linear-gradient(180deg, var(--bg-2), var(--bg));
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      margin-top: 40px;
+    }
+    .cta-strip h2 { font-family: 'Cinzel', serif; font-weight: 800; font-size: clamp(2rem, 4.2vw, 2.8rem); line-height: 1.2; margin-bottom: 16px; letter-spacing: 0.01em; }
+    .cta-strip p { color: var(--muted-fg); font-size: 1.1rem; margin-bottom: 30px; max-width: 540px; margin-left: auto; margin-right: auto; }
+
+    /* ===== FOOTER ===== */
+    footer.site { padding: 46px 24px 64px; text-align: center; color: var(--muted-fg); font-size: 0.9rem; }
+    footer.site .foot-brand { font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg); font-size: 1.05rem; margin-bottom: 16px; }
+    footer.site .links { margin-bottom: 14px; }
+    footer.site .links a { color: var(--muted-fg); margin: 0 14px; font-weight: 600; }
+    footer.site .links a:hover { color: var(--gold-bright); }
+    footer.site .copyright { margin-top: 12px; color: var(--tertiary-fg); font-size: 0.84rem; }
+    @media (max-width: 380px) { footer.site .links { max-width: 190px; margin-left: auto; margin-right: auto; } }
+
+    /* ===== ACCESSIBILITY ===== */
+    a:focus-visible, summary:focus-visible,
+    .btn-primary:focus-visible, .btn-ghost:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .btn-primary:hover, .feature-card:hover,
+      .biome-card:hover { transform: none !important; }
+    }
+
+    /* ===== FOOTER — SIBLING PRODUCTS ===== */
+    .foot-more { max-width: 880px; margin: 26px auto 0; padding-top: 26px; border-top: 1px solid var(--border); }
+    .foot-more-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted-fg); margin-bottom: 16px; }
+    .foot-more-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .foot-more-grid a {
+      display: inline-block; max-width: 100%;
+      padding: 7px 14px; font-size: 0.84rem; font-weight: 600;
+      color: var(--muted-fg); background: var(--card);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      transition: color .2s, border-color .2s, background-color .2s;
+    }
+    .foot-more-grid a:hover { color: var(--gold-bright); border-color: var(--border-strong); background: var(--card-soft); }
+    @media (max-width: 460px) {
+      .foot-more { padding-top: 22px; }
+      .foot-more-grid { gap: 8px; }
+      .foot-more-grid a { padding: 6px 12px; font-size: 0.8rem; }
+    }
+
+    /* Arcane field: the game's painted art, ritual geometry, and restrained light. */
+    html { scroll-padding-top: 92px; }
+    .skip-link { position: fixed; left: 16px; top: 12px; transform: translateY(calc(-100% - 24px)); z-index: 100; padding: 12px 20px; background: var(--gold-bright); color: var(--bg); border-radius: 8px; font-weight: 700; }
+    .skip-link:focus { transform: none; color: var(--bg); }
+    nav.site .links a { padding: 10px 0; }
+    nav.site .links a:last-child { color: var(--gold-bright); }
+    .mobile-menu > summary { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+    .hero-text { padding: 12px 0; }
+    .hero-text .eyebrow { margin-bottom: 20px; background: rgba(212,175,55,.08); }
+    .hero-text .lede { max-width: 442px; text-wrap: balance; line-height: 1.68; font-size: 1.04rem; margin-bottom: 26px; }
+    .hero-buttons { gap: 12px; }
+    .hero-buttons .btn-primary { padding: 15px 22px; font-size: .93rem; }
+    .hero-buttons .btn-ghost { padding: 15px 19px; font-size: .93rem; }
+    .hero-proof { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 24px; color: var(--muted-fg); font-size: .78rem; letter-spacing: .04em; }
+    .hero-proof span::before { content: '✦'; color: var(--gold); margin-right: 7px; font-size: .7rem; }
+    .hero-art { isolation: isolate; }
+    .arcane-seal { position: absolute; width: 490px; height: 490px; left: 50%; top: 43%; transform: translate(-50%,-50%); stroke: var(--gold); stroke-width: .8; opacity: .26; pointer-events: none; z-index: -1; }
+    .hero-art::before { content: ''; position: absolute; width: 400px; height: 400px; border-radius: 50%; top: 43%; left: 50%; transform: translate(-50%,-50%); z-index: -1; background: radial-gradient(circle, rgba(139,92,246,.23), transparent 69%); pointer-events: none; }
+    .hero-art .device { padding: 7px; border-radius: 30px; box-shadow: 0 28px 70px rgba(0,0,0,.68), 0 0 45px rgba(139,92,246,.18); }
+    .hero-art .carousel, .hero-art .carousel img { border-radius: 16px; }
+    .hero-art .carousel img { object-fit: contain; }
+    .hero-art .shot-link { display: block; width: 100%; border-radius: 30px; cursor: zoom-in; }
+    .preview-caption { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; font-size: .8rem; letter-spacing: .025em; color: var(--fg); }
+    .preview-caption svg { flex: none; color: var(--gold-bright); }
+    .shot-link:is(:hover, :focus-visible) .preview-caption { color: var(--gold-bright); }
+    .carousel-dots { margin-top: 4px; gap: 0; }
+    .carousel-dots button { width: 44px; height: 44px; }
+    .carousel-pause { min-height: 44px; font-size: .74rem; margin-top: 0; padding: 7px 12px; }
+    .section-block { padding: 72px 0; }
+    .section-eyebrow { display: flex; align-items: center; gap: 12px; }
+    .section-eyebrow::before, #faq .section-eyebrow::after { content: ''; width: 28px; height: 1px; background: var(--gold); opacity: .7; }
+    .panel { background: radial-gradient(ellipse at 95% 15%, rgba(139,92,246,.07), transparent 55%), linear-gradient(180deg, #14101f, #0c0a14); }
+    #preview { border-top-color: rgba(212,175,55,.24); }
+    .feature-card { background: linear-gradient(145deg, #20172d, #14111c); }
+    .feature-card::before { height: 1px; opacity: .8; }
+    .draft-strip { padding-top: 40px; }
+    .screen-frame img { object-fit: contain; }
+    .screen-frame a { display: block; border-radius: 19px; cursor: zoom-in; }
+    .screen-frame a:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 5px; }
+    .screen-kind { font-size: .72rem; }
+    .screen-name { font-size: .94rem; }
+    @media (max-width: 560px) { .cta-strip::before { display: none; } }
+    .screen-frame a:focus-visible { outline-offset: -3px; }
+    .gallery-hint { text-align: center; font-size: .8rem; color: var(--muted-fg); margin-top: 20px; }
+    .shot-dialog { position: fixed; inset: 0; width: min(96vw, 720px); max-width: 96vw; max-height: 96dvh; margin: auto; padding: 20px; background: #100d19; color: var(--fg); border: 1px solid var(--border-strong); border-radius: 20px; box-shadow: 0 30px 100px #000; }
+    .shot-dialog::backdrop { background: rgba(6,4,12,.9); }
+    .shot-dialog .dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 12px; }
+    .shot-dialog h2 { font-size: 1rem; }
+    .dialog-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .dialog-actions a { font-size: .8rem; padding: 12px 0; }
+    .shot-dialog button { min-width: 44px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--card); color: var(--fg); font: inherit; cursor: pointer; }
+    .shot-dialog img { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(96dvh - 120px); margin: auto; border-radius: 12px; }
+    .shot-dialog button:focus-visible, .carousel-pause:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .cta-strip { position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at center, rgba(139,92,246,.2), transparent 65%), #100c1b; }
+    .cta-strip::before { content: ''; position: absolute; width: 500px; height: 500px; border: 1px solid rgba(212,175,55,.16); border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: -1; box-shadow: 0 0 0 24px rgba(212,175,55,.025), 0 0 0 25px rgba(212,175,55,.10); }
+    @media (min-width: 901px) and (max-height: 780px) {
+      section.hero { padding-top: 28px; padding-bottom: 28px; }
+      .hero-art .carousel-column { max-width: 252px; }
+      .hero-text h1 { font-size: 3.25rem; }
+      .arcane-seal { width: 430px; height: 430px; }
+    }
+    @media (max-width: 1000px) { nav.site .links { gap: 14px; } }
+    @media (max-width: 900px) {
+      section.hero { padding: 44px 0 40px; }
+      .hero-layout { grid-template-columns: 1fr; gap: 36px; }
+      .hero-text h1 { max-width: 640px; margin-left: auto; margin-right: auto; }
+      .hero-text .lede { max-width: 560px; }
+      .hero-proof { justify-content: center; }
+      .hero-art .carousel-column { max-width: 268px; }
+      .hero-bg { background-position: 62% top; background-size: auto 850px; background-repeat: no-repeat; opacity: .5; }
+      .hero-bg::after { background: linear-gradient(180deg, rgba(12,10,20,.65), rgba(12,10,20,.55) 40%, var(--bg) 845px); }
+      .section-eyebrow { justify-content: center; }
+      .section-eyebrow::after { content: ''; width: 28px; height: 1px; background: var(--gold); opacity: .7; }
+      .section-block > .container > h2, .section-block > .container > .lede { text-align: center; margin-left: auto; margin-right: auto; }
+    }
+    @media (max-width: 600px) {
+      .container { padding-left: 22px; padding-right: 22px; }
+      section.hero { padding-top: 24px; }
+      .hero-layout { gap: 32px; }
+      .hero-text h1 { font-size: clamp(1.5rem, 7.7vw, 3rem); line-height: 1.18; }
+      .hero-text .lede { font-size: .98rem; margin-bottom: 22px; }
+      .hero-text .eyebrow { font-size: .65rem; margin-bottom: 18px; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .hero-buttons a { justify-content: center; width: min(100%, 310px); }
+      .hero-proof { margin-top: 18px; gap: 8px 12px; font-size: .71rem; }
+      .arcane-seal { width: 420px; height: 420px; }
+      .section-block, .section-block.tight { padding: 52px 0; }
+      .section-block h2, .showcase-copy h2 { font-size: 1.85rem; }
+      .section-block .lede { margin-bottom: 30px; }
+      .showcase { gap: 30px; }
+      .showcase-detail { margin-top: 36px; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0,1fr)); max-width: none; gap: 12px; }
+      .art-card .art-cap { padding: 10px; }
+      .art-card .art-name { font-size: .8rem; }
+      .shot-dialog { padding: 12px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes seal-light { 0%, 100% { opacity: .19; } 50% { opacity: .32; } }
+      .arcane-seal { animation: seal-light 9s ease-in-out infinite; }
+    }
+    /* Phones and short windows: the picture fills the viewer and scrolls; the top bar stays in reach. */
+    @media (max-width: 600px), (max-height: 520px) {
+      .shot-dialog { padding: 0 12px 12px; overscroll-behavior: contain; }
+      .shot-dialog .dialog-top { position: sticky; top: 0; z-index: 1; margin: 0; padding: 12px 0; background: #100d19; }
+      .shot-dialog img { width: min(100%, 360px); max-height: none; }
+    }
+
+    /* Account for larger type when fitting the links and the screenshot viewer. */
+    nav.site { container: game-nav / inline-size; }
+    @container game-nav (max-width: 54rem) {
+      nav.site .links { display: none; }
+      .mobile-menu { display: block; }
+    }
+    nav.site .brand { font-size: min(1.2rem, 6.7cqi); }
+    .mobile-links { width: min(14rem, 100vw - 48px); }
+    .shot-dialog .dialog-top { flex-wrap: wrap; gap: 4px 12px; }
+    .shot-dialog h2 { flex: 1 1 6em; line-height: 1.25; text-wrap: balance; }
+    @media (max-width: 400px) {
+      .shot-dialog h2 { font: 700 .9rem/1.3 'Inter', sans-serif; }
+    }
+    .dialog-actions { margin-left: auto; flex-shrink: 1; }
+    @media (max-height: 420px) { .shot-dialog .dialog-top { position: static; } }
+    .biome-card { min-height: 408px; }
+    .biome-card .biome-num { letter-spacing: .11em; }
+    .biome-card .biome-img { background-image: var(--arena); background-position: center top; }
+    .biome-card .biome-shade { background: linear-gradient(180deg, transparent 25%, rgba(12,10,20,.83) 57%, #0c0a14 93%); }
+    .guardian {
+      position: relative; z-index: 1; margin: 12px auto 0; width: min(224px, 86%); height: auto;
+      filter: drop-shadow(0 12px 9px rgba(0,0,0,.75));
+    }
+    .biome-card .biome-body { flex: 1; display: flex; flex-direction: column; padding-top: 8px; }
+    .biome-card .boss { align-self: flex-start; margin-top: auto; }
+    .gallery-grid .art-card { background: radial-gradient(ellipse at 50% 35%, #3a2946, #17111e 70%); }
+    @container hunters (max-width: 18rem) {
+      #preview-title, .hunter-info h3 { overflow-wrap: anywhere; }
+      .hunter-info { padding-inline: 9px; }
+    }
+    .gallery-grid .art-card img { object-fit: contain; padding: 8%; filter: drop-shadow(0 8px 8px #0c0a14); }
+    .gallery-grid .art-cap p { font-size: .88rem; line-height: 1.55; margin-top: 5px; color: var(--muted-fg); text-wrap: pretty; }
+    .gallery-grid .art-cap { text-align: center; padding-top: 0; }
+    .shot-dialog video {
+      display: block; width: 100%; max-width: 432px; height: auto; margin: auto;
+      border-radius: 12px; max-height: calc(96dvh - 118px); background: #090712;
+    }
+    .shot-dialog:has(video) { width: min(96vw, 480px); }
+    .shot-dialog:has(video) h2 { font: 700 .9rem/1.3 'Inter', sans-serif; }
+    .shot-dialog:has(video) h2 span { display: block; color: var(--gold-bright); font-size: .8rem; font-weight: 500; }
+    @media (max-width: 400px) {
+      .shot-dialog .dialog-actions { gap: 8px; }
+      .shot-dialog .dialog-actions button { padding-inline: 10px; }
+    }
+    .shot-dialog .clip-error { padding: 18px; color: var(--muted-fg); }
+    @media (max-height: 420px) {
+      .shot-dialog:has(video) { padding: 0 10px 10px; }
+      .shot-dialog:has(video) .dialog-top { margin: 0; padding: 5px 0; }
+      .shot-dialog video { max-height: calc(96dvh - 72px); }
+    }
+    /* Fit both the game and its controls on a portrait tablet. */
+    .hero .container { container: hunt / inline-size; }
+    @media (max-width: 900px) {
+      @container hunt (min-width: 42rem) {
+        .hero-layout { grid-template-columns: minmax(0,1fr) 35%; text-align: left; gap: 24px; }
+        .hero-text h1 { font-size: 4.6vw; }
+        .hero-text .lede { text-wrap: pretty; }
+        .hero-buttons, .hero-proof { justify-content: flex-start; }
+        .hero-buttons :is(.btn-primary, .btn-ghost) { padding-inline: 12px; font-size: .87rem; }
+        .hero-art .carousel-column { max-width: 264px; }
+        .arcane-seal { width: 130%; height: auto; }
+      }
+    }
+    .showcase-points a { color: var(--gold-bright); text-decoration: underline; text-underline-offset: .18em; }
+    /* A fan of real captures, with the active frame at native proportions. */
+    .hero-art .carousel-column { position: relative; }
+    .hero-art .device { border: 1px solid #d8ae68; background: linear-gradient(155deg,#835e3c,#231627 34%,#100e17 65%,#42272a); box-shadow: 0 15px 46px #000e, 0 0 42px #f84f171e; }
+    .wings { position: absolute; top: 38%; left: 50%; width: min(94%, 394px); height: 0; pointer-events: none; }
+    .wings img { position: absolute; top: 0; width: 57%; height: auto; border: 3px solid #8e7587; border-radius: 19px; box-shadow: 0 20px 46px #000c; filter: brightness(.84); }
+    .wings img:first-child { left: 0; transform: translate(-110%,-46%) rotate(-11deg); }
+    .wings img:last-child { right: 100%; transform: translate(110%,-46%) rotate(11deg); }
+    .hero-text { position: relative; z-index: 1; }
+    .hero-text .eyebrow { border: 0; border-radius: 0; background: none; padding: 0; font-size: .78rem; letter-spacing: .15em; }
+    .hero-text .eyebrow::before { content: '✦'; margin-right: 12px; }
+    .hero-text .lede { color: #eee5f5; }
+    .hero-text h1 { max-width: 100%; font-size: clamp(2.6rem, 4vw, 3.4rem); letter-spacing: -.025em; line-height: 1.12; text-wrap: balance; }
+    .hero-text h1 .doom { color: #ffce72; }
+    .hero-text h1 .glow { color: #c4a4ff; }
+    .hero-proof { font-size: .8rem; color:#e3d9eb; }
+    .hero-layout { gap: 46px; }
+    .hero-bg::after { background: linear-gradient(90deg,#090611fa,#1009159c 36%,#12081b24 67%,#09061166),linear-gradient(180deg,transparent 56%,var(--bg)); }
+    .arena-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 26px 0 20px; }
+    .arena-strip .shot-link { display:block; position:relative; border:1px solid #897157; border-radius: 6px; overflow:hidden; background:#100d18; cursor:zoom-in; }
+    .arena-strip .shot-link:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 4px; }
+    .arena-strip img { display:block; width:100%; height:auto; object-fit:contain; }
+    .arena-strip .strip-label { padding:18px; background:#100d18; }
+    .arena-strip .screen-name { color:#fff; font: 700 clamp(1.25rem,2.4vw,1.9rem)/1.2 'Cinzel',Georgia,serif; margin-top:6px; }
+    .arena-strip .screen-kind { color:var(--gold-bright); font:700 .74rem/1.35 Inter,sans-serif; letter-spacing:.13em; text-transform:uppercase; }
+    .arena-strip .shot-link:is(:hover,:focus-visible) { border-color:var(--gold-bright); }
+    .section-block#gallery { padding-block: 44px; }
+    #gallery .preview-source { margin-top:10px; }
+    .outfits .phone-row { gap:12px; }
+    .outfits .screen-frame { padding:3px; border-radius:9px; }
+    .outfits .screen-frame img, .outfits .screen-frame a { border-radius:6px; }
+    @media(max-width:1100px) {
+      .hero-art .carousel-column { max-width: 245px; }
+      .hero-text h1 { font-size: 3.9vw; }
+      .wings { width: min(94%,338px); }
+    }
+    @media(min-width:720px) and (max-width:900px) {
+      .wings { display:none; }
+      .hero-layout { gap:18px; }
+    }
+    @media(max-width:719px) {
+      .hero-text { padding:0; }
+      .hero-layout { grid-template-columns:1fr; gap:24px; text-align:center; }
+      .hero-art .carousel-column { max-width:min(58vw,258px); }
+      .wings { width:min(80vw,378px); }
+      .hero-text h1 { font-size:clamp(1.7rem,7.65vw,3.2rem); margin:0 auto 12px; }
+      .hero-text .eyebrow { margin-bottom:14px; font-size:.66rem; letter-spacing:.1em; }
+      .hero-text .lede { margin:0 auto 16px; font-size:.95rem; line-height:1.5; }
+      .hero-buttons { gap:8px; justify-content:center; }
+      .hero-buttons :is(.btn-primary,#gameplay) { padding:12px; min-height:46px; }
+      .hero-proof { font-size:.7rem; margin-top:14px; }
+      .hero-proof span:first-child { flex-basis:100%; }
+      .arena-strip .shot-link img { object-position: center 42%; }
+      .hero-bg::after { background:linear-gradient(#0b061288,#0b061254 40%,#0c0a14 95%); }
+      .preview-caption { font-size:.75rem; margin-top:8px; }
+      .arena-strip { grid-template-columns:1fr; gap:14px; }
+      .arena-strip figure { width:min(100%, 338px); margin-inline:auto; }
+      .arena-strip .strip-label { padding:16px; }
+      .arena-strip .screen-name { font-size:1.42rem; }
+      .section-block#gallery { padding-top:22px; }
+    }
+  </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Hexhunter",
+  "applicationCategory": "GameApplication",
+  "softwareVersion": "1.7.0",
+  "operatingSystem": "iOS 17 or later",
+  "downloadUrl": "https://apps.apple.com/app/id6792798732",
+  "description": "Play Hexhunter 1.7 free on iPhone as Vess or Kael. Choose a 15-minute Hunt or fight until you fall in Survival. Unlock All adds seven hunters in one purchase.",
+  "url": "https://hypersage.ai/hexhunter/",
+  "author": {
+    "@type": "Organization",
+    "name": "HyperSage AI Labs LLC"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Where can I get Hexhunter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the App Store, for iPhone (iOS 17 or later). Questions? Email support@hypersage.ai."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an internet connection to play?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can play offline, including Daily and Weekly challenges. Progress stays on your iPhone. Connect to the internet to sync with Game Center, buy or restore Unlock All, or verify earlier App Store access."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which hunters can I play for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vess and Kael are free. Hunters you already earned on your save stay yours. The optional one-time Unlock All purchase adds any of the other seven you still need. Daily and Weekly challenges lend everyone the same hunter and gear for that challenge. Open all three arenas through regular hunts and upgrade relics with Essence. Unlock All opens every arena and signature outfit immediately, adds three supporter crests and lets you switch all 12 relics between earned and maximum power. Update on your original iPhone first to keep the hunters you earned. See earlier hunter unlocks or restore a purchase for help."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Hexhunter have leaderboards?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open Ranks for Longest Survival and Most Kills. Both Game Center boards count only standard 15-minute Hunts, across all difficulties with earned or maximum relic power. Survival, Daily, Weekly and Ascension records stay on your iPhone, as do extra time and kills in Endless. Game Center is optional. Signed-out hunts stay on your phone. Of 34 trophies, 33 support Game Center and the Silas victory trophy is local. See Game Center support."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Hexhunter collect about me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The game saves progress on your iPhone. It has no ads, analytics or tracking. If you sign in, the game uses your Game Center player ID to keep submissions separate on a shared device. Apple handles Game Center and purchases. Read the Privacy Policy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the art hand-drawn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We use AI to create character artwork during development and refine it for the game. The finished art ships with the app. Playing Hexhunter sends nothing to an AI service."
+      }
+    }
+  ]
+}
+</script>
+  <script src="/v.js" defer></script>
+<link rel="stylesheet" href="/assets/preview.css?v=20261230map">
+<script src="/assets/preview.js?v=20261230map" defer></script>
+<style>
+.arena-strip .shot-link { height:100%; border-radius:18px; }
+.arena-strip .strip-label { position:static; text-align:left; }
+.arena-strip .screen-kind, .arena-strip .screen-name { display:block; text-wrap:balance; }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site" id="top">
+    <div class="container">
+      <a class="brand" href="#top" aria-label="Hexhunter — back to top">
+        <img src="app-icon-192.png?v=20261211b" alt="" width="192" height="192">
+        Hexhunter
+      </a>
+      <div class="links">
+        <a href="#heroes">Hunters</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#combat">Combat</a>
+        <a href="#biomes">Arenas</a>
+        <a href="#weapons">Arsenal</a>
+        <a href="#bosses">Bosses</a>
+        <a href="#faq">FAQ</a>
+        <a href="#download">Download</a>
+      </div>
+      <details class="mobile-menu">
+        <summary aria-label="Navigation menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></summary>
+        <div class="mobile-links">
+          <a href="#heroes">Hunters</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#next-hunt">Hunt or Survival</a>
+          <a href="#unlocks">Outfits</a>
+          <a href="#relics">Reliquary</a>
+          <a href="#combat">Combat</a>
+          <a href="#biomes">Arenas</a>
+          <a href="#weapons">Arsenal</a>
+          <a href="#bosses">Bosses</a>
+          <a href="#art">Field guide</a>
+          <a href="#daily">Challenges &amp; Endless</a>
+          <a href="#faq">FAQ</a>
+          <a href="#download">Download</a>
+        </div>
+      </details>
+    </div>
+  </nav>
+
+  <main id="main" tabindex="-1">
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero-layout">
+        <div class="hero-text">
+          <span class="eyebrow">Hexhunter 1.7 · <span style="text-transform:none">Out now on iPhone</span></span>
+          <h1>Survive the <span class="glow">Horde.</span><br>Draft Your <span class="doom">Doom.</span></h1>
+          <p class="lede">Pick a 15-minute Hunt or fight until you fall in Survival. Lead the pack onto the Ashlands bridge and let the lava do the rest.</p>
+          <div class="hero-buttons">
+            <a href="https://apps.apple.com/app/id6792798732" class="btn-primary" target="_blank" rel="noopener">
+              <span>Download on the App Store</span>
+            </a>
+            <a href="media/17/hunt.mp4" class="btn-ghost" id="gameplay" data-video data-reel
+               data-poster="media/17/poster-sm.webp" data-chapters='[[0,"Silas · Unlock All","Survive the Horde"],[84,"Thorne · Unlock All","Hold the Bridge"],[174,"Maugrim · Unlock All","Cleave a Path"],[258,"Ashborne · Unlock All","Charge the Seals"],[354,"Lyra · Unlock All","Evolve Your Weapons"],[441,"Lyra · Unlock All","Unleash the Rat King"],[522,"Silas · Unlock All","Stack Six Weapons"],[597,"Silas · Unlock All","Dodge the Frost Lich"],[714,"Silas · Unlock All","Slay the Ember Titan"]]'
+               data-title="Hexhunter 1.7 gameplay" data-description="Silas fights through the Ossuary. Thorne holds the Ashlands bridge. Maugrim swings his axe, Ashborne charges a seal and Lyra evolves Plague Rats. Silas faces the Frost Lich and Ember Titan. These hunters are included with Unlock All. Gameplay captured in the iPhone simulator.">
+              <svg width="15" height="16" viewBox="0 0 15 16" fill="currentColor" aria-hidden="true"><path d="M2 1v14l12-7Z"/></svg>
+              <span>Watch gameplay · 28s</span>
+            </a>
+          </div>
+          <div class="hero-proof" aria-label="Game highlights"><span>Play free as Vess or Kael</span><span>18 weapons</span><span>3 arenas</span></div>
+        </div>
+        <div class="hero-art">
+          <svg class="arcane-seal" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+            <circle cx="300" cy="300" r="276"/><circle cx="300" cy="300" r="258"/>
+            <circle cx="300" cy="300" r="223" stroke-dasharray="2 18"/>
+            <path d="M300 24 539 438 61 438Z M300 576 61 162 539 162Z"/>
+            <path d="M300 8v32M300 560v32M8 300h32M560 300h32"/>
+            <path d="m300 70 8 14-8 14-8-14Zm230 216 8 14-8 14-8-14ZM300 502l8 14-8 14-8-14ZM70 286l8 14-8 14-8-14Z"/>
+          </svg>
+          <div class="wings" aria-hidden="true">
+            <img src="media/17/lich-sm.webp" width="450" height="800" alt="" fetchpriority="low">
+            <img src="media/17/horde-sm.webp" width="450" height="800" alt="" fetchpriority="low">
+          </div>
+          <div class="carousel-column" data-preview-gallery>
+            <a class="shot-link" data-preview="Hexhunter" data-preview-frames="#heroCarousel img" href="media/17/titan.webp" aria-label="Enlarge screenshot of Silas and the Ember Titan">
+              <div class="device">
+                <div class="carousel" id="heroCarousel" role="group" aria-roledescription="carousel" aria-label="Hexhunter 1.7 screenshots">
+                  <img class="active" fetchpriority="high" data-caption="The Titan’s volley" decoding="async" src="media/17/titan.webp" srcset="media/17/titan-sm.webp 450w, media/17/titan.webp 750w" sizes="(max-width: 600px) 64vw, 300px" width="750" height="1334" alt="A warning circle surrounds Silas and the Ember Titan on the stone bridge.">
+                  <img loading="lazy" aria-hidden="true" data-caption="Face the Frost Lich" decoding="async" src="media/17/lich.webp" srcset="media/17/lich-sm.webp 450w, media/17/lich.webp 750w" sizes="(max-width: 600px) 64vw, 300px" width="750" height="1334" alt="Silas threads between crystals as the Frost Lich scatters ice across the Frostvault.">
+                  <img loading="lazy" aria-hidden="true" data-caption="Cut through the horde" decoding="async" src="media/17/horde.webp" srcset="media/17/horde-sm.webp 450w, media/17/horde.webp 750w" sizes="(max-width: 600px) 64vw, 300px" width="750" height="1334" alt="Golden bolts radiate out from Silas in the Ossuary.">
+                  <img loading="lazy" aria-hidden="true" data-caption="A fan of bolts" decoding="async" src="media/17/vess.webp" srcset="media/17/vess-sm.webp 450w, media/17/vess.webp 750w" sizes="(max-width: 600px) 64vw, 300px" width="750" height="1334" alt="Vess fires a spray of golden bolts over the bones of the Ossuary.">
+                </div>
+              </div>
+              <p class="preview-caption">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+                <span>The Titan’s volley</span>
+              </p>
+            </a>
+            <div class="carousel-dots" id="heroDots" role="group" aria-label="Choose a screenshot"></div>
+            <button class="carousel-pause" id="heroPause" type="button" hidden>Pause rotation</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="gallery" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="section-eyebrow">Gameplay gallery · 1.7</div>
+      <h2 id="gallery-title">One hunter. <span class="gold">Three arenas.</span></h2>
+      <p class="lede">Follow Silas from the catacombs to the lava bridge. Select a scene to see the full screen.</p>
+      <div class="arena-strip" data-preview-gallery>
+        <figure><a class="shot-link" data-preview="The Ossuary" data-title="The Ossuary" href="media/17/horde.webp" aria-label="Enlarge The Ossuary">
+          <img loading="lazy" decoding="async" src="media/17/horde.webp" srcset="media/17/horde-sm.webp 450w, media/17/horde.webp 750w" sizes="(max-width: 600px) 64vw, 300px" width="750" height="1334" alt="Golden bolts radiate out from Silas in the Ossuary.">
+          <div class="strip-label"><span class="screen-kind">Silas · Cut through the horde</span><div class="screen-name">The Ossuary</div></div>
+        </a></figure>
+        <figure><a class="shot-link" data-preview="The Frostvault" data-title="The Frostvault" href="media/17/lich.webp" aria-label="Enlarge The Frostvault">
+          <img loading="lazy" decoding="async" src="media/17/lich.webp" srcset="media/17/lich-sm.webp 450w, media/17/lich.webp 750w" sizes="(max-width: 600px) 64vw, 300px" width="750" height="1334" alt="Silas threads between crystals as the Frost Lich scatters ice across the Frostvault.">
+          <div class="strip-label"><span class="screen-kind">Silas · Face the Frost Lich</span><div class="screen-name">The Frostvault</div></div>
+        </a></figure>
+        <figure><a class="shot-link" data-preview="The Ashlands" data-title="The Ashlands" href="media/17/bridge.webp" aria-label="Enlarge The Ashlands">
+          <img loading="lazy" decoding="async" src="media/17/bridge.webp" srcset="media/17/bridge-sm.webp 450w, media/17/bridge.webp 750w" sizes="(max-width: 600px) 64vw, 300px" width="750" height="1334" alt="Silas crosses the lava bridge as the Ember Titan arrives in the Ashlands.">
+          <div class="strip-label"><span class="screen-kind">Silas · Hold the bridge</span><div class="screen-name">The Ashlands</div></div>
+        </a></figure>
+      </div>
+      <p class="preview-source">Silas is included with the one-time Unlock All purchase. Screens from Hexhunter 1.7 on iPhone and in the simulator. Video recorded in the simulator with scripted movement and normal damage.</p>
+    </div>
+  </section>
+  <section class="section-block tight" id="next-hunt" aria-labelledby="next-hunt-title">
+    <div class="container">
+      <div class="showcase reverse">
+        <div class="showcase-copy">
+          <div class="section-eyebrow">Choose your mode</div>
+          <h2 id="next-hunt-title">Hunt <em>or Survival?</em></h2>
+          <p class="lede">Pick a mode on Home, then swipe to your hunter and choose an arena.</p>
+          <ul class="showcase-points">
+            <li><b>Hunt · 15 min.</b> Outlast the clock to win. Take a pact after a standard or Ascension victory to carry your build into Endless.</li>
+            <li><b>Survival.</b> Start with no time limit. The bosses keep coming until you fall. Your personal best stays on this iPhone.</li>
+            <li><b>Ranks.</b> Compare standard Hunts on the Longest Survival and Most Kills boards in Game Center. <a href="support.html#game-center">See which scores count.</a></li>
+          </ul>
+        </div>
+        <div class="showcase-media">
+          <div class="phone-row">
+            <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" data-preview="Hexhunter · Hunt or Survival" href="media/17/modes.webp" aria-label="Enlarge Hunt or Survival">
+                <img loading="lazy" decoding="async" src="media/17/modes.webp" srcset="media/17/modes-sm.webp 450w, media/17/modes.webp 750w" sizes="(max-width: 600px) 64vw, 300px" width="750" height="1294" alt="Hunt · 15 min and Survival on Home, with Ranks, Codex and Guide below.">
+              </a></div>
+              <figcaption><div class="screen-kind">Home</div><div class="screen-name">Hunt or Survival</div></figcaption>
+            </figure>
+            <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" data-preview="Hexhunter · Survival" href="media/17/survival.webp" aria-label="Enlarge Survival">
+                <img loading="lazy" decoding="async" src="media/17/survival.webp" srcset="media/17/survival-sm.webp 450w, media/17/survival.webp 750w" sizes="(max-width: 600px) 64vw, 300px" width="750" height="1334" alt="The infinity symbol marks Nyx’s untimed Survival run in the Frostvault.">
+              </a></div>
+              <figcaption><div class="screen-kind">Nyx · Frostvault</div><div class="screen-name">Survival</div></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block tight panel" id="preview" aria-labelledby="preview-title">
+    <div class="container" id="heroes">
+      <div class="section-eyebrow">Meet the hunters</div>
+      <h2 id="preview-title">Nine hunters. <em>Nine opening moves.</em></h2>
+      <p class="lede">Choose a hunter to see their starting weapon. Play free with Vess and Kael. Unlock All adds seven more hunters in one purchase. Hunters you’ve earned stay yours on your save.</p>
+      <div id="lineup">
+        <article id="hunter-huntress" class="hunter ossuary" data-name="Vess">
+          <div class="hunter-art"><img src="assets/hunt14/huntress.webp" alt="Brown leather, a hood and a crossbow held in both hands" width="512" height="512" loading="lazy"></div>
+          <div class="hunter-info">
+            <h3><span>the Huntress</span>Vess</h3>
+            <span class="access">Free to play</span>
+            <p><b>Arcane Bolt.</b> Vess raises her crossbow and fires at the nearest enemy. Keep moving to bring the next target into range.</p>
+            <p class="stat-line">Standard stats</p>
+          </div>
+        </article>
+        <article id="hunter-pyromancer" class="hunter ashlands" data-name="Kael">
+          <div class="hunter-art"><img src="assets/hunt14/pyromancer.webp" alt="A red hood and a flame hovering over one palm" width="512" height="512" loading="lazy"></div>
+          <div class="hunter-info">
+            <h3><span>the Pyromancer</span>Kael</h3>
+            <span class="access">Free to play</span>
+            <p><b>Venom Cloud.</b> Kael turns Venom Cloud into a pool of fire. Draw a pack through the flames and circle back for another pass.</p>
+            <p class="stat-line">+20% DMG · −15% HP</p>
+          </div>
+        </article>
+        <article id="hunter-gravewarden" class="hunter frostvault" data-name="Maugrim">
+          <div class="hunter-art"><img src="assets/hunt14/gravewarden.webp" alt="A hooded knight carrying an axe and lantern" width="512" height="512" loading="lazy"></div>
+          <div class="hunter-info">
+            <h3><span>the Gravewarden</span>Maugrim</h3>
+            <span class="access">Included with Unlock All</span>
+            <p><b>Cleaving Arc.</b> Maugrim shoulders his axe, then swings through a crowd. His extra health buys time to line up the next sweep.</p>
+            <p class="stat-line">+40% HP · +10% DMG · −12% SPD</p>
+          </div>
+        </article>
+        <article id="hunter-warden" class="hunter ashlands" data-name="Thorne">
+          <div class="hunter-art"><img src="media/17/warden.webp" alt="A knight with a blue shield and a mace" width="512" height="512" loading="lazy"></div>
+          <div class="hunter-info">
+            <h3><span>the Warden</span>Thorne</h3>
+            <span class="access">Included with Unlock All</span>
+            <p><b>Nova Pulse.</b> Thorne braces his shield and sends a shockwave through nearby enemies. Let the pack close in before you slip away.</p>
+            <p class="stat-line">+30% HP · +15% pickup · −10% SPD</p>
+          </div>
+        </article>
+        <article id="hunter-swift" class="hunter ossuary" data-name="Lyra">
+          <div class="hunter-art"><img src="media/17/swift.webp" alt="A green cloak and a curved knife in each hand" width="512" height="512" loading="lazy"></div>
+          <div class="hunter-info">
+            <h3><span>the Swift</span>Lyra</h3>
+            <span class="access">Included with Unlock All</span>
+            <p><b>Orbiting Blades.</b> Lyra skirts the horde with blades circling her. She moves faster and gets an extra choice in every draft.</p>
+            <p class="stat-line">+25% SPD · +1 choice · −10% DMG</p>
+          </div>
+        </article>
+        <article id="hunter-hexweaver" class="hunter ossuary" data-name="Nyx">
+          <div class="hunter-art"><img src="media/17/hexweaver.webp" alt="Nyx raises a blue orb beside her staff" width="512" height="512" loading="lazy"></div>
+          <div class="hunter-info">
+            <h3><span>the Hexweaver</span>Nyx</h3>
+            <span class="access">Included with Unlock All</span>
+            <p><b>Chain Lightning.</b> Lightning jumps from Nyx’s fingertips through tightly packed enemies. Nyx can evolve weapons at level five.</p>
+            <p class="stat-line">Evolve early · +10% XP · −10% HP</p>
+          </div>
+        </article>
+        <article id="hunter-witch" class="hunter frostvault" data-name="Ravenna">
+          <div class="hunter-art"><img src="assets/hunt14/witch.webp" alt="A witch riding a broom with a purple rune in hand" width="512" height="512" loading="lazy"></div>
+          <div class="hunter-info">
+            <h3><span>the Witch</span>Ravenna</h3>
+            <span class="access">Included with Unlock All</span>
+            <p><b>Runic Missile.</b> Ravenna casts a spinning rune from her broom. Shorter cooldowns keep the missiles coming as she circles the horde.</p>
+            <p class="stat-line">+15% SPD · −20% CD · −20% HP</p>
+          </div>
+        </article>
+        <article id="hunter-revenant" class="hunter frostvault" data-name="Ashborne">
+          <div class="hunter-art"><img src="media/17/revenant.webp" alt="Ashborne in flowing red and grey grave cloth" width="512" height="512" loading="lazy"></div>
+          <div class="hunter-info">
+            <h3><span>the Revenant</span>Ashborne</h3>
+            <span class="access">Included with Unlock All</span>
+            <p><b>Soul Whip.</b> Ashborne sweeps the horde with a spectral lash. Each kill in the past ten seconds adds 2% damage, up to 100%.</p>
+            <p class="stat-line">Kill-streak DMG · −25% pickup</p>
+          </div>
+        </article>
+        <article id="hunter-pilgrim" class="hunter ashlands" data-name="Silas">
+          <div class="hunter-art"><img src="media/17/pilgrim.webp" alt="Silas in a dark hood and a cloak of layered feathers" width="512" height="512" loading="lazy"></div>
+          <div class="hunter-info">
+            <h3><span>the Pilgrim</span>Silas</h3>
+            <span class="access">Included with Unlock All</span>
+            <p><b>Boomerang.</b> Silas throws his curved blade and catches it on the return. Move past the pack to pull the blade back through it.</p>
+            <p class="stat-line">+30% DMG · −20% HP · −8% SPD</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="draft-strip">
+    <div class="container">
+      <div class="draft-fan" aria-hidden="true">
+        <div class="draft-card fan-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 3v8.5h-4V6z"/><line x1="8" y1="14.5" x2="16" y2="14.5"/><line x1="12" y1="14.5" x2="12" y2="20"/><circle cx="12" cy="21" r="1.1"/></svg>
+          <div class="card-label">Weapon</div>
+        </div>
+        <div class="draft-card fan-mid">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/><path d="M6 20l6-6 6 6"/></svg>
+          <div class="card-label">Upgrade</div>
+        </div>
+        <div class="draft-card fan-right">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="5.5"/><path d="M12 8.5V7"/><circle cx="12" cy="5.2" r="1.6"/></svg>
+          <div class="card-label">Item</div>
+        </div>
+      </div>
+      <p class="draft-note">At each level, <b>choose a weapon, upgrade or item.</b> The Arcane Lens relic adds a draft choice. So does Lyra, included with Unlock All.</p>
+      <p class="draft-tally">9 hunters · 18 weapons · 3 arenas</p>
+    </div>
+  </section>
+
+  <section class="section-block" id="features">
+    <div class="container">
+      <div class="section-eyebrow">Inside the hunt</div>
+      <h2>Every run is a <em>new nightmare.</em></h2>
+      <p class="lede">A relentless horde and a build you assemble on the fly. Survive long enough and your weapons <span style="color:var(--gold)">ascend</span>.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.2 4.5 6 7.4 6 10.5a6 6 0 0 1-12 0C6 10.4 8.8 7.5 12 3z"/></svg></div>
+          <h3>9 Unique Hunters</h3>
+          <p>Each hunter starts with a different weapon and ability. Vess is the all-rounder. Ashborne gets stronger on a kill streak.</p>
+          <span class="stat">2 free · 7 with Unlock All</span>
+        </div>
+        <div class="feature-card">
+          <div class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 3v8.5h-4V6z"/><line x1="8" y1="14.5" x2="16" y2="14.5"/><line x1="12" y1="14.5" x2="12" y2="20"/><circle cx="12" cy="21" r="1.1"/></svg></div>
+          <h3>18 Weapons + Evolutions</h3>
+          <p>Each one can ascend into something deadlier, like Runestorm, Supernova or Reaper's Round.</p>
+          <span class="stat">18 weapons · ascended forms</span>
+        </div>
+        <div class="feature-card">
+          <div class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 3 4.5 4.8 4.5 8.5a4.5 4.5 0 0 1-9 0c0-1.6.7-2.8 1.6-3.8C10 9 11 6.5 12 3z"/><path d="M12 20a2.2 2.2 0 0 0 2.2-2.2c0-1.4-1.2-2-2.2-3.3-1 1.3-2.2 1.9-2.2 3.3A2.2 2.2 0 0 0 12 20z"/></svg></div>
+          <h3>3 Dark Arenas</h3>
+          <p>The Ossuary, the Frostvault, and the Ashlands, each harder than the one before and guarded by a nightmare boss.</p>
+          <span class="stat">3 arenas · crowned bosses</span>
+        </div>
+        <div class="feature-card">
+          <div class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="5" width="9" height="13" rx="1.6" transform="rotate(10 13 11.5)"/><rect x="6.5" y="6" width="9" height="13" rx="1.6" transform="rotate(-10 11 12.5)"/></svg></div>
+          <h3>Draft Your Build</h3>
+          <p>At each level, choose an illustrated upgrade card. Reroll the hand for another chance or banish a card for the rest of the hunt.</p>
+          <span class="stat">Reroll · banish · evolve</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block panel" id="combat">
+    <div class="container">
+      <div class="showcase">
+        <div class="showcase-copy">
+          <div class="section-eyebrow">The Hunt</div>
+          <h2>Keep moving. <em>Let the hexes fly.</em></h2>
+          <p class="lede">Lead the horde into a tight pack, draw it through your bolts and slip through a gap before it closes.</p>
+          <ul class="showcase-points">
+            <li><b>Drag to move.</b> Your hunter aims and fires automatically. Sweep up gems to level up. Turn on Shorter drags in Settings for less thumb movement.</li>
+            <li><b>Hunt a bounty.</b> Defeat the marked foes before time runs out for healing and an extra reroll.</li>
+            <li><b>Tap Hex Step</b> to dash through an incoming bolt and clear it. Move the button in Settings to keep your hunter in sight.</li>
+          </ul>
+        </div>
+        <div class="showcase-media">
+          <div class="phone-row">
+            <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" data-preview="Hexhunter · Fight through the pack" href="media/17/kael.webp" aria-label="Enlarge Fight through the pack">
+                <img loading="lazy" decoding="async" src="media/17/kael.webp" srcset="media/17/kael-sm.webp 450w, media/17/kael.webp 750w" sizes="(max-width: 600px) 64vw, 300px" width="750" height="1334" alt="A crowd closes around Kael in the Ashlands during a Warding Ritual.">
+              </a></div>
+              <figcaption><div class="screen-kind">Kael · Ashlands</div><div class="screen-name">Fight through the pack</div></figcaption>
+            </figure>
+            <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" data-preview="Hexhunter · A fan of bolts" href="media/17/vess.webp" aria-label="Enlarge A fan of bolts">
+                <img loading="lazy" decoding="async" src="media/17/vess.webp" srcset="media/17/vess-sm.webp 450w, media/17/vess.webp 750w" sizes="(max-width: 600px) 64vw, 300px" width="750" height="1334" alt="Vess fires a spray of golden bolts over the bones of the Ossuary.">
+              </a></div>
+              <figcaption><div class="screen-kind">Vess · Ossuary</div><div class="screen-name">A fan of bolts</div></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="unlocks">
+    <div class="container">
+      <div class="showcase reverse">
+        <div class="showcase-copy">
+          <div class="section-eyebrow">Signature outfits</div>
+          <h2>Earn a new look <em>with a win.</em></h2>
+          <p class="lede">Win a standard Hunt or an Ascension run as Vess for the Trailblazer Cloak. Win as Kael for Crimson Phoenix. Each hunter has a signature outfit, and earlier wins on your save count.</p>
+          <ul class="showcase-points">
+            <li><b>Try it on.</b> Preview an outfit in the picker. Switch an unlocked look back to Classic at any time. Your stats stay the same.</li>
+            <li><b>Unlock All</b> includes all nine outfits. <a href="support.html#previous-unlocks">Hunters you already earned stay yours</a> on your save.</li>
+          </ul>
+        </div>
+        <div class="showcase-media outfits">
+          <div class="phone-row">
+            <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" data-preview="Hexhunter · Trailblazer Cloak" href="media/17/vess-cloak.webp" aria-label="Enlarge Trailblazer Cloak">
+                <img loading="lazy" decoding="async" src="media/17/vess-cloak.webp" srcset="media/17/vess-cloak-sm.webp 450w, media/17/vess-cloak.webp 960w" sizes="(max-width: 600px) 64vw, 300px" width="960" height="1084" alt="Vess in her green Trailblazer Cloak, with the outfit selected beside Classic.">
+              </a></div>
+              <figcaption><div class="screen-kind">Vess</div><div class="screen-name">Trailblazer Cloak</div></figcaption>
+            </figure>
+            <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" data-preview="Hexhunter · Crimson Phoenix" href="media/17/kael-phoenix.webp" aria-label="Enlarge Crimson Phoenix">
+                <img loading="lazy" decoding="async" src="media/17/kael-phoenix.webp" srcset="media/17/kael-phoenix-sm.webp 450w, media/17/kael-phoenix.webp 960w" sizes="(max-width: 600px) 64vw, 300px" width="960" height="1084" alt="Kael in red and gold, with Crimson Phoenix selected in the picker.">
+              </a></div>
+              <figcaption><div class="screen-kind">Kael</div><div class="screen-name">Crimson Phoenix</div></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block panel" id="biomes">
+    <div class="container">
+      <div class="showcase">
+        <div class="showcase-copy">
+          <div class="section-eyebrow">The Descent</div>
+          <h2>Three arenas. Three <span class="gold">nightmares.</span></h2>
+          <p class="lede">Each new arena brings a tougher, faster horde and more essence to spend on relics. Stay alive long enough to unlock the next one.</p>
+          <ul class="showcase-points">
+            <li><b>The Ossuary.</b> Ring a bell to draw in XP from the catacombs.</li>
+            <li><b>The Frostvault.</b> Lead the pack through crystals to slow your pursuers.</li>
+            <li><b>The Ashlands.</b> Head north to the stone bridge. As enemies crowd the crossing, they can push each other into the lava.</li>
+          </ul>
+        </div>
+        <div class="showcase-media">
+          <div class="phone-row single">
+            <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" data-preview="Hexhunter · A path through lava" href="media/17/crossing.webp" aria-label="Enlarge A path through lava">
+                <img loading="lazy" decoding="async" src="media/17/crossing.webp" srcset="media/17/crossing-sm.webp 450w, media/17/crossing.webp 750w" sizes="(max-width: 600px) 64vw, 300px" width="750" height="1334" alt="Silas leads enemies onto a narrow span between rivers of lava.">
+              </a></div>
+              <figcaption><div class="screen-kind">Silas · Ashlands</div><div class="screen-name">A path through lava</div></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div class="biomes-grid showcase-detail">
+        <div class="biome-card">
+          <div class="biome-img ossuary"></div>
+          <div class="biome-shade"></div>
+          <img class="guardian" src="assets/hunt14/boss_plague_abbot.webp" alt="" loading="lazy" width="512" height="512">
+          <div class="biome-body">
+            <div class="biome-num">Arena I · Always open</div>
+            <h3>The Ossuary</h3>
+            <p>Leave the green ring before the Abbot summons more acolytes.</p>
+            <span class="boss">Plague Abbot</span>
+          </div>
+        </div>
+        <div class="biome-card">
+          <div class="biome-img frostvault"></div>
+          <div class="biome-shade"></div>
+          <img class="guardian" src="media/17/boss_frost_lich.webp" alt="" loading="lazy" width="512" height="512">
+          <div class="biome-body">
+            <div class="biome-num">Arena II · Survive 60s</div>
+            <h3>The Frostvault</h3>
+            <p>Weave between frost pools to keep your speed when the Lich attacks.</p>
+            <span class="boss">Frost Lich</span>
+          </div>
+        </div>
+        <div class="biome-card">
+          <div class="biome-img ashlands"></div>
+          <div class="biome-shade"></div>
+          <img class="guardian" src="media/17/boss_ember_titan.webp" alt="" loading="lazy" width="512" height="512">
+          <div class="biome-body">
+            <div class="biome-num">Arena III · Survive 180s</div>
+            <h3>The Ashlands</h3>
+            <p>Dash through the volley and stay clear of the Titan’s burning trail.</p>
+            <span class="boss">Ember Titan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="weapons">
+    <div class="container">
+      <div class="showcase reverse">
+        <div class="showcase-copy">
+          <div class="section-eyebrow">The Arsenal</div>
+          <h2><span class="sentence">Draft your build.</span> <span class="sentence"><span class="gold">Ascend</span> your weapons.</span></h2>
+          <p class="lede">Stack weapons, upgrades, and items as you level. Level up a weapon and find its paired passive if it needs one. Check the Codex to see what you’re missing.</p>
+          <ul class="showcase-points">
+            <li><b>18 weapons, each with an ascended form</b>, and a Codex to track the recipes you discover.</li>
+            <li><b>Items and passive abilities</b> like Lucky Charm and Swift Boots open new paths to evolution.</li>
+            <li><b>Reroll or banish a card.</b> In standard hunts, each rank of Arcane Dice gives you one more banish.</li>
+          </ul>
+        </div>
+        <div class="showcase-media">
+          <div class="phone-row">
+            <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" data-preview="Hexhunter · Choose Rat King" href="media/17/evolve.webp" aria-label="Enlarge Choose Rat King">
+                <img loading="lazy" decoding="async" src="media/17/evolve.webp" srcset="media/17/evolve-sm.webp 450w, media/17/evolve.webp 750w" sizes="(max-width: 600px) 64vw, 300px" width="750" height="1334" alt="Lyra’s gold Rat King card offers to evolve her level six Plague Rats.">
+              </a></div>
+              <figcaption><div class="screen-kind">Lyra · Level 14</div><div class="screen-name">Choose Rat King</div></figcaption>
+            </figure>
+            <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" data-preview="Hexhunter · Rats that explode" href="media/17/rats.webp" aria-label="Enlarge Rats that explode">
+                <img loading="lazy" decoding="async" src="media/17/rats.webp" srcset="media/17/rats-sm.webp 450w, media/17/rats.webp 750w" sizes="(max-width: 600px) 64vw, 300px" width="750" height="1334" alt="A Rat King evolution banner appears as Lyra returns to the fight.">
+              </a></div>
+              <figcaption><div class="screen-kind">Lyra · Ashlands</div><div class="screen-name">Rats that explode</div></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div class="weapons-band showcase-detail">
+      <div class="weapon-chips">
+        <span class="weapon-chip">Arcane Bolt</span>
+        <span class="weapon-chip">Orbiting Blades</span>
+        <span class="weapon-chip">Nova Pulse</span>
+        <span class="weapon-chip">Cleaving Arc</span>
+        <span class="weapon-chip">Frost Shard</span>
+        <span class="weapon-chip">Chain Lightning</span>
+        <span class="weapon-chip">Venom Cloud</span>
+        <span class="weapon-chip">Boomerang</span>
+        <span class="weapon-chip">Hex Ward</span>
+        <span class="weapon-chip">Soul Whip</span>
+        <span class="weapon-chip">Holy Water</span>
+        <span class="weapon-chip">Garlic Ring</span>
+        <span class="weapon-chip">Runic Missile</span>
+        <span class="weapon-chip">Bone Spear</span>
+        <span class="weapon-chip">Shadow Orb</span>
+        <span class="weapon-chip">Plague Rats</span>
+        <span class="weapon-chip">Thunder Clap</span>
+        <span class="weapon-chip">Flame Pillar</span>
+      </div>
+      <div style="margin-top:22px;">
+        <div class="weapon-chips">
+          <span class="weapon-chip evo">Runestorm</span>
+          <span class="weapon-chip evo">Bladestorm Halo</span>
+          <span class="weapon-chip evo">Supernova</span>
+          <span class="weapon-chip evo">Reaper's Round</span>
+          <span class="weapon-chip evo">Storm Conduit</span>
+          <span class="weapon-chip evo">Plague Miasma</span>
+          <span class="weapon-chip evo">Event Horizon</span>
+        </div>
+      </div>
+      
+      <div class="evo-flow" aria-hidden="true">
+        <div class="evo-step">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 3v8.5h-4V6z"/><line x1="8" y1="14.5" x2="16" y2="14.5"/><line x1="12" y1="14.5" x2="12" y2="20"/><circle cx="12" cy="21" r="1.1"/></svg>
+          <div class="evo-label">Required level</div>
+        </div>
+        <div class="evo-op">+</div>
+        <div class="evo-step">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="5.5"/><path d="M12 8.5V7"/><circle cx="12" cy="5.2" r="1.6"/></svg>
+          <div class="evo-label">Passive if needed</div>
+        </div>
+        <div class="evo-op">=</div>
+        <div class="evo-step evo-result">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 3v8.5h-4V6z"/><line x1="8" y1="14.5" x2="16" y2="14.5"/><line x1="12" y1="14.5" x2="12" y2="20"/><circle cx="12" cy="21" r="1.1"/><line x1="6.4" y1="4.6" x2="8" y2="6"/><line x1="17.6" y1="4.6" x2="16" y2="6"/><line x1="5" y1="9.8" x2="7" y2="10.2"/><line x1="19" y1="9.8" x2="17" y2="10.2"/></svg>
+          <div class="evo-label">Ascended form</div>
+        </div>
+      </div>
+      <p class="evo-note">Reach weapon level 6, or 5 with Nyx. When an evolution is ready, one gold card leads the draft. Choose it to <b>ascend</b>.</p>
+      <details class="faq evolution-guide">
+        <summary>Which weapons need a paired passive?</summary>
+        <p><strong>Ten need only the level requirement:</strong> Arcane Bolt, Orbiting Blades, Nova Pulse, Cleaving Arc, Frost Shard, Chain Lightning, Venom Cloud, Boomerang, Hex Ward, and Soul Whip.</p>
+        <p><strong>These eight also need at least one level of their paired passive:</strong></p>
+        <dl>
+          <div><dt>Holy Water</dt><dd>Magnet</dd></div>
+          <div><dt>Garlic Ring</dt><dd>Thornmail</dd></div>
+          <div><dt>Runic Missile</dt><dd>Lucky Charm</dd></div>
+          <div><dt>Bone Spear</dt><dd>Swift Boots</dd></div>
+          <div><dt>Shadow Orb</dt><dd>Wardstone</dd></div>
+          <div><dt>Plague Rats</dt><dd>Second Wind</dd></div>
+          <div><dt>Thunder Clap</dt><dd>Runic Might</dd></div>
+          <div><dt>Flame Pillar</dt><dd>Gold Tongue, or at least one level of the Ash Crucible relic</dd></div>
+        </dl>
+      </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block panel" id="bosses">
+    <div class="container">
+      <div class="showcase">
+        <div class="showcase-copy">
+          <div class="section-eyebrow">Boss warnings</div>
+          <h2>Read the mark. <span class="gold">Time the dash.</span></h2>
+          <p class="lede">Watch the attack name above the health bar and the warning on the ground. Save a Hex Step for the crowned bosses in the final minutes of a timed Hunt.</p>
+          <ul class="showcase-points">
+            <li><b>Pestilent Pontiff.</b> Dodge the Grave Choir in the Ossuary.</li>
+            <li><b>Winter Sovereign.</b> Slip through gaps between the rows of ice in the Frostvault.</li>
+            <li><b>Cinder Colossus.</b> Get off the glowing fault line before the Ashlands split open.</li>
+          </ul>
+        </div>
+        <div class="showcase-media">
+          
+          <div class="phone-row single">
+            <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" data-preview="Hexhunter · Read the warning" href="media/17/nova.webp" aria-label="Enlarge Read the warning">
+                <img loading="lazy" decoding="async" src="media/17/nova.webp" srcset="media/17/nova-sm.webp 450w, media/17/nova.webp 750w" sizes="(max-width: 600px) 64vw, 300px" width="750" height="1334" alt="Frost Nova appears over the boss bar and a ring outlines the strike.">
+              </a></div>
+              <figcaption><div class="screen-kind">Silas · Frostvault</div><div class="screen-name">Read the warning</div></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="art">
+    <div class="container">
+      <div class="section-eyebrow">Field guide</div>
+      <h2>Know <span class="gold">the horde.</span></h2>
+      <p class="lede">A charging hound and a blinking shade can close the same gap in different ways. Learn the tells of eight enemies.</p>
+      <div class="gallery-grid">
+        <figure class="art-card">
+          <img src="assets/hunt14/enemy_trash_ghoul.webp" width="512" height="512" alt="" loading="lazy">
+          <figcaption class="art-cap">
+            <div class="art-name">Trash Ghoul</div>
+            <p>Circle the pack and save your dash for a gap.</p>
+          </figcaption>
+        </figure>
+        <figure class="art-card">
+          <img src="assets/hunt14/enemy_charger_bone_hound.webp" width="512" height="512" alt="" loading="lazy">
+          <figcaption class="art-cap">
+            <div class="art-name">Bone Hound</div>
+            <p>Step sideways as the hound charges.</p>
+          </figcaption>
+        </figure>
+        <figure class="art-card">
+          <img src="assets/hunt14/enemy_tank_bone_golem.webp" width="512" height="512" alt="" loading="lazy">
+          <figcaption class="art-cap">
+            <div class="art-name">Bone Golem</div>
+            <p>Lead it away, then double back for gems.</p>
+          </figcaption>
+        </figure>
+        <figure class="art-card">
+          <img src="assets/hunt14/enemy_shielded_crypt_guard.webp" width="512" height="512" alt="" loading="lazy">
+          <figcaption class="art-cap">
+            <div class="art-name">Crypt Guard</div>
+            <p>Use area attacks to bypass its shield.</p>
+          </figcaption>
+        </figure>
+        <figure class="art-card">
+          <img src="assets/hunt14/enemy_splitter_ooze_spawn.webp" width="512" height="512" alt="" loading="lazy">
+          <figcaption class="art-cap">
+            <div class="art-name">Ooze Spawn</div>
+            <p>Make space for the little ones when it splits.</p>
+          </figcaption>
+        </figure>
+        <figure class="art-card">
+          <img src="assets/hunt14/enemy_ranged_carrion_cleric.webp" width="512" height="512" alt="" loading="lazy">
+          <figcaption class="art-cap">
+            <div class="art-name">Carrion Cleric</div>
+            <p>Move across its line of fire to dodge a shot.</p>
+          </figcaption>
+        </figure>
+        <figure class="art-card">
+          <img src="assets/hunt14/enemy_swarm_mite.webp" width="512" height="512" alt="" loading="lazy">
+          <figcaption class="art-cap">
+            <div class="art-name">Swarm Mite</div>
+            <p>Use orbiting blades to cut a path through the swarm.</p>
+          </figcaption>
+        </figure>
+        <figure class="art-card">
+          <img src="assets/hunt14/enemy_teleporter_shade.webp" width="512" height="512" alt="" loading="lazy">
+          <figcaption class="art-cap">
+            <div class="art-name">Blink Shade</div>
+            <p>Keep moving when it blinks into reach.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="section-block tight panel" id="daily" aria-labelledby="daily-title">
+    <div class="container">
+      <div class="section-eyebrow">Beyond the first hunt</div>
+      <h2 id="daily-title">What comes <em>after victory?</em></h2>
+      <p class="lede">Carry your build into Endless, take on a new rule each Monday or collect 21 Hunter Auras, including eight you can craft with Essence.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>Endless</h3>
+          <p>Choose a pact after a standard or Ascension win. Blood Moon gives you 35% more damage at the cost of 25% of your maximum health. Your win is already safe.</p>
+          <span class="stat">3 pacts · 1 choice</span>
+        </div>
+        <div class="feature-card">
+          <h3>Ascension</h3>
+          <p>Try Dire, Nightmare and Eclipse. Vess and Kael can earn 18 seals across the three tiers. The Solar Crown takes all 81 seals and all nine hunters.</p>
+          <span class="stat">3 tiers · 81 seals</span>
+        </div>
+        <div class="feature-card">
+          <h3>Weekly Challenge</h3>
+          <p>A new rule arrives each Monday at midnight UTC. Iron Oath gives you more health but slows you down. Win to earn its mark. Earlier marks carry over.</p>
+          <span class="stat">7 weekly marks</span>
+        </div>
+        <div class="feature-card">
+          <h3>Daily Challenge</h3>
+          <p>Everyone gets the same hunter and arena on Normal, with auto-aim and all 12 relics at level one. A new hunt arrives at midnight UTC. Kills break ties.</p>
+          <span class="stat">Daily · equal footing</span>
+        </div>
+        <div class="feature-card">
+          <h3>Hunter Mastery</h3>
+          <p>Earn six seals with Vess and Kael. Win in all three arenas on Hard for the Iron Resolve crest. All 27 pairings take the full roster.</p>
+          <span class="stat">27 seals · 5 crests</span>
+        </div>
+        <div class="feature-card">
+          <h3>Warding Rituals</h3>
+          <p>Charge three rune seals before time runs out. Blast back nearby foes, recover a little health and deal 25% more damage for 12 seconds. In Eclipse, that boost rises to 50%.</p>
+          <span class="stat">Three seals · one pulse</span>
+        </div>
+      </div>
+      <div class="phone-row" style="margin-top: 48px;">
+        <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" data-preview="Hexhunter · Charge the third seal" href="media/17/ritual.webp" aria-label="Enlarge Charge the third seal">
+                <img loading="lazy" decoding="async" src="media/17/ritual.webp" srcset="media/17/ritual-sm.webp 450w, media/17/ritual.webp 750w" sizes="(max-width: 600px) 64vw, 300px" width="750" height="1334" alt="Ashborne is almost done charging the third seal in a Warding Ritual.">
+              </a></div>
+              <figcaption><div class="screen-kind">Ashborne · Frostvault</div><div class="screen-name">Charge the third seal</div></figcaption>
+            </figure>
+        <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" data-preview="Hexhunter · Warding Surge" href="media/17/blades.webp" aria-label="Enlarge Warding Surge">
+                <img loading="lazy" decoding="async" src="media/17/blades.webp" srcset="media/17/blades-sm.webp 450w, media/17/blades.webp 750w" sizes="(max-width: 600px) 64vw, 300px" width="750" height="1334" alt="Silas fights with a temporary damage bonus after completing the ritual.">
+              </a></div>
+              <figcaption><div class="screen-kind">Silas · Ossuary</div><div class="screen-name">Warding Surge</div></figcaption>
+            </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="relics">
+    <div class="container">
+      <div class="showcase reverse">
+        <div class="showcase-copy">
+          <div class="section-eyebrow">The Reliquary</div>
+          <h2>Put your <em>Essence to work.</em></h2>
+          <p class="lede">Tap a relic in the hunter picker to check its bonus and see what you can afford. Inspecting it costs nothing. Only Upgrade spends Essence.</p>
+          <p class="lede">Upgraded relics work together automatically. Daily and Weekly challenges lend everyone the same hunter and gear for that challenge.</p>
+        </div>
+        <div class="showcase-media">
+          <div class="phone-row single">
+            <figure class="screen-card">
+              <div class="screen-frame"><a class="shot-link" data-preview="Hexhunter · Inspect Blood Chalice" href="media/17/relics.webp" aria-label="Enlarge Inspect Blood Chalice">
+                <img loading="lazy" decoding="async" src="media/17/relics.webp" srcset="media/17/relics-sm.webp 450w, media/17/relics.webp 750w" sizes="(max-width: 600px) 64vw, 300px" width="750" height="1334" alt="Kael’s Blood Chalice shows the cost remaining and the increase to maximum health.">
+              </a></div>
+              <figcaption><div class="screen-kind">Reliquary</div><div class="screen-name">Inspect Blood Chalice</div></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block panel" id="faq">
+    <div class="container">
+      <div class="section-eyebrow" style="justify-content:center;">Common questions</div>
+      <h2 style="text-align:center;">FAQ</h2>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>Where can I get Hexhunter?</summary>
+          <p>On the App Store, for iPhone (iOS 17 or later). Questions? Email <a href="mailto:support@hypersage.ai?subject=Hexhunter">support@hypersage.ai</a>.</p>
+        </details>
+        <details class="faq">
+          <summary>Do I need an internet connection to play?</summary>
+          <p>You can play offline, including Daily and Weekly challenges. Progress stays on your iPhone. Connect to the internet to sync with Game Center, buy or restore Unlock All, or verify earlier App Store access.</p>
+        </details>
+        <details class="faq">
+          <summary>Which hunters can I play for free?</summary>
+          <p>Vess and Kael are free. Hunters you already earned on your save stay yours. The optional one-time Unlock All purchase adds any of the other seven you still need. Daily and Weekly challenges lend everyone the same hunter and gear for that challenge.</p>
+          <p>Open all three arenas through regular hunts and upgrade relics with Essence. Unlock All opens every arena and signature outfit immediately, adds three supporter crests and lets you switch all 12 relics between earned and maximum power.</p>
+          <p>Update on your original iPhone first to keep the hunters you earned. See <a href="support.html#previous-unlocks">earlier hunter unlocks</a> or <a href="support.html#restore">restore a purchase</a> for help.</p>
+        </details>
+        <details class="faq">
+          <summary>Does Hexhunter have leaderboards?</summary>
+          <p>Open Ranks for Longest Survival and Most Kills. Both Game Center boards count only standard 15-minute Hunts, across all difficulties with earned or maximum relic power. Survival, Daily, Weekly and Ascension records stay on your iPhone, as do extra time and kills in Endless.</p>
+          <p>Game Center is optional. Signed-out hunts stay on your phone. Of 34 trophies, 33 support Game Center and the Silas victory trophy is local. See <a href="support.html#game-center">Game Center support</a>.</p>
+        </details>
+        <details class="faq">
+          <summary>What does Hexhunter collect about me?</summary>
+          <p>The game saves progress on your iPhone. It has no ads, analytics or tracking. If you sign in, the game uses your Game Center player ID to keep submissions separate on a shared device. Apple handles Game Center and purchases. Read the <a href="privacy-policy.html">Privacy Policy</a>.</p>
+        </details>
+        <details class="faq">
+          <summary>Is the art hand-drawn?</summary>
+          <p>We use AI to create character artwork during development and refine it for the game. The finished art ships with the app. Playing Hexhunter sends nothing to an AI service.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="about">
+    <div class="container">
+      <div class="about-card">
+        <img src="app-icon-252.webp?v=20261211b" width="252" height="252" loading="lazy" alt="Hexhunter icon">
+        <div>
+          <div class="section-eyebrow">The studio</div>
+          <h3>From HyperSage AI Labs</h3>
+          <p>Hexhunter comes from <a href="https://hypersage.ai/" style="color:var(--primary-bright)">HyperSage AI Labs</a>, an independent studio making apps and games. Play offline without a studio account or sign in to Game Center to sync achievements. <a href="https://hypersage.ai/">See the&nbsp;studio <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-strip" id="download">
+    <h2>The horde is waiting.</h2>
+    <p>Vess and Kael are free on iPhone. Unlock All adds seven hunters in one purchase.</p>
+    <a href="https://apps.apple.com/app/id6792798732" class="btn-primary" target="_blank" rel="noopener">
+      <span>Download on the App Store</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+
+  </main>
+
+  <dialog class="shot-dialog" aria-labelledby="shot-title">
+    <div class="dialog-top"><h2 id="shot-title">Inside the hunt</h2><div class="dialog-actions"><a href="media/17/titan.webp" target="_blank" rel="noopener">Full size ↗</a><button type="button" autofocus>Close</button></div></div>
+    <div class="dialog-image"></div>
+  </dialog>
+
+  <footer class="site">
+    <div class="foot-brand">Hexhunter</div>
+    <div class="links">
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+      <a href="mailto:support@hypersage.ai">Contact</a>
+      <a href="https://www.instagram.com/hexhuntergame/" rel="me noreferrer" aria-label="Instagram for Hexhunter" style="display:inline-flex;align-items:center;min-height:44px">Instagram</a>
+    </div>
+    
+    <div class="copyright">© 2026 <a href="https://hypersage.ai/" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">HyperSage AI Labs LLC</a>. Contains fantasy violence.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var lineup = document.getElementById('lineup');
+      var hunters = Array.from(lineup.querySelectorAll('.hunter'));
+      var roster = document.createElement('div');
+      roster.className = 'roster';
+      roster.setAttribute('role', 'group');
+      roster.setAttribute('aria-label', 'Preview a hunter');
+      function select(index) {
+        hunters.forEach(function (hunter, i) {
+          hunter.hidden = i !== index;
+          roster.children[i].setAttribute('aria-pressed', String(i === index));
+        });
+      }
+      hunters.forEach(function (hunter, i) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-controls', hunter.id);
+        button.setAttribute('aria-label', hunter.dataset.name + ', ' + hunter.querySelector('.access').textContent);
+        var icon = hunter.querySelector('img').cloneNode(false);
+        icon.alt = '';
+        button.append(icon, hunter.dataset.name);
+        button.addEventListener('click', function () { select(i); });
+        roster.appendChild(button);
+      });
+      lineup.before(roster);
+      select(0);
+      lineup.setAttribute('aria-live', 'polite');
+    })();
+    (function () {
+      var dialog = document.querySelector('.shot-dialog');
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+      var previousOverflow = '', opener = null, tapped = false;
+      // iPhone Safari rings whatever a script focuses. After a tap that ring is left out; after a key press it stays.
+      function focusOn(element) { if (tapped && element.matches(':focus-visible')) element.blur(); element.focus({ preventScroll: true, focusVisible: !tapped }); }
+      dialog.addEventListener('keydown', function () { tapped = false; });
+      var media = dialog.querySelector('.dialog-image');
+      var title = dialog.querySelector('h2');
+      var external = dialog.querySelector('.dialog-actions a');
+      var video;
+      document.querySelectorAll('[data-video]').forEach(function (link) {
+        link.setAttribute('aria-haspopup', 'dialog');
+        link.addEventListener('click', function (event) {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          opener = link;
+          external.href = link.href;
+          external.textContent = 'Open video ↗';
+          title.textContent = link.dataset.title || link.querySelector('img.active')?.dataset.caption ||
+              link.closest('figure')?.querySelector('.screen-name')?.textContent || 'Inside the hunt';
+          {
+            video = document.createElement('video');
+            video.controls = video.playsInline = video.muted = true;
+            var reel = link.hasAttribute('data-reel');
+            video.loop = !reel && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            video.width = reel ? 592 : 440;
+            video.height = reel ? 1282 : 956;
+            if (reel) {
+              // Chapter boundaries are frame numbers in the 30 fps gameplay clip.
+              var chapters = JSON.parse(link.dataset.chapters);
+              var chapter, film = video;
+              function labelScene() {
+                if (video !== film) return;
+                var next = chapters[0];
+                for (var part of chapters) if (part[0] <= film.currentTime * 30) next = part;
+                if (next === chapter) return;
+                chapter = next;
+                var detail = document.createElement('span');
+                detail.textContent = chapter[2];
+                title.replaceChildren(chapter[1], detail);
+              }
+              film.addEventListener('timeupdate', labelScene);
+              film.addEventListener('seeked', labelScene);
+              labelScene();
+            }
+            video.setAttribute('aria-label', link.dataset.title + '. ' + (link.dataset.description || link.closest('article').querySelector('p').textContent));
+            video.addEventListener('error', function () {
+              if (video !== this) return;
+              var note = document.createElement('p');
+              note.className = 'clip-error';
+              note.setAttribute('role', 'status');
+              note.textContent = 'This clip could not play inline. Try the Open video link above.';
+              media.replaceChildren(note);
+            });
+            if (link.dataset.poster) video.poster = link.dataset.poster;
+            video.src = link.href;
+            media.replaceChildren(video);
+          }
+          previousOverflow = document.body.style.overflow;
+          document.body.style.overflow = 'hidden';
+          dialog.showModal();
+          // Keep native controls available if the browser requires a second tap.
+          if (video) video.play().catch(function () {});
+          dialog.scrollTop = 0;
+          tapped = event.detail > 0; focusOn(dialog.querySelector('button'));
+        });
+      });
+      dialog.querySelector('button').addEventListener('click', function () { dialog.close(); });
+      dialog.addEventListener('click', function (event) {
+        if (event.target !== dialog) return;
+        var box = dialog.getBoundingClientRect();
+        if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden && video) video.pause();
+      });
+      dialog.addEventListener('close', function () {
+        if (video) {
+          video.pause();
+          video.removeAttribute('src');
+          video.load();
+          video = null;
+        }
+        media.replaceChildren();
+        document.body.style.overflow = previousOverflow;
+        if (opener) focusOn(opener);
+      });
+    })();
+    document.querySelectorAll('.mobile-links a').forEach(function (link) {
+      link.addEventListener('click', function () { link.closest('details').open = false; });
+    });
+    document.querySelector('.mobile-menu').addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') { this.open = false; this.querySelector('summary').focus(); }
+    });
+    document.addEventListener('pointerdown', function (event) {
+      var menu = document.querySelector('.mobile-menu');
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+    (function () {
+      var carousel = document.getElementById('heroCarousel');
+      var carouselColumn = carousel && carousel.closest('.carousel-column');
+      var dotsWrap = document.getElementById('heroDots');
+      var pauseBtn = document.getElementById('heroPause');
+      if (!carousel || !dotsWrap) return;
+
+      var slides = Array.prototype.slice.call(carousel.querySelectorAll('img'));
+      if (slides.length < 2) return;
+
+      var previewLink = carousel.closest('.shot-link');
+      var caption = previewLink.querySelector('.preview-caption span');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var visible = !('IntersectionObserver' in window), hovered = false, paused = false;
+      var i = 0, target = 0, timer, fade, request = 0, pointerPause = null, touch = null;
+      var dots = slides.map(function (slide, idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Show ' + slide.dataset.caption + ' (' + (idx + 1) + ' of ' + slides.length + ')');
+        b.setAttribute('aria-controls', 'heroCarousel');
+        b.setAttribute('aria-pressed', String(idx === i));
+        b.classList.toggle('active', idx === i);
+        slide.setAttribute('aria-hidden', String(idx !== i));
+        b.addEventListener('click', function () {
+          paused = true;
+          sync();
+          pick(idx, true);
+        });
+        dotsWrap.appendChild(b);
+        return b;
+      });
+
+      function show(n) {
+        if (n === i) return;
+        var old = slides[i];
+        if (fade) fade.cancel();
+        old.classList.remove('active');
+        old.setAttribute('aria-hidden', 'true');
+        dots[i].classList.remove('active');
+        dots[i].setAttribute('aria-pressed', 'false');
+        i = n;
+        // Keep each of the three visible captures distinct.
+        var wings = document.querySelectorAll('.wings img');
+        wings.forEach(function (wing, j) {
+          wing.src = slides[(i + j + 1) % slides.length].src.replace('.webp', '-sm.webp');
+        });
+        previewLink.href = slides[i].src;
+        caption.textContent = slides[i].dataset.caption;
+        previewLink.setAttribute('aria-label', 'Enlarge screenshot of ' + slides[i].dataset.caption);
+        slides[i].classList.add('active');
+        slides[i].setAttribute('aria-hidden', 'false');
+        dots[i].classList.add('active');
+        dots[i].setAttribute('aria-pressed', 'true');
+        // Hold the new screenshot opaque under the outgoing one, even on wraparound.
+        if (old.naturalWidth && old.animate && !reduce.matches && !document.hidden) {
+          fade = old.animate([{opacity:1, zIndex:2}, {opacity:0, zIndex:2}],
+            {duration:240, easing:'cubic-bezier(.42,0,.22,1)'});
+        }
+      }
+
+      var viewer = document.querySelector('.shot-dialog');
+      document.addEventListener('close', sync, true);
+      function rotating() {
+        return !viewer.open && !document.querySelector(".preview-box[open]") && visible && !reduce.matches && !paused && !hovered && !touch && !document.hidden;
+      }
+      function sync() {
+        clearTimeout(timer);
+        if (rotating()) {
+          timer = setTimeout(function () { pick((i + 1) % slides.length, false); }, 6000);
+        }
+        pauseBtn.hidden = reduce.matches;
+        pauseBtn.textContent = paused ? 'Resume rotation' : 'Pause rotation';
+        if (fade && (document.hidden || !visible || reduce.matches)) fade.cancel();
+      }
+      async function pick(n, manual) {
+        var ticket = ++request;
+        target = n;
+        // A failed screenshot cannot block the remainder of the automatic tour.
+        for (var step = 0; step < slides.length; step++) {
+          var img = slides[n];
+          img.loading = 'eager';
+          try {
+            if (img.decode) await img.decode();
+            if (ticket !== request) return;
+            if (img.complete && img.naturalWidth) {
+              if (manual || rotating() || !slides[i].naturalWidth) show(n);
+              break;
+            }
+          } catch (error) {
+            if (ticket !== request) return;
+          }
+          if (manual) break;
+          n = (n + 1) % slides.length;
+        }
+        target = i;
+        sync();
+      }
+      // Swipes change pictures. Keep vertical scrolling, pinch zoom and taps native.
+      function move(direction, focusDot) {
+        var n = target;
+        do {
+          n = (n + direction + slides.length) % slides.length;
+          if (n === target) return;
+        } while (dots[n].disabled);
+        if (focusDot) dots[n].focus({preventScroll:true});
+        dots[n].click();
+      }
+      carouselColumn.addEventListener('keydown', function (event) {
+        if (event.target === pauseBtn || event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        move(event.key === 'ArrowLeft' ? -1 : 1, dotsWrap.contains(event.target));
+      });
+      previewLink.addEventListener('touchstart', function (event) {
+        touch = event.touches.length === 1 ? event.touches[0] : null;
+        sync();
+      }, {passive:true});
+      previewLink.addEventListener('touchcancel', function () { touch = null; sync(); }, {passive:true});
+      previewLink.addEventListener('touchend', function (event) {
+        var start = touch, end = event.changedTouches[0];
+        touch = null;
+        sync();
+        if (!start || !end || event.touches.length || start.identifier !== end.identifier) return;
+        var dx = end.clientX - start.clientX, dy = end.clientY - start.clientY;
+        if (Math.abs(dx) < Math.max(36, 1.6 * Math.abs(dy))) return;
+        if (event.cancelable) event.preventDefault();
+        move(dx < 0 ? 1 : -1, false);
+      }, {passive:false});
+      slides.forEach(function (slide, idx) {
+        function unavailable() {
+          dots[idx].disabled = true;
+          dots[idx].setAttribute('aria-label', 'Screenshot ' + (idx + 1) + ' unavailable');
+          if (idx === i) pick((i + 1) % slides.length, false);
+        }
+        slide.addEventListener('error', unavailable, {once:true});
+        if (slide.loading !== 'lazy' && slide.complete && !slide.naturalWidth) unavailable();
+      });
+      // A visitor can resume while the button still has pointer or keyboard focus.
+      carouselColumn.addEventListener('focusin', function () { paused = true; sync(); });
+      previewLink.addEventListener('click', function () { paused = true; sync(); });
+      pauseBtn.addEventListener('pointerdown', function () { pointerPause = !paused; });
+      pauseBtn.addEventListener('pointercancel', function () { pointerPause = null; });
+      pauseBtn.addEventListener('click', function (event) {
+        paused = event.detail > 0 && pointerPause !== null ? pointerPause : !paused;
+        pointerPause = null;
+        hovered = false;
+        sync();
+      });
+      carouselColumn.addEventListener('pointerenter', function (event) {
+        if (event.pointerType !== 'touch') { hovered = true; sync(); }
+      });
+      carouselColumn.addEventListener('pointerleave', function () { hovered = false; sync(); });
+      document.addEventListener('visibilitychange', sync);
+      if (reduce.addEventListener) reduce.addEventListener('change', sync);
+      else reduce.addListener(sync);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          visible = entries[entries.length - 1].isIntersecting;
+          sync();
+        }).observe(carousel);
+      }
+      sync();
+    })();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F7F5EC">
+  <title>Quietoak — AI companions, skills &amp; diary</title>
+  <meta name="description" content="Choose from six AI companions. Follow a guided breathing exercise, rehearse a reply or track your mood in a daily diary. Available on iPhone for adults 18+.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://hypersage.ai/quietoak/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quietoak — Talk it through. Find your next step.">
+  <meta property="og:description" content="Six AI companions, guided exercises and a daily mood diary. Use the diary, skills and written plans with AI turned off.">
+  <meta property="og:url" content="https://hypersage.ai/quietoak/">
+  <meta property="og:site_name" content="Quietoak">
+  <meta property="og:image" content="https://hypersage.ai/quietoak/og-image.png?v=7c577c44fc37">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Quietoak — Talk it through. Find your next step.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quietoak — Talk it through. Find your next step.">
+  <meta name="twitter:description" content="Six AI companions, guided exercises and a daily mood diary. Use the diary, skills and written plans with AI turned off.">
+  <meta name="twitter:image" content="https://hypersage.ai/quietoak/og-image.png?v=7c577c44fc37">
+  <meta name="twitter:image:alt" content="Quietoak — Talk it through. Find your next step.">
+
+  <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=9a7ff336cc51">
+  <link rel="apple-touch-icon" href="app-icon-180.png?v=2a6d95048a6e">
+
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #F7F5EC;          /* mist */
+      --surface: #FFFFFF;
+      --card: #FFFFFF;
+      --card-soft: #EAF1F0;   /* cardSoft */
+      --fg: #243E35;          /* seaDeep ink */
+      --muted-fg: #52655B;    /* muted ink (AA on light) */
+      /* Raised from #7C8A8E: the old token fell below AA even on white and
+         dropped further over the fixed sage/apricot atmosphere. */
+      --tertiary-fg: #5E6D71;
+      --primary: #3D6B57;     /* sea */
+      --primary-dark: #2C5141;/* seaPressed */
+      --sage: #9DBFA8;
+      --sage-deep: #6F9C82;
+      --sand: #E9B384;        /* warm accent */
+      --apricot: #F1C9A5;
+      --crisis: #E07A5F;      /* coralCalm — crisis affordance only */
+      --crisis-text: #C2553B;
+      --border: rgba(33,53,59,0.10);
+      --border-strong: rgba(33,53,59,0.18);
+      --primary-glow: rgba(62,125,138,0.12);
+      --sage-glow: rgba(157,191,168,0.20);
+      /* Per-companion accent discs — the exact in-app accent colours (light mode)
+         at 0.18 opacity, mirroring the in-app avatar disc so each companion reads
+         in its own colour on the site as in the app. */
+      --c-willow: rgba(135,164,141,0.18); /* sage  */
+      --c-sage:   rgba(63,130,135,0.18);  /* tide  */
+      --c-river:  rgba(150,177,196,0.18); /* sky   */
+      --c-sol:    rgba(217,141,107,0.18); /* clay  */
+      --c-stone:  rgba(140,155,142,0.18); /* stone */
+      --c-fern:   rgba(169,182,140,0.18); /* fern  */
+      --radius: 0.875rem;
+      --radius-lg: 1.25rem;
+    }
+
+    html { scroll-behavior: smooth; color-scheme: only light; background: var(--bg); }
+
+    body {
+      font-family: 'Nunito', ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Calm daytime atmosphere — soft, low-contrast wash of mist -> cardSoft ->
+       faint sage. Pure CSS; should barely register, never raise the eye. */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 0%, rgba(157,191,168,0.22), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 85% 15%, rgba(241,201,165,0.18), transparent 70%),
+        radial-gradient(ellipse 70% 50% at 50% 100%, rgba(62,125,138,0.05), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a { color: var(--primary-dark); text-decoration: none; transition: color .2s; }
+    a:hover { color: var(--fg); }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+    /* ===== NAV ===== */
+    nav.site {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(243,246,245,0.82);
+      backdrop-filter: saturate(160%) blur(16px);
+      -webkit-backdrop-filter: saturate(160%) blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav.site .container {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 14px; padding-bottom: 14px;
+    }
+    nav.site .brand {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 800; color: var(--fg); font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+    nav.site .brand img { width: 36px; height: 36px; border-radius: 9px; }
+    /* The wordmark is split the way every piece of Quietoak artwork already
+       splits it — sampled straight off og-image.png: "Quiet" is #21353b and
+       "oak" is #6f9c82, which are exactly this sheet's --fg and --sage-deep.
+       The header was the one surface still setting it in a single colour, so
+       the site disagreed with its own ads. No new colours were invented.
+       (A wordmark is a logotype, which WCAG 1.4.3 exempts from the contrast
+       floor — this is the brand's own lockup, not body copy.) */
+    nav.site .brand .wordmark { white-space: nowrap; }
+    nav.site .brand .wm-oak { color: var(--sage-deep); }
+
+    /* Footer studio attribution, mirroring hypersage.ai's own lockup
+       (`HyperSage` + a lighter `AI Labs`) so the parent brand reads the same
+       everywhere. Also fixes the casing: it said "HyperSage", the brand is
+       "HyperSage". */
+    .studio-mark {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--fg); font-weight: 700; text-decoration: none;
+      padding: 6px 2px; border-radius: 8px;
+    }
+    .studio-mark img { width: 20px; height: 14px; object-fit: contain; opacity: .9; }
+    .studio-mark .sm-sub { color: var(--tertiary-fg); font-weight: 500; }
+    .studio-mark:hover .sm-name { text-decoration: underline; text-underline-offset: 3px; }
+    .studio-mark:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    nav.site .links { display: flex; gap: 20px; font-size: 0.95rem; flex-wrap: nowrap; white-space: nowrap; }
+    nav.site .links a { color: var(--muted-fg); font-weight: 600; }
+    nav.site .links a:hover { color: var(--primary-dark); }
+
+    /* Mobile menu (no JS): a <details> hamburger that never collides with the brand. */
+    .mobile-menu { display: none; position: relative; }
+    .mobile-menu > summary {
+      list-style: none; cursor: pointer; padding: 6px 10px;
+      border: 1px solid var(--border); border-radius: 10px;
+      color: var(--primary-dark); font-weight: 800; font-size: 1.1rem; line-height: 1.3;
+    }
+    .mobile-menu > summary::-webkit-details-marker { display: none; }
+    .mobile-menu[open] > summary { background: var(--card-soft); }
+    .mobile-links {
+      position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+      display: flex; flex-direction: column; gap: 2px; min-width: 190px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 8px; box-shadow: 0 16px 40px rgba(33,53,59,0.12);
+      max-height: calc(100vh - 96px); max-height: calc(100dvh - 96px);
+      overflow-y: auto; overscroll-behavior: contain;
+    }
+    .mobile-links a { color: var(--fg); font-weight: 600; padding: 10px 12px; border-radius: 8px; }
+    .mobile-links a:hover { background: var(--card-soft); color: var(--primary-dark); }
+    @media (max-width: 800px) {
+      nav.site .links { display: none; }
+      .mobile-menu { display: block; }
+    }
+
+    /* ===== HERO ===== */
+    /* Decorative glows may bleed visually, but they must not widen the page.
+       The .hero-image::after glow sits at left/right: -30px, which pushed the document 6px past the
+       viewport at every width where the container is viewport-bound. This
+       section spans the full viewport, so `clip` removes only the part that
+       was already off-screen — nothing visible changes. `clip` (not `hidden`)
+       creates no scroll container, so sticky and inner scrollers still work. */
+    section.hero { overflow-x: clip; }
+    section.hero { padding: 72px 0 64px; position: relative; }
+    .hero-layout {
+      display: grid; grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px; align-items: center;
+    }
+    @media (max-width: 880px) {
+      .hero-layout { grid-template-columns: 1fr; gap: 36px; text-align: center; }
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem; font-weight: 800;
+      letter-spacing: 0.16em; color: var(--primary-dark);
+      text-transform: uppercase;
+      margin-bottom: 18px; padding: 6px 14px;
+      background: var(--sage-glow);
+      border: 1px solid var(--border); border-radius: 999px;
+    }
+    .hero-text h1 {
+      font-weight: 800;
+      font-size: clamp(2.3rem, 5.4vw, 3.8rem);
+      line-height: 1.18; letter-spacing: -0.025em; padding-bottom: 0.08em;
+      margin-bottom: 18px;
+    }
+    .hero-text h1 .soft { color: var(--primary); }
+    .hero-text .lede {
+      font-size: 1.15rem; color: var(--muted-fg);
+      max-width: 540px; margin-bottom: 30px;
+    }
+    @media (max-width: 880px) { .hero-text .lede { margin-left: auto; margin-right: auto; } }
+    .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+    @media (max-width: 880px) { .hero-buttons { justify-content: center; } }
+
+    .btn-warm {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 26px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; font-weight: 800; font-size: 1rem;
+      border-radius: var(--radius);
+      transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 8px 26px rgba(62,125,138,0.28);
+    }
+    .btn-warm:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(62,125,138,0.38); color: #fff; }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 22px; color: var(--primary-dark);
+      background: rgba(255,255,255,0.6);
+      border: 1px solid var(--border-strong); border-radius: var(--radius);
+      font-weight: 700; font-size: 1rem;
+      transition: background .2s, border-color .2s;
+    }
+    .btn-outline:hover { background: #fff; border-color: var(--primary); color: var(--primary); }
+
+    .continuity-art { display: block; width: 100%; max-width: 300px; height: auto; margin: 30px auto 0; }
+    @media (max-width: 860px) { .continuity-art { max-width: 240px; margin-top: 24px; } }
+    .hero-image { position: relative; }
+    .hero-image img {
+      /* height:auto is load-bearing: the tag carries width/height attributes
+         (for aspect-ratio/CLS), and with only the width overridden in CSS the
+         height="761" attribute kept applying — a 327x761 letterbox on phones,
+         with the painting floating between two empty bands. */
+      width: 100%; max-width: 460px; height: auto; display: block; margin: 0 auto;
+    }
+    .hero-image::after {
+      content: ''; position: absolute; inset: -30px;
+      background: radial-gradient(ellipse at center, var(--sage-glow), transparent 65%);
+      pointer-events: none; z-index: -1;
+    }
+    /* On phones the -30px glow bleed pushed the page ~6px past the viewport
+       (horizontal scroll). Pull it in so the page can't drift sideways. */
+    @media (max-width: 880px) { .hero-image::after { inset: 0; } }
+
+    /* ===== SECTION ===== */
+    section { position: relative; }
+    .section-block { padding: 72px 0; }
+    .section-block.tight { padding: 52px 0; }
+    .section-eyebrow { font-size: 0.76rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--primary-dark); margin-bottom: 14px; }
+    .section-block h2 {
+      font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.22; letter-spacing: -0.02em; margin-bottom: 16px;
+    }
+    .section-block h2 em { font-style: normal; color: var(--primary); }
+    .section-block .lede { color: var(--muted-fg); font-size: 1.08rem; max-width: 640px; margin-bottom: 44px; }
+
+    /* ===== HOW ===== */
+    .how-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center; }
+    @media (max-width: 880px) { .how-grid { grid-template-columns: 1fr; gap: 36px; } }
+    .how-image { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; object-fit: contain; }
+    .how-steps { list-style: none; counter-reset: step; }
+    .how-steps li {
+      counter-increment: step; padding: 16px 0 16px 64px;
+      position: relative; border-bottom: 1px solid var(--border);
+    }
+    .how-steps li:last-child { border-bottom: none; }
+    .how-steps li::before {
+      content: counter(step); position: absolute; left: 0; top: 16px;
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.15rem; color: var(--primary-dark);
+      background: var(--sage-glow); border: 1px solid var(--border-strong); border-radius: 50%;
+    }
+    .how-steps h3 { font-weight: 800; font-size: 1.12rem; margin-bottom: 4px; }
+    .how-steps p { color: var(--muted-fg); font-size: 0.97rem; }
+
+    /* ===== FEATURES ===== */
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+    .feature-card {
+      padding: 26px; background: var(--card);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .feature-card:hover { transform: translateY(-4px); border-color: var(--border-strong); box-shadow: 0 16px 40px rgba(33,53,59,0.08); }
+    .feature-card .icon-box {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--card-soft); border: 1px solid var(--border);
+      margin-bottom: 16px; font-size: 1.4rem;
+    }
+    .feature-card .icon-box img { width: 32px; height: 32px; object-fit: contain; display: block; }
+    .feature-card h3 { font-weight: 800; font-size: 1.22rem; line-height: 1.2; margin-bottom: 8px; }
+    .feature-card p { color: var(--muted-fg); font-size: 0.97rem; }
+
+    /* ── The four DBT modules — quiet 2×2 figure. Names only; every fact it
+       shows is already stated in the "Real DBT skills" card below it. The
+       centre mark is a paced-breathing pulse (also a stated feature); its
+       animation is progressive enhancement, gated on no-preference AND killed
+       again by the global reduce-motion block. */
+    .mods { max-width: 560px; margin: 0 auto 50px; }
+    .mods-grid { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 1fr; gap: 14px; }
+    /* Hairline cross in the gaps — the four parts of one practice. Sits under
+       the opaque tiles, so uneven wrap can hide it but never smear it. */
+    .mods-grid::before, .mods-grid::after { content: ''; position: absolute; background: var(--border-strong); z-index: 0; }
+    .mods-grid::before { left: 50%; top: 9%; bottom: 9%; width: 1px; margin-left: -0.5px; }
+    .mods-grid::after { top: 50%; left: 6%; right: 6%; height: 1px; margin-top: -0.5px; }
+    .mods-tile {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
+      padding: 24px 14px; text-align: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    }
+    .mods-glyph { width: 26px; height: 26px; color: var(--sage-deep); }
+    .mods-name { font-weight: 800; font-size: 1rem; line-height: 1.3; letter-spacing: -0.01em; color: var(--fg); }
+    .mods-core {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      box-shadow: 0 8px 22px rgba(33,53,59,0.10);
+      color: var(--primary-dark);
+    }
+    .mods-core svg { width: 26px; height: 26px; }
+    .mods-cap { margin-top: 14px; text-align: center; font-size: 0.9rem; line-height: 1.55; color: var(--tertiary-fg); }
+    @media (max-width: 460px) {
+      .mods-tile { padding: 18px 10px; }
+      .mods-name { font-size: 0.92rem; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .mods-breath { transform-box: fill-box; transform-origin: center; animation: mods-breathe 6s ease-in-out infinite; }
+    }
+    @keyframes mods-breathe {
+      0%, 100% { transform: scale(0.84); opacity: 0.55; }
+      50% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ===== SCREENS ===== */
+    .screens-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; max-width: 820px; margin: 0 auto; }
+    @media (max-width: 760px) { .screens-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+    .screen-card { text-align: center; }
+    .screen-frame {
+      border-radius: 22px; overflow: hidden; border: 1px solid var(--border);
+      box-shadow: 0 16px 40px rgba(33,53,59,0.10);
+      background: #fff; transition: transform .3s, box-shadow .3s;
+    }
+    /* REQUIRED by the width/height attributes on every <img> (added as a CLS
+       fix). Those attributes give the browser an intrinsic size — 1200x2607 —
+       and without `height: auto` the height attribute WINS: the image renders
+       195px wide and 2607px TALL, a stretched sliver of the status bar. It
+       broke every phone mockup on the page the moment the attributes shipped.
+       `width: 100%` + `height: auto` restores the aspect ratio while keeping
+       the CLS benefit (the browser still reserves the right box from the
+       attribute ratio). Do not remove either half. */
+    .screen-frame img { display: block; width: 100%; height: auto; }
+    .screen-card:hover .screen-frame { transform: translateY(-6px); box-shadow: 0 24px 56px rgba(33,53,59,0.16); }
+    .screen-card img { width: 100%; display: block; }
+    .screen-label { margin-top: 12px; font-size: 0.84rem; color: var(--muted-fg); line-height: 1.4; }
+    .screen-label strong { display: block; color: var(--primary-dark); font-weight: 700; margin-bottom: 2px; font-size: 0.9rem; }
+
+    /* ===== LIGHT / DARK PREVIEW TOGGLE (screens showcase) ===== */
+    #screens { transition: background .45s ease; }
+    .theme-toggle { display: inline-flex; position: relative; padding: 4px; margin: 2px auto 42px; background: var(--card-soft); border: 1px solid var(--border); border-radius: 999px; -webkit-tap-highlight-color: transparent; }
+    .theme-toggle button { flex: 1 0 auto; min-width: 108px; appearance: none; -webkit-appearance: none; border: 0; background: transparent; cursor: pointer; font: inherit; font-weight: 700; font-size: 0.86rem; color: var(--muted-fg); padding: 9px 18px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; position: relative; z-index: 1; transition: color .25s ease; }
+    .theme-toggle button svg { width: 16px; height: 16px; flex: none; }
+    .theme-toggle button[aria-pressed="true"] { color: #fff; }
+    .theme-toggle button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    .theme-toggle .thumb { position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--primary); box-shadow: 0 6px 16px rgba(62,125,138,0.35); z-index: 0; transition: transform .3s cubic-bezier(.34,1.06,.42,1); }
+    .theme-toggle.is-dark .thumb { transform: translateX(100%); }
+    .shot-img { transition: opacity .25s ease; }
+    /* When Dark is chosen the whole showcase dims, selling the theme */
+    #screens.theme-dark { background: #182930 !important; }
+    #screens.theme-dark .section-eyebrow { color: #9DBFA8; }
+    #screens.theme-dark h2 { color: #F7F5EC; }
+    #screens.theme-dark h2 em { color: #7FC4D6; }
+    #screens.theme-dark .lede { color: #BCC8CA; }
+    #screens.theme-dark .screen-label { color: #9AA8AA; }
+    #screens.theme-dark .screen-label strong { color: #C3D6D8; }
+    #screens.theme-dark .screen-frame { border-color: rgba(255,255,255,0.10); box-shadow: 0 18px 50px rgba(0,0,0,0.45); }
+    #screens.theme-dark .theme-toggle { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.14); }
+    #screens.theme-dark .theme-toggle button { color: #AEBEC0; }
+    #screens.theme-dark .theme-toggle button[aria-pressed="true"] { color: #fff; }
+    #screens.theme-dark .theme-toggle .thumb { background: #2C7A8C; box-shadow: 0 6px 16px rgba(0,0,0,0.45); }
+    @media (prefers-reduced-motion: reduce) { .theme-toggle .thumb, #screens, .shot-img { transition: none; } }
+
+    /* ===== SPOTLIGHT ===== */
+    .spotlight-grid { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 52px; align-items: center; }
+    @media (max-width: 880px) { .spotlight-grid { grid-template-columns: 1fr; gap: 30px; } }
+    .spotlight-phone .screen-frame { max-width: 290px; margin: 0 auto; border-radius: 26px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(33,53,59,0.12); }
+    .spotlight-phone img { width: 100%; display: block; }
+    .spotlight-points { list-style: none; margin-top: 22px; }
+    .spotlight-points li { position: relative; padding: 9px 0 9px 26px; color: var(--muted-fg); font-size: 0.98rem; }
+    .spotlight-points li::before { content: ''; position: absolute; left: 0; top: calc(9px + 0.62em); transform: translateY(-50%); width: 7px; height: 7px; border-radius: 50%; background: var(--sage-deep); }
+    /* The original launch illustration, closing the "It stays with you" section.
+       Capped well below its 1024px native size — it is a soft, low-contrast piece
+       and at full width it competes with the phone screens beside it. */
+    .spotlight-points strong { color: var(--fg); }
+    /* Phone-on-the-right variant (alternate the rhythm down the page). */
+    .spotlight-grid.flip { grid-template-columns: 1.18fr 0.82fr; }
+    @media (max-width: 880px) { .spotlight-grid.flip { grid-template-columns: 1fr; } .spotlight-grid.flip .spotlight-phone { order: -1; } }
+    /* Two phones side by side inside a spotlight (memory + switch companion). */
+    .spotlight-duo { display: flex; gap: 16px; justify-content: center; align-items: center; }
+    .spotlight-duo .screen-frame {
+      flex: 1 1 0; max-width: 205px; margin: 0; border-radius: 26px; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(33,53,59,0.13); background: #fff;
+    }
+    .spotlight-duo .screen-frame:first-child { transform: translateY(12px) rotate(-1.5deg); }
+    .spotlight-duo .screen-frame:last-child { transform: translateY(-12px) rotate(1.5deg); }
+    .spotlight-duo img { width: 100%; display: block; }
+    @media (max-width: 520px) {
+      .spotlight-duo .screen-frame { max-width: 150px; }
+      .spotlight-duo .screen-frame:first-child,
+      .spotlight-duo .screen-frame:last-child { transform: none; }
+    }
+
+    /* ===== RESPONDS (two companion modes) ===== */
+    .responds-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; max-width: 600px; margin: 0 auto; }
+    @media (max-width: 520px) { .responds-pair { grid-template-columns: 1fr; gap: 24px; max-width: 280px; } }
+    .responds-card { text-align: center; }
+    .responds-card .screen-frame { border-radius: 24px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 18px 44px rgba(33,53,59,0.10); background: #fff; }
+    .responds-card img { width: 100%; display: block; }
+    .responds-card .screen-label { margin-top: 14px; font-size: 0.88rem; color: var(--muted-fg); }
+    .responds-card .screen-label strong { display: block; color: var(--primary-dark); font-weight: 700; margin-bottom: 2px; font-size: 0.95rem; }
+
+    /* ===== COMPANIONS ===== */
+
+    .pair-intro { max-width: 560px; margin: 52px auto 22px; text-align: center; }
+    .pair-intro h3 { font-size: 1.35rem; margin: 0 0 8px; }
+    .pair-intro p { color: var(--muted-fg); font-size: 0.98rem; line-height: 1.6; margin: 0; }
+    .pair-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; max-width: 620px; margin: 0 auto; align-items: start; }
+    @media (max-width: 520px) { .pair-grid { grid-template-columns: 1fr; gap: 30px; max-width: 320px; } }
+
+    .companions-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    @media (max-width: 760px) { .companions-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 460px) { .companions-grid { grid-template-columns: 1fr; } }
+    .companion-card {
+      text-align: center; padding: 22px 18px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .companion-card:hover { transform: translateY(-4px); box-shadow: 0 14px 36px rgba(33,53,59,0.08); }
+    /* Voice samples: real audition clips from the app bundle, tap to play. */
+    .comp-hear {
+      margin-top: 12px; display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 14px; min-height: 36px; border-radius: 999px;
+      border: 1px solid rgba(62,125,138,0.35); background: rgba(62,125,138,0.08);
+      color: var(--primary-dark); font-weight: 600; font-size: 0.86rem; cursor: pointer;
+      transition: background .2s;
+    }
+    .comp-hear:hover { background: rgba(62,125,138,0.16); }
+    .comp-hear svg { width: 14px; height: 14px; }
+    .comp-hear.playing { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .comp-hear-note {
+      text-align: center; color: var(--tertiary-fg); font-size: 0.9rem;
+      max-width: 620px; margin: 26px auto 0; line-height: 1.6;
+    }
+    /* The guided player card, under the guided-audio points. */
+    .guided-player {
+      margin-top: 26px; padding: 18px 20px; max-width: 480px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: 0 10px 30px rgba(33,53,59,0.07);
+    }
+    .gp-row { display: flex; align-items: center; gap: 14px; }
+    .gp-play {
+      flex: 0 0 auto; width: 50px; height: 50px; border-radius: 50%;
+      border: 1px solid rgba(62,125,138,0.35); background: rgba(62,125,138,0.10);
+      color: var(--primary); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s, transform .2s;
+    }
+    .gp-play:hover { background: rgba(62,125,138,0.18); transform: scale(1.04); }
+    .gp-play svg { width: 22px; height: 22px; }
+    .gp-play .i-pause { display: none; }
+    .gp-play.playing .i-play { display: none; }
+    .gp-play.playing .i-pause { display: block; }
+    .gp-meta { flex: 1; min-width: 0; }
+    .gp-title { font-weight: 700; font-size: 1rem; }
+    .gp-sub { color: var(--muted-fg); font-size: 0.85rem; margin-top: 2px; }
+    .gp-disclosure { color: var(--tertiary-fg); }
+    .gp-bar { margin-top: 9px; height: 4px; border-radius: 2px; background: var(--card-soft); overflow: hidden; }
+    .gp-bar i { display: block; width: 0%; height: 100%; background: var(--primary); border-radius: 2px; }
+    .gp-time { flex: 0 0 auto; color: var(--tertiary-fg); font-size: 0.83rem; font-variant-numeric: tabular-nums; }
+    .gp-cap { margin-top: 12px; color: var(--tertiary-fg); font-size: 0.86rem; line-height: 1.55; }
+    /* Match the app's current full-body portrait inside its softly tinted
+       companion tile. Keep the original canvas registration and all ears/feet. */
+    .companion-card img { width: 104px; height: 104px; object-fit: contain; margin: 0 auto 10px; display: block; border-radius: 30%; padding: 4px; }
+    .companion-card.willow img { background: var(--c-willow); }
+    .companion-card.sage   img { background: var(--c-sage); }
+    .companion-card.river  img { background: var(--c-river); }
+    .companion-card.sol    img { background: var(--c-sol); }
+    .companion-card.stone  img { background: var(--c-stone); }
+    .companion-card.fern   img { background: var(--c-fern); }
+    .companion-card .name { font-weight: 800; font-size: 1.1rem; }
+    .companion-card .role { color: var(--primary-dark); font-size: 0.82rem; font-weight: 700; margin: 2px 0 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .companion-card p { color: var(--muted-fg); font-size: 0.92rem; }
+
+    /* ── The chain, at a glance (#chain). Every chip is a near-verbatim lift
+       from the copy beside it; the hairline connectors echo the .mods-grid
+       cross, the kicker echoes .cv-card .k, the filled end pill echoes .cv-me.
+       The marked link's glow is progressive enhancement — gated on
+       no-preference and killed again by the global reduce-motion block. */
+    /* THREE STAGES, not one wrapping row. Eight chips never fit on one line
+       (they measure ~1214px against a 1100px container), so the old single row
+       wrapped 4/3/1 on desktop and 2/2/1/1/2 on a phone — and because the
+       connector is a ::before with only :first-child suppressed, EVERY wrapped
+       line began with a hairline pointing at nothing. Authoring the groups the
+       copy already names — what set it up, the links, the plan it ends on —
+       makes each break meaningful and puts a real first-child at the start of
+       each one. Below 760px each stage stacks and the connectors turn vertical,
+       so nothing wraps at all. */
+    .chainviz { max-width: 820px; margin: 44px auto 0; }
+    .chainviz-row { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 12px; }
+    .chainviz-row li { display: flex; align-items: center; }
+    .chainviz-row li::before { content: ''; flex: none; width: 18px; height: 1px; background: var(--border-strong); margin: 0 5px; }
+    .chainviz-row li:first-child::before { display: none; }
+    /* The vertical hop between stages. It replaces the dangling horizontal
+       stub the wrap used to leave in front of "A body sensation". */
+    .chainviz-drop { width: 1px; height: 18px; margin: 10px auto; background: var(--border-strong); }
+    .chainviz-chip {
+      display: inline-flex; flex-direction: column; align-items: center;
+      padding: 7px 14px; background: var(--card);
+      border: 1px solid var(--border-strong); border-radius: 999px;
+      font-weight: 700; font-size: 0.88rem; line-height: 1.35;
+      color: var(--fg); white-space: nowrap;
+    }
+    .chainviz-chip.mark {
+      padding: 8px 16px; background: var(--sage-glow);
+      border-color: var(--primary); border-radius: 16px;
+      box-shadow: 0 0 0 4px var(--sage-glow);
+    }
+    .chainviz-k { font-size: 0.64rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--primary-dark); }
+    /* NOT `.plan` — that class belongs to the pricing cards further down
+       (`.plan { padding: 32px 28px; border-radius: var(--radius-lg) }`), and the
+       chip was silently inheriting it: the end of the chain rendered as an 85px
+       dark BOX among 35px pills. Renamed so the two cannot collide again. */
+    .chainviz-chip.chainviz-end { background: var(--primary-dark); border-color: var(--primary-dark); color: #fff; }
+    /* 860, not 760: the chain stage needs 755px of chips-plus-connectors, and a
+       768px viewport only offers it ~720 — so it wrapped and put a stub in
+       front of "What you did". Stack until the row genuinely fits. */
+    @media (max-width: 860px) {
+      .chainviz-row { flex-direction: column; }
+      /* The li is a flex ROW by default, which puts its ::before connector to
+         the LEFT of the chip — a stub beside every pill. Stacking the li makes
+         the connector sit above the chip, where a vertical chain expects it. */
+      .chainviz-row li { flex-direction: column; }
+      .chainviz-row li::before { width: 1px; height: 14px; margin: 6px auto; }
+      .chainviz-chip { white-space: normal; text-align: center; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .chainviz-chip.mark { animation: chainviz-glow 6s ease-in-out infinite; }
+    }
+    @keyframes chainviz-glow {
+      0%, 100% { box-shadow: 0 0 0 3px var(--sage-glow); }
+      50% { box-shadow: 0 0 0 9px var(--sage-glow); }
+    }
+
+    /* ===== CRISIS BAND ===== */
+    .crisis-band {
+      display: flex; gap: 18px; align-items: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--crisis);
+      border-radius: var(--radius-lg); padding: 26px 28px;
+    }
+    @media (max-width: 640px) { .crisis-band { flex-direction: column; text-align: center; } }
+    .crisis-band .glyph { font-size: 2rem; flex: 0 0 auto; }
+    .crisis-band .glyph img { width: 48px; height: 48px; object-fit: contain; display: block; }
+    .crisis-band h3 { font-weight: 800; font-size: 1.2rem; margin-bottom: 6px; }
+    .crisis-band p { color: var(--muted-fg); font-size: 0.98rem; }
+    .crisis-band strong { color: var(--crisis-text); }
+
+    /* ===== PLANS ===== */
+    .plans { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 760px; margin: 0 auto; align-items: stretch; }
+    @media (max-width: 700px) { .plans { grid-template-columns: 1fr; } }
+    .plan { padding: 32px 28px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); position: relative; display: flex; flex-direction: column; }
+    .plan.featured { border-color: var(--primary); background: linear-gradient(180deg, rgba(157,191,168,0.10), var(--card)); }
+    .plan.featured::before {
+      content: 'Best value'; position: absolute; top: -12px; right: 20px;
+      padding: 4px 12px; background: var(--primary); color: #fff;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
+      border-radius: 999px; text-transform: uppercase;
+    }
+    .plan h3 { font-weight: 800; font-size: 1.35rem; margin-bottom: 4px; }
+    .plan .price { font-weight: 800; font-size: 2.2rem; color: var(--primary); margin: 12px 0 2px; }
+    .plan .period { color: var(--muted-fg); font-size: 0.92rem; margin-bottom: 22px; }
+    .plan ul { list-style: none; margin-bottom: 6px; }
+    .plan li { padding: 8px 0 8px 26px; font-size: 0.95rem; position: relative; color: var(--fg); }
+    .plan li::before { content: ''; position: absolute; left: 0; top: calc(8px + 0.62em); transform: translateY(-50%); width: 7px; height: 7px; border-radius: 50%; background: var(--sage-deep); }
+    .plan li.muted { color: var(--muted-fg); }
+    .plan li.muted::before { background: var(--tertiary-fg); }
+    .plan .plan-note { margin-top: 16px; font-size: 0.92rem; font-weight: 700; color: var(--primary-dark); }
+    .plan .plan-fine { margin-top: auto; padding-top: 16px; font-size: 0.78rem; line-height: 1.5; color: var(--muted-fg); }
+    .plan .plan-fine a { color: var(--primary-dark); text-decoration: underline; }
+
+    /* ===== FAQ ===== */
+    .faq-list { max-width: 720px; margin: 0 auto; }
+    details.faq { padding: 18px 0; border-bottom: 1px solid var(--border); }
+    details.faq summary {
+      font-weight: 700; font-size: 1.05rem; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+      padding-right: 8px; color: var(--fg); text-wrap: balance;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after { content: '+'; color: var(--primary-dark); font-weight: 400; font-size: 1.4rem; transition: transform .2s; }
+    details.faq[open] summary::after { transform: rotate(45deg); }
+    details.faq p { margin-top: 12px; color: var(--muted-fg); font-size: 0.98rem; line-height: 1.7; }
+    /* The whole row reacts to a tap, not only the words. */
+    details.faq summary { position: relative; }
+    details.faq summary::before { content: ''; position: absolute; inset: -18px 0; }
+    details.faq[open] summary::before { bottom: 0; }
+
+    /* ===== CTA ===== */
+    .cta-strip {
+      text-align: center; padding: 76px 24px;
+      background: radial-gradient(ellipse at center, var(--sage-glow), transparent 70%), var(--card-soft);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      margin-top: 72px;
+    }
+    .cta-strip h2 { font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 14px; letter-spacing: -0.02em; }
+    .cta-strip p { color: var(--muted-fg); font-size: 1.08rem; margin-bottom: 26px; max-width: 540px; margin-left: auto; margin-right: auto; }
+
+    /* ===== DISCLAIMER ===== */
+    .disclaimer { padding: 36px 0 8px; }
+    .disclaimer p {
+      max-width: 820px; margin: 0 auto; text-align: center;
+      color: var(--muted-fg); font-size: 0.86rem; line-height: 1.6;
+    }
+
+    /* ===== FOOTER ===== */
+    footer.site { padding: 40px 24px 60px; text-align: center; color: var(--muted-fg); font-size: 0.9rem; }
+    footer.site .links { margin-bottom: 12px; }
+    footer.site .links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted-fg); margin: 0 14px; font-weight: 600; }
+    footer.site .links a:hover { color: var(--primary); }
+    footer.site .copyright { margin-top: 10px; }
+
+    /* ===== ACCESSIBILITY ===== */
+    /* Visible keyboard focus on every interactive element (WCAG 2.4.7) — the
+       gradient button + list-style-none summaries hide the default UA ring. */
+    a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible,
+    .btn-warm:focus-visible, .btn-outline:focus-visible {
+      outline: 3px solid var(--primary-dark);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+    /* Honor Reduce Motion — same respect the app gives this OS setting:
+       no animated scroll, no hover lifts/rotations. */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .btn-warm:hover, .feature-card:hover, .companion-card:hover,
+      .screen-card:hover .screen-frame, .responds-card:hover .screen-frame { transform: none !important; }
+    }
+
+    /* App-first preview, using the app's own screen captures and artwork. */
+    .hero-image { min-height: 550px; display: flex; align-items: center; justify-content: flex-end; padding-right: 24px; }
+    .hero-app { width: 246px; flex: none; position: relative; z-index: 1; border-radius: 28px; }
+    .hero-companions { display: block; position: absolute; width: 230px; bottom: 0; left: -30px; z-index: 2; filter: drop-shadow(0 14px 18px rgba(33,53,59,.12)); pointer-events: none; }
+    .practice-path p, .feature-card p { text-wrap: pretty; }
+    section.hero .hero-text .lede, section.hero .hero-text .hero-note { text-wrap: balance; }
+    section.hero .hero-text h1 { font-size: clamp(2.9rem, 5.3vw, 4.35rem); }
+    @media (max-width: 880px) {
+      section.hero .hero-text h1 { font-size: clamp(2rem, 10vw, 4rem); }
+    }
+    @media (max-width: 880px) {
+      section.hero .hero-text .hero-note { font-size: .8rem; line-height: 1.6; }
+    }
+    .hero-note { color: var(--muted-fg); font-size: .875rem; margin-top: 20px; line-height: 1.6; }
+    .how-app { max-width: 268px; margin: 0 auto; border-radius: 26px; }
+    section[id] { scroll-margin-top: 90px; }
+    .skip-link { position: fixed; left: 16px; top: -100px; z-index: 100; background: var(--surface); padding: 12px 18px; border-radius: 8px; font-weight: 700; }
+    .skip-link:focus { top: 12px; }
+    .screen-frame > a { display: block; cursor: zoom-in; }
+    .screen-frame:focus-visible { outline: 3px solid var(--primary-dark); outline-offset: 4px; }
+    .audio-status { text-align: center; color: var(--muted-fg); font-size: .875rem; }
+    .audio-status { min-height: 1.65em; margin-top: 12px; }
+    @media (max-width: 880px) {
+      section.hero { padding: 44px 0 48px; }
+      .hero-layout { gap: 28px; }
+      .hero-image { width: 340px; max-width: 100%; min-height: 510px; margin: 0 auto; padding: 0 4px 0 0; }
+      .hero-app { width: 230px; }
+      .hero-companions { width: 190px; left: -8px; }
+      .section-block { padding: 52px 0; }
+    }
+    @media (max-width: 420px) {
+      .container { padding-left: 20px; padding-right: 20px; }
+      .hero-text h1 { font-size: clamp(2rem, 9vw, 2.5rem); }
+      .hero-image { width: 300px; min-height: 500px; }
+      .hero-companions { width: 170px; left: -4px; }
+      .screen-label { font-size: .875rem; }
+    }
+    @media (max-width: 500px) {
+      footer.site .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; max-width: 220px; margin-left: auto; margin-right: auto; }
+      footer.site .links a { margin: 0; padding: 6px 0; }
+    }
+
+    .presence { position: relative; }
+    .presence-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+    .presence-ready > img { opacity: 0; }
+    .presence-ready > .presence-canvas { opacity: 1; }
+    .hero-companions.presence { position: absolute; width: 224px; height: 224px; bottom: 5px; left: -24px; }
+    .hero-companions.presence img { width: 100%; height: 100%; object-fit: contain; }
+    .portrait-choice { display: block; width: 160px; height: 160px; margin: 0 auto 14px; padding: 0; border: 1px solid transparent; border-radius: 30%; cursor: pointer; background: var(--card-soft); }
+    .portrait-choice[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
+    .companion-card .portrait-choice img { width: 100%; height: 100%; margin: 0; padding: 0; background: none; }
+    .motion-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 20px; margin: 0 auto 28px; }
+    .motion-controls p { font-size: .875rem; color: var(--muted-fg); }
+    .motion-controls button { font: inherit; font-size: .875rem; font-weight: 700; color: var(--primary-dark); border: 1px solid var(--border-strong); border-radius: 99px; padding: 10px 16px; background: var(--surface); cursor: pointer; }
+    .motion-controls button:disabled { opacity: .7; cursor: default; }
+    .comp-hear { min-width: 130px; min-height: 44px; }
+    .price-region { color: var(--muted-fg); font-size: .875rem; margin: -12px 0 16px; }
+    @media(max-width:880px) { .hero-companions.presence { width: 190px; height: 190px; left: -10px; } }
+    /* On a phone the device is centred and a 190px fawn sat on its conversation rows and tab bar;
+       smaller and tucked into the corner, it peeks at the phone the way it does on desktop. */
+    @media(max-width:560px) { .hero-companions.presence { width: 112px; height: 112px; left: -6px; bottom: -18px; } }
+    @media(max-width:360px) { .hero-companions.presence { width: 88px; height: 88px; left: -14px; bottom: -22px; } }
+    @media(prefers-reduced-motion:reduce) { .presence-ready > img { opacity: 1; } .presence-ready > .presence-canvas { opacity: 0; } }
+    @media(max-width:420px) { .hero-buttons { gap: 10px; } .hero-buttons a { padding: 14px 16px; font-size: .875rem; } }
+    .voice-transcript { margin-top: 12px; font-size: .875rem; color: var(--muted-fg); }
+    .voice-transcript summary { cursor: pointer; color: var(--primary-dark); padding: 6px 0; }
+    .voice-transcript p { font-size: .875rem; margin-top: 8px; line-height: 1.6; }
+    .mobile-menu > summary { min-height: 44px; min-width: 44px; display: grid; place-items: center; }
+    .theme-toggle button { min-height: 44px; }
+  </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Quietoak",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "iOS",
+  "description": "Six AI companions, guided exercises and a daily mood diary. Use the diary, skills and written plans with AI turned off.",
+  "url": "https://hypersage.ai/quietoak/",
+  "downloadUrl": "https://apps.apple.com/us/app/quietoak-skills-diary/id6792797107",
+  "author": {
+    "@type": "Organization",
+    "name": "HyperSage AI Labs LLC"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Quietoak therapy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Quietoak is a general-wellness and educational app for everyday self-reflection, skills practice and journaling. Some exercises draw on skills taught in Dialectical Behavior Therapy (DBT); learning about a skill is not receiving therapy. Quietoak does not diagnose or treat conditions, provide clinical monitoring, or replace professional care."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the companion a real person?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your companion is an AI guide, and it says so. It never claims to be a therapist or a person, and it points you to people and professional help when you need them. It's there to help you practice skills, not to replace real support."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I talk out loud, or switch companions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. With chat and voice transcription enabled, tap Send in voice mode to send your recording to OpenAI through our service. The transcript goes into chat automatically. Swipe down from the top or tap Close to leave voice mode. You can type instead, listen with your device’s voice or, with Plus and permission, use ElevenLabs. Switch between all six companions for free. Each has its own conversations and memories."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I'm in crisis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Get help now is available on every main tab and throughout onboarding, with help controls in voice mode and guided practice. The Crisis Survival Kit is free. Bundled resources and grounding work offline; calls, texts and websites require service. If you're in immediate danger, call your local emergency number. Quietoak is not an emergency service."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my data private?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your diary and practice records live on your device. There’s no login. Check the provider named for chat under Me → AI data sharing. With your permission, Quietoak versions 1.0.2 through 1.0.4 use only OpenAI for chat, photos, AI safety checks and requested reflections. Version 1.0 and version 1.0.1 (build 35) use Anthropic with OpenAI as a text backup. Build 35 requires a separate choice for that backup. Chat can include recent messages, profile details, saved notes, chain summaries and up to seven logged diary days with urge and risk ratings and short note excerpts. Our service saves conversations and memories under a random installation ID. You can change sharing choices or request deletion in Me. See our privacy policy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's free, and what's Plus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Free includes the educational skills library, diary and trends, written chains and practice plans, all six companions, saved conversations, the crisis kit, and 10 companion messages a day. A message with an accepted photo uses three daily messages. Quietoak Plus ($9.99/month or $59.99/year in the US) includes 100 messages and 30 chain reflections a day instead of 3, premium spoken replies, and personal PDF export. Local prices and subscription terms appear in the app. The on-device voice and the Crisis Survival Kit remain free; the kit has no message allowance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is Quietoak for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Adults (18+) who want a calm place to reflect on everyday experiences, practice communication and mindfulness skills, and keep a personal diary."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "iPad? Mac? Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "iPhone first. The iPhone app runs on iPad in iPhone-compatibility mode for now; a native iPad layout, Android, and Mac aren't available yet."
+      }
+    }
+  ]
+}
+</script>
+  <link rel="preload" as="image" href="art/oak-clearing-20261030.webp">
+  <link rel="stylesheet" href="woodland.css?v=20261213willow">
+<link rel="stylesheet" href="/assets/preview.css?v=20261230map">
+<script defer src="/assets/preview.js?v=20261230map"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="site">
+    <div class="container">
+      <a class="brand" href="#top" aria-label="Quietoak — back to top">
+        <img src="app-icon-192.png?v=9a7ff336cc51" width="256" height="256" alt="">
+        <span class="wordmark">Quiet<span class="wm-oak">oak</span></span>
+      </a>
+      <div class="links">
+        <a href="#how">How it works</a>
+        <a href="#companions">Companions</a>
+                <a href="#screens">Inside the app</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="support.html">Support</a>
+      </div>
+      <details class="mobile-menu">
+        <summary aria-label="Navigation menu">☰</summary>
+        <div class="mobile-links">
+          <a href="#how">How it works</a>
+          <a href="#companions">Companions</a>
+                    <a href="#screens">Inside the app</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="support.html">Support</a>
+        </div>
+      </details>
+    </div>
+  </nav>
+
+  <main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="hero-layout">
+        <div class="hero-text">
+          <span class="eyebrow">AI companions · Skills &amp; diary</span>
+          <h1 id="hero-title">Talk it through.<br><span class="soft">Find your next step.</span></h1>
+          <p class="lede">Choose from six AI companions. Try a breathing exercise, rehearse a difficult reply or track your mood in a daily diary.</p>
+          <div class="hero-buttons">
+            <a href="https://apps.apple.com/us/app/quietoak-skills-diary/id6792797107" class="btn-warm">
+              <span>View on the App Store</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#screens" class="btn-outline">See the app</a>
+          </div>
+          <p class="hero-note">Available on iPhone for adults 18+<br>Free skills, diary &amp; crisis kit · Self-help only</p>
+        </div>
+        <div class="hero-image"><span class="hero-preview-label">Willow · AI companion</span>
+          <div class="hero-app screen-frame"><a data-preview-ref href="screenshots/release-20261227/01-willow.webp" target="_blank" rel="noopener" aria-label="Enlarge Willow’s conversation starters"><img src="screenshots/release-20261227/01-willow-720.webp" srcset="screenshots/release-20261227/01-willow-720.webp 720w, screenshots/release-20261227/01-willow.webp 1206w" sizes="(max-width: 600px) 230px, 260px" width="720" height="1565" fetchpriority="high" data-allow-duplicate="true" alt="Willow, Quietoak’s AI companion, offers three ways to start a conversation and a short daily practice."></a></div>
+          <div class="hero-companions presence" data-presence="willow" data-always="true"><img src="motion/art/willow-dimensional.webp?v=f8bd741c030a" width="640" height="640" alt="Willow, Quietoak’s fawn companion"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="how">
+    <div class="container">
+      <div class="section-heading"><div><div class="section-eyebrow">How it works</div><h2>Before you<br><em>hit send.</em></h2></div><p class="lede">Imagine you’ve just read a message that upset you. Here’s one way to use Quietoak before you reply.</p></div>
+      <ol class="practice-path">
+        <li><span class="path-number" aria-hidden="true">01</span><h3>Take a pause</h3><p>Tell Willow what happened or open Paced Breathing on your own. Follow the circle for a few breaths.</p></li>
+        <li><span class="path-number" aria-hidden="true">02</span><h3>Try out the words</h3><p>Use Chain analysis to trace what happened. Pick a moment to try a different response and rehearse the words with Sage.</p></li>
+        <li><span class="path-number" aria-hidden="true">03</span><h3>Note what helped</h3><p>Record how you felt and what you tried. The next time this happens, you can look back at what worked.</p></li>
+      </ol>
+      <p class="path-note">Your diary, exercises and written plans work with AI turned off. No account required.</p>
+    </div>
+  </section>
+
+  <section class="section-block woodland-gallery" id="screens" aria-labelledby="screens-title"><div class="container">
+    <div class="section-heading"><div><div class="section-eyebrow">Inside Quietoak</div><h2 id="screens-title">One day<br><em>in Quietoak.</em></h2></div><div><p class="lede">Meet Willow, try a one-minute practice and check in with your mood. These seven screens show Quietoak 1.0.4 on iPhone with fictional entries.</p><div class="gallery-controls" hidden><button type="button" id="gallery-prev" aria-label="Show previous app screens" aria-controls="screen-gallery">←</button><button type="button" id="gallery-next" aria-label="Show next app screens" aria-controls="screen-gallery">→</button></div></div></div>
+    <div class="screen-gallery" id="screen-gallery" role="region" tabindex="0" aria-label="App screenshot gallery. Scroll horizontally to explore seven screens.">
+      <figure class="gallery-card">
+        <a class="screen-frame" href="screenshots/release-20261227/01-willow.webp" data-preview="Start a conversation" data-preview-note="Pick a prompt or write what’s on your mind." aria-label="Enlarge screenshot, Meet Willow"><img src="screenshots/release-20261227/01-willow-720.webp" srcset="screenshots/release-20261227/01-willow-720.webp 720w, screenshots/release-20261227/01-willow.webp 1206w" sizes="240px" width="720" height="1565" loading="lazy" decoding="async" data-allow-duplicate="true" alt="Willow, Quietoak’s AI companion, offers three ways to start a conversation and a short daily practice."></a>
+        <figcaption><span class="gallery-number">01</span><div><h3>Start a conversation</h3><p>Pick a prompt or write what’s on your mind.</p></div></figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <a class="screen-frame" href="screenshots/release-20261227/02-stop.webp" data-preview="Take a pause" data-preview-note="Read the four steps of STOP or listen to Willow’s one-minute guide." aria-label="Enlarge screenshot, The STOP lesson"><img src="screenshots/release-20261227/02-stop-720.webp" srcset="screenshots/release-20261227/02-stop-720.webp 720w, screenshots/release-20261227/02-stop.webp 1206w" sizes="240px" width="720" height="1565" loading="lazy" decoding="async" data-allow-duplicate="true" alt="The STOP lesson shows a four-step practice, a one-minute audio guide and the first steps of the exercise."></a>
+        <figcaption><span class="gallery-number">02</span><div><h3>Take a pause</h3><p>Read the four steps of STOP or listen to Willow’s one-minute guide.</p></div></figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <a class="screen-frame" href="screenshots/release-20261227/03-breathe.webp" data-preview="Follow your breath" data-preview-note="Watch the circle and listen for the next cue. Pause whenever you like." aria-label="Enlarge screenshot, Guided breathing"><img src="screenshots/release-20261227/03-breathe-720.webp" srcset="screenshots/release-20261227/03-breathe-720.webp 720w, screenshots/release-20261227/03-breathe.webp 1206w" sizes="240px" width="720" height="1565" loading="lazy" decoding="async" data-allow-duplicate="true" alt="Willow guides Paced Breathing in dark mode, with a cue to breathe out and a pause button."></a>
+        <figcaption><span class="gallery-number">03</span><div><h3>Follow your breath</h3><p>Watch the circle and listen for the next cue. Pause whenever you like.</p></div></figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <a class="screen-frame" href="screenshots/release-20261227/04-skills.webp" data-preview="Find a skill" data-preview-note="Search for a practice by name or browse guided audio and written lessons." aria-label="Enlarge screenshot, Skills library"><img src="screenshots/release-20261227/04-skills-720.webp" srcset="screenshots/release-20261227/04-skills-720.webp 720w, screenshots/release-20261227/04-skills.webp 1206w" sizes="240px" width="720" height="1565" loading="lazy" decoding="async" data-allow-duplicate="true" alt="A search button beside Skills, cards for Wise Mind and STOP, and a guided audio section."></a>
+        <figcaption><span class="gallery-number">04</span><div><h3>Find a skill</h3><p>Search for a practice by name or browse guided audio and written lessons.</p></div></figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <a class="screen-frame" href="screenshots/release-20261227/05-today.webp" data-preview="Check in for the day" data-preview-note="Review your practice and update your mood right on Today." aria-label="Enlarge screenshot, Today in dark mode"><img src="screenshots/release-20261227/05-today-720.webp" srcset="screenshots/release-20261227/05-today-720.webp 720w, screenshots/release-20261227/05-today.webp 1206w" sizes="240px" width="720" height="1565" loading="lazy" decoding="async" data-allow-duplicate="true" alt="Today in dark mode shows a completed Wise Mind practice, a mood check-in and the option to start a chain analysis."></a>
+        <figcaption><span class="gallery-number">05</span><div><h3>Check in for the day</h3><p>Review your practice and update your mood right on Today.</p></div></figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <a class="screen-frame" href="screenshots/release-20261227/06-card.webp" data-preview="Name the feeling" data-preview-note="Mark how the day went and rate the emotions you felt." aria-label="Enlarge screenshot, Mood diary"><img src="screenshots/release-20261227/06-card-720.webp" srcset="screenshots/release-20261227/06-card-720.webp 720w, screenshots/release-20261227/06-card.webp 1206w" sizes="240px" width="720" height="1565" loading="lazy" decoding="async" data-allow-duplicate="true" alt="A daily card with a mood selection and individual ratings for sadness, anger, fear, shame and joy."></a>
+        <figcaption><span class="gallery-number">06</span><div><h3>Name the feeling</h3><p>Mark how the day went and rate the emotions you felt.</p></div></figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <a class="screen-frame" href="screenshots/release-20261227/07-trends.webp" data-preview="Look back" data-preview-note="See your check-ins together and follow your mood over time." aria-label="Enlarge screenshot, Diary trends"><img src="screenshots/release-20261227/07-trends-720.webp" srcset="screenshots/release-20261227/07-trends-720.webp 720w, screenshots/release-20261227/07-trends.webp 1206w" sizes="240px" width="720" height="1565" loading="lazy" decoding="async" data-allow-duplicate="true" alt="The Diary tab showing six check-ins in the past week and a line chart of personal mood ratings."></a>
+        <figcaption><span class="gallery-number">07</span><div><h3>Look back</h3><p>See your check-ins together and follow your mood over time.</p></div></figcaption>
+      </figure>
+    </div><p class="gallery-hint">Scroll to explore · Select any screen for a closer look</p>
+  </div></section>
+
+  <section class="section-block" id="companions" style="background: rgba(255,255,255,0.45);">
+    <div class="container">
+      <div class="section-eyebrow" style="text-align:center;">The companions</div>
+      <h2 style="text-align:center;">Choose the one who <em>fits you.</em></h2>
+      <p class="lede" style="text-align:center; margin-left:auto; margin-right:auto;">Willow listens first. Sage helps you find the words. River notices the small wins. Listen to each voice and see who feels right today.</p>
+      
+      <div class="motion-controls"><p>Listen to a sample or read the introduction.</p><button id="motion-toggle" type="button" aria-pressed="false">Pause companion animation</button></div>
+      <div class="companions-grid">
+        <div class="companion-card willow">
+          <button class="portrait-choice presence" data-presence="willow" type="button" aria-label="Animate Willow" aria-pressed="true"><img src="motion/art/willow-dimensional.webp?v=f8bd741c030a" width="416" height="416" loading="lazy" alt="Willow, a fawn"></button>
+          <div class="name">Willow</div>
+          <div class="role">Listens first</div>
+          <p>Mind racing at bedtime? Willow helps you put the worry into words.</p>
+          <a class="comp-hear" href="audio/voices-20261030/sample-willow.m4a?v=20261030a" data-companion="willow" data-name="Willow" data-audio="audio/voices-20261030/sample-willow.m4a?v=20261030a" aria-label="Hear Willow’s voice sample — an AI companion, not human"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Hear Willow</span></a><details class="voice-transcript"><summary>Read Willow’s introduction</summary><p>Hi, I&#x27;m Willow. Whatever you&#x27;re carrying right now, we can set it down together for a moment and just breathe.</p></details>
+        </div>
+        <div class="companion-card sage">
+          <button class="portrait-choice presence" data-presence="sage" type="button" aria-label="Animate Sage" aria-pressed="false"><img src="motion/art/sage-dimensional.webp?v=f8bd741c030a" width="416" height="416" loading="lazy" alt="Sage, an owl"></button>
+          <div class="name">Sage</div>
+          <div class="role">Gets to the point</div>
+          <p>Need to say no? Practice a kind, clear reply with Sage.</p>
+          <a class="comp-hear" href="audio/20261214/sample-sage.m4a" data-companion="sage" data-name="Sage" data-audio="audio/20261214/sample-sage.m4a" aria-label="Hear Sage’s voice sample — an AI companion, not human"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Hear Sage</span></a><details class="voice-transcript"><summary>Read Sage’s introduction</summary><p>I&#x27;m Sage. When things feel like too much, we&#x27;ll find one small, doable next step — and take it together.</p></details>
+        </div>
+        <div class="companion-card river">
+          <button class="portrait-choice presence" data-presence="river" type="button" aria-label="Animate River" aria-pressed="false"><img src="motion/art/river-dimensional.webp?v=f8bd741c030a" width="400" height="416" loading="lazy" alt="River, an otter"></button>
+          <div class="name">River</div>
+          <div class="role">Spots small wins</div>
+          <p>You paused before texting back. River helps you see what worked.</p>
+          <a class="comp-hear" href="audio/20261214/sample-river.m4a" data-companion="river" data-name="River" data-audio="audio/20261214/sample-river.m4a" aria-label="Hear River’s voice sample — an AI companion, not human"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Hear River</span></a><details class="voice-transcript"><summary>Read River’s introduction</summary><p>Hey, I&#x27;m River. There&#x27;s no wrong way to start — just tell me how today&#x27;s going, and we&#x27;ll take it from there.</p></details>
+        </div>
+        <div class="companion-card sol">
+          <button class="portrait-choice presence" data-presence="sol" type="button" aria-label="Animate Sol" aria-pressed="false"><img src="motion/art/sol-dimensional.webp?v=f8bd741c030a" width="397" height="416" loading="lazy" alt="Sol, a fox"></button>
+          <div class="name">Sol</div>
+          <div class="role">Finds little comforts</div>
+          <p>After a long shift, Sol asks what you’d look forward to tonight.</p>
+          <a class="comp-hear" href="audio/20261214/sample-sol.m4a" data-companion="sol" data-name="Sol" data-audio="audio/20261214/sample-sol.m4a" aria-label="Hear Sol’s voice sample — an AI companion, not human"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Hear Sol</span></a><details class="voice-transcript"><summary>Read Sol’s introduction</summary><p>I&#x27;m Sol. Even on the heaviest days, we can find one warm thing to stand on. I&#x27;m glad you&#x27;re here.</p></details>
+        </div>
+        <div class="companion-card stone">
+          <button class="portrait-choice presence" data-presence="stone" type="button" aria-label="Animate Stone" aria-pressed="false"><img src="motion/art/stone-dimensional.webp?v=f8bd741c030a" width="416" height="416" loading="lazy" alt="Stone, a tortoise"></button>
+          <div class="name">Stone</div>
+          <div class="role">Gives you time</div>
+          <p>Everything feels urgent? Stone helps you sort out what can wait.</p>
+          <a class="comp-hear" href="audio/voices-20261030/sample-stone.m4a?v=20261030a" data-companion="stone" data-name="Stone" data-audio="audio/voices-20261030/sample-stone.m4a?v=20261030a" aria-label="Hear Stone’s voice sample — an AI companion, not human"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Hear Stone</span></a><details class="voice-transcript"><summary>Read Stone’s introduction</summary><p>I&#x27;m Stone. We&#x27;ve got time. Nothing here has to be fixed right now — let&#x27;s just take one breath, and then the next.</p></details>
+        </div>
+        <div class="companion-card fern">
+          <button class="portrait-choice presence" data-presence="fern" type="button" aria-label="Animate Fern" aria-pressed="false"><img src="motion/art/fern-dimensional.webp?v=f8bd741c030a" width="416" height="416" loading="lazy" alt="Fern, a rabbit"></button>
+          <div class="name">Fern</div>
+          <div class="role">Eases self-criticism</div>
+          <p>Replaying a mistake? Fern asks what you’d say to a friend.</p>
+          <a class="comp-hear" href="audio/voices-20261030/sample-fern.m4a?v=20261030a" data-companion="fern" data-name="Fern" data-audio="audio/voices-20261030/sample-fern.m4a?v=20261030a" aria-label="Hear Fern’s voice sample — an AI companion, not human"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Hear Fern</span></a><details class="voice-transcript"><summary>Read Fern’s introduction</summary><p>I&#x27;m Fern. You don&#x27;t have to be okay right now, or fix anything. Let&#x27;s just be gentle with whatever this is.</p></details>
+        </div>
+      </div>
+      
+      <p class="comp-hear-note">All six voices are included in guided exercises. Your iPhone can read chat replies aloud for free. Plus adds premium voices from ElevenLabs with your permission.</p>
+      <p id="audio-status" class="audio-status" role="status"></p>
+
+      <p class="companion-footnote">Switch whenever you like. Each companion keeps a separate conversation history.</p>
+    </div>
+  </section>
+
+  <section class="section-block" id="guided">
+    <div class="container listening-layout">
+      <div class="listening-copy">
+        <div class="section-eyebrow">A little space to breathe</div>
+        <h2>Let a familiar voice<br> <em>walk you through it.</em></h2>
+        <p class="lede">Put the phone down and follow along. Your companion guides you through STOP, Gentle Grounding, paced breathing, and a body scan, one cue at a time.</p>
+        <ul class="listening-notes">
+          <li><span aria-hidden="true">01</span><div><strong>Six voices. Your choice.</strong><p>Recorded practices use each companion’s own voice; other cues can use on-device speech.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><strong>No subscription needed.</strong><p>Guided audio is included on the free plan.</p></div></li>
+          <li><span aria-hidden="true">03</span><div><strong>Ready when you need it.</strong><p>Bundled recordings are stored in the app, so you can listen without a signal.</p></div></li>
+        </ul>
+      </div>
+      <figure class="guided-player listening-card">
+        <div class="listening-art" aria-hidden="true"><img src="motion/art/willow-dimensional.webp?v=f8bd741c030a" width="640" height="640" alt="" loading="lazy" data-allow-duplicate="true"></div>
+        <p class="listening-kicker">An 18-second pause</p>
+        <h3>The body scan</h3>
+        <p class="listening-quote">“Settle into wherever you are.”</p>
+        <p class="gp-sub">Read by Willow · AI companion, not human</p>
+        <div class="gp-row" hidden>
+          <button type="button" class="gp-play" id="guided-play" aria-label="Play the body scan opening, read by Willow, an AI companion, not human">
+            <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.6z"/></svg>
+            <span id="guided-play-label">Listen to the opening</span>
+          </button>
+          <div class="gp-bar" aria-hidden="true"><i id="guided-fill"></i></div>
+          <span class="gp-time" id="guided-time" aria-hidden="true">0:18</span>
+        </div>
+        <audio id="guided-audio" controls preload="none" aria-label="Body scan opening, read by Willow" src="audio/voices-20261030/guided-bodyscan-willow.m4a?v=20261030a"></audio>
+        <p id="guided-status" class="guided-status" role="status" aria-live="polite"></p>
+        <details class="voice-transcript guided-transcript"><summary>Read the audio excerpt</summary><p>Settle into wherever you are. You don’t need to sit any special way.</p><p>If any part of your body feels like too much to visit today, just skip past it. You’re in charge of where your attention goes.</p></details>
+        <figcaption class="gp-cap">The first two cues, with the same gentle pauses.<br><a href="audio/voices-20261030/guided-bodyscan-willow.m4a?v=20261030a">Open the audio file</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section-block" id="features">
+    <div class="container">
+      <div class="section-eyebrow">What's inside</div>
+      <h2>Skills for <em>everyday moments.</em></h2>
+      <p class="lede">Explore 18 skills for mindfulness, difficult emotions and conversations. Read a short guide, follow a spoken exercise or write a plan for next time.</p>
+
+
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="icon-box"><img src="icons/feat-companion.png?v=20260810w" width="192" height="192" loading="lazy" alt=""></div>
+          <h3>Six companions</h3>
+          <p>Switch companions at any time. You can also choose a different guide for exercises in Skills.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box"><img src="icons/feat-skills.png?v=20260810w" width="192" height="192" loading="lazy" alt=""></div>
+          <h3>Plain-language guides</h3>
+          <p>Learn about Wise Mind or Radical Acceptance, then decide when you might try it.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box"><img src="icons/feat-diary.png?v=20260810w" width="192" height="192" loading="lazy" alt=""></div>
+          <h3>Your daily mood diary</h3>
+          <p>Check in or edit your card right on Today. Open Diary to see how your mood has changed and which skills you’ve tried.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box"><img src="icons/feat-breathing.png?v=20260810w" width="192" height="192" loading="lazy" alt=""></div>
+          <h3>Guided exercises</h3>
+          <p>STOP, Gentle Grounding, paced breathing, and a body scan. Read each step or follow your guide’s voice.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box"><img src="icons/feat-crisis.png?v=20260810w" width="192" height="192" loading="lazy" alt=""></div>
+          <h3>Crisis kit, always free</h3>
+          <p>Regional resources and grounding tools, without a subscription. The directory works offline; placing calls, sending texts and opening websites require service.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-box"><img src="icons/feat-privacy.png?v=20260810w" width="192" height="192" loading="lazy" alt=""></div>
+          <h3>Your diary, your space</h3>
+          
+          <p>Your diary is stored on your device. If you allow AI chat, each message can share a recap of recent diary entries with OpenAI. Manage your choices in Me.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="choice-band"><div class="container"><div class="section-eyebrow">You set the pace</div><h2>Choose whether<br><em>to use AI.</em></h2><p>AI sharing starts off. The diary, skills and written plans work without it. If you use AI chat, our service and an AI provider receive your messages and context. This can include a recap of your last seven logged diary days so your companion can refer to the skills you tried and how you felt.</p><a href="privacy.html">Read how your information is used <span aria-hidden="true">↗</span></a></div></section>
+
+  <section class="section-block tight">
+    <div class="container">
+      <div class="crisis-band">
+        <div class="glyph" aria-hidden="true"><img src="icons/feat-crisis.png?v=20260810w" width="192" height="192" loading="lazy" alt=""></div>
+        <div>
+          <h3>Crisis resources stay free.</h3>
+          <p>Open Get help now from any main tab or during onboarding. The kit includes <strong>988</strong> (call or text, US), <strong>741741</strong> (text HOME), and regional resources. Bundled resources and grounding work offline; calls, texts and websites require service. Chat may offer resources when it detects danger, but detection can miss things. Quietoak is not an emergency service; if you are in immediate danger, call your local emergency number.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="pricing" style="background: rgba(255,255,255,0.45);">
+    <div class="container">
+      <div class="section-eyebrow" style="text-align:center;">Pricing</div>
+      <h2 style="text-align:center;"><span class="sentence">Start for free.</span> <em class="sentence">Plus when you want more.</em></h2>
+      <p class="lede" style="text-align:center; margin-left:auto; margin-right:auto;">Start with the diary, skills and all six companions. On the free plan, tap See Plus in chat or voice mode to compare your options.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price">$0</div>
+          <div class="period">Everyday essentials</div>
+          <ul>
+            
+            <li>Eighteen educational skills across four topic groups</li>
+            <li>Daily mood diary and charts</li>
+            <li>All six companions</li>
+            <li>Saved conversations and companion memory</li>
+            <li>10 companion messages a day</li>
+            <li>3 AI chain reflections a day</li>
+            <li>Read aloud using your device’s voice</li>
+            <li>Crisis resources and grounding tools, available offline</li>
+          </ul>
+        </div>
+        <div class="plan featured">
+          <h3>Quietoak Plus</h3>
+          <div class="price">$9.99<span style="font-size:1rem; color:var(--muted-fg); font-weight:600;">/mo</span></div>
+          <div class="period">or $59.99/year · cancel anytime</div><p class="price-region">US pricing. Local prices are shown in the app before purchase.</p>
+          <ul>
+            <li>Everything in Free</li>
+            
+            <li>100 companion messages a day</li>
+            
+            <li>30 chain-analysis reflections a day, up from 3</li>
+            <li>Premium spoken replies from ElevenLabs, with permission and separate voice limits</li>
+            <li>A personal PDF of diary cards, reflections, plans and recorded attempts</li>
+          </ul>
+          <p class="plan-fine">A message with an accepted photo uses three daily messages on either plan. The app shows when your allowance resets.</p>
+          <p class="plan-note">The Crisis Survival Kit stays free, without a message allowance. Calls, texts and websites need service.</p>
+          <p class="plan-fine">In the iPhone app, Plus is an auto-renewing subscription. If you subscribe, it's billed to your Apple ID and renews unless cancelled at least 24&nbsp;hours before the period ends; manage or cancel anytime in iOS&nbsp;Settings. <a href="terms.html">See terms</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="faq">
+    <div class="container">
+      <div class="section-eyebrow" style="text-align:center;">Common questions</div>
+      <h2 style="text-align:center;">FAQ</h2>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>Is Quietoak therapy?</summary>
+          <p>No. Quietoak is a general-wellness and educational app for everyday self-reflection, skills practice and journaling. Some exercises draw on skills taught in Dialectical Behavior Therapy (DBT); learning about a skill is not receiving therapy. Quietoak does not diagnose or treat conditions, provide clinical monitoring, or replace professional care.</p>
+        </details>
+        <details class="faq">
+          <summary>Is the companion a real person?</summary>
+          <p>No. Your companion is an AI guide, and it says so. It never claims to be a therapist or a person, and it points you to people and professional help when you need them. It's there to help you practice skills, not to replace real support.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I talk out loud, or switch companions?</summary>
+          <p>Yes. With chat and voice transcription enabled, tap Send in voice mode to send your recording to OpenAI through our service. The transcript goes into chat automatically. Swipe down from the top or tap Close to leave voice mode. You can type instead, listen with your device’s voice or, with Plus and permission, use ElevenLabs. Switch between all six companions for free. Each has its own conversations and memories.</p>
+        </details>
+        <details class="faq">
+          <summary>What if I'm in crisis?</summary>
+          <p>Get help now is available on every main tab and throughout onboarding, with help controls in voice mode and guided practice. The Crisis Survival Kit is free. Bundled resources and grounding work offline; calls, texts and websites require service. If you're in immediate danger, call your local emergency number. Quietoak is not an emergency service.</p>
+        </details>
+        <details class="faq">
+          <summary>Is my data private?</summary>
+          <p>Your diary and practice records live on your device. There’s no login. Check the provider named for chat under Me → AI data sharing. With your permission, Quietoak versions 1.0.2 through 1.0.4 use only OpenAI for chat, photos, AI safety checks and requested reflections. Version 1.0 and version 1.0.1 (build 35) use Anthropic with OpenAI as a text backup. Build 35 requires a separate choice for that backup. Chat can include recent messages, profile details, saved notes, chain summaries and up to seven logged diary days with urge and risk ratings and short note excerpts. Our service saves conversations and memories under a random installation ID. You can change sharing choices or request deletion in Me. See our <a href="privacy.html">privacy policy</a>.</p>
+        </details>
+        <details class="faq">
+          <summary>What's free, and what's Plus?</summary>
+          <p>Free includes the educational skills library, diary and trends, written chains and practice plans, all six companions, saved conversations, the crisis kit, and 10 companion messages a day. A message with an accepted photo uses three daily messages. Quietoak Plus ($9.99/month or $59.99/year in the US) includes 100 messages and 30 chain reflections a day instead of 3, premium spoken replies, and personal PDF export. Local prices and subscription terms appear in the app. The on-device voice and the Crisis Survival Kit remain free; the kit has no message allowance.</p>
+        </details>
+        <details class="faq">
+          <summary>Who is Quietoak for?</summary>
+          <p>Adults (18+) who want a calm place to reflect on everyday experiences, practice communication and mindfulness skills, and keep a personal diary.</p>
+        </details>
+        <details class="faq">
+          <summary>iPad? Mac? Android?</summary>
+          <p>iPhone first. The iPhone app runs on iPad in iPhone-compatibility mode for now; a native iPad layout, Android, and Mac aren't available yet.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <h2>Try Quietoak on iPhone.</h2>
+    <p>Start with a diary entry or a guided practice. Both work without AI. For adults 18 and over.</p>
+    <a href="https://apps.apple.com/us/app/quietoak-skills-diary/id6792797107" class="btn-warm">
+      <span>View on the App Store</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <section class="disclaimer">
+    <div class="container">
+      <p>Quietoak is for general wellness and education. It is not therapy, medical treatment, a diagnosis, clinical monitoring, or a crisis service. Your companion is an AI guide, not a person or a substitute for professional care. If you're in crisis, call or text 988 (US) or your local emergency number. 18+.</p>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="site">
+    <div class="links">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+      <a href="safety.html">Safety</a>
+      <a href="press-kit.html">Press kit</a>
+      <a href="mailto:support@hypersage.ai">Contact</a>
+      <a href="https://www.instagram.com/quietoakapp/" rel="me noreferrer" aria-label="Instagram for Quietoak">Instagram</a>
+    </div>
+    <div class="copyright">
+      <a class="studio-mark" href="https://hypersage.ai/" target="_blank" rel="noopener"
+         aria-label="Quietoak is made by HyperSage AI Labs — visit hypersage.ai">
+        <img src="/logo.png" alt="" width="33" height="22" loading="lazy">
+        <span><span class="sm-name">HyperSage</span><span class="sm-sub"> AI Labs</span></span>
+      </a>
+    </div>
+    <div class="copyright">© 2026 <a href="https://hypersage.ai/" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:2px">HyperSage AI Labs LLC</a>. Quietoak — rooted and steady, through the storm.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var menu = document.querySelector('.mobile-menu');
+      menu.addEventListener('click', function (event) { if (event.target.closest('a')) menu.open = false; });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+      });
+      document.addEventListener('pointerdown', function (event) { if (menu.open && !menu.contains(event.target)) menu.open = false; });
+    })();
+  </script>
+
+
+  <script defer src="motion/presence-motion.js?v=20260909a"></script>
+  <script defer src="motion/companion-blink.js?v=20260909a"></script>
+  <script defer src="motion/mouth-aperture.js?v=2890c54fb623"></script>
+  <script defer src="motion/torso-renderer.js?v=20260909a"></script>
+  <script defer src="motion/site-presence.js?v=e72830525c67"></script>
+
+  <script defer src="gallery.js?v=20261230fit"></script>
+</body>
+</html>

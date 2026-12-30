@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FBF4EF">
+  <title>Privacy Policy — Rowan</title>
+  <meta name="description" content="How Rowan handles your health information — what reaches AI providers, how information is protected and retained, and your sharing, export and deletion choices.">
+  <link rel="canonical" href="https://hypersage.ai/rowan/privacy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy Policy — Rowan">
+  <meta property="og:description" content="How Rowan handles your health information — what reaches AI providers, how information is protected and retained, and your sharing, export and deletion choices.">
+  <meta property="og:url" content="https://hypersage.ai/rowan/privacy.html">
+  <meta property="og:site_name" content="Rowan">
+  <meta property="og:image" content="https://hypersage.ai/rowan/og-image.png?v=20261213b">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hypersage.ai/rowan/og-image.png?v=20261213b">
+  <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
+  <link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
+  <link rel="stylesheet" href="legal.css?v=20261212b">
+  <link rel="stylesheet" href="/assets/reading.css?v=20261212a">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav class="legal-nav">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <img src="app-icon-192.png?v=20261211b" alt="">
+        Rowan
+      </a>
+      <div class="links">
+        <a href="privacy.html" class="active" aria-current="page">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="legal" id="main" tabindex="-1">
+    
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: 2026-09-23</p>
+
+    <p>This policy explains what Rowan keeps on your device, what reaches our backend and AI providers, and how to control it. Your messages can include sensitive health information. <strong>AI chat sends your message, recent conversation history and saved health context to Anthropic, with OpenAI as an automatic fallback.</strong> The independent safety check also uses those providers. <strong>Microphone transcription sends your recording to OpenAI.</strong> These are separate from the local tracking and planning tools.</p>
+
+    <h2>Who we are</h2>
+    <p>Rowan is an iOS app from HyperSage AI Labs LLC. There is <strong>no account and no login</strong>. A random identifier generated on your device connects your requests to the records on our server. This does not make the content anonymous: the name you choose, your messages and your health details may identify you. Contact: <a href="mailto:support@hypersage.ai">support@hypersage.ai</a>.</p>
+
+    <h2>The short version</h2>
+    <ul>
+      <li><strong>You choose whether to use AI.</strong> The AI data-sharing disclosure names the information and providers before you allow sharing. You can use the local tools without AI, or turn off AI sharing later.</li>
+      <li><strong>Anthropic and OpenAI can receive health information.</strong> Both can process text for replies and the independent safety check. OpenAI also processes a voice recording when you choose microphone transcription.</li>
+      <li><strong>Conversations and some symptom logs are stored on our server.</strong> Your saved profile, tracking record, patterns and visit brief are managed on your device. Selected profile and symptom details are nevertheless sent with AI messages.</li>
+      <li><strong>We do not sell your data or share it for advertising.</strong> We share the information described here with service providers to operate Rowan. There are no advertising SDKs or third-party product analytics attached to your health content.</li>
+      <li><strong>You can export and delete your data.</strong> Confirmed server deletion removes our active database records; the app reports incomplete cleanup so you can retry. Existing database backups expire within five days. AI providers have their own retention rules for information already received.</li>
+    </ul>
+
+    <h2>What is sent off your device — and why</h2>
+
+    <h3>1. AI replies and the independent safety check</h3>
+    <p>When you send an ordinary AI chat message, including an explicit "Ask Rowan" action, the app sends it to our backend with your locale and selected saved context:</p>
+    <ul>
+      <li>Your preferred name and recent saved notes under <strong>"What Rowan knows"</strong>.</li>
+      <li>Conditions you marked as diagnosed or suspected.</li>
+      <li>Medication names, schedules and start dates. The separate medication dose field is not attached as ordinary profile context. It can appear in a visit-brief draft you choose to send, or in a message you write.</li>
+      <li>Allergies and their recorded reactions.</li>
+      <li>Recent symptom names, dates, severity and selected factors.</li>
+    </ul>
+    <p>For a reply, the backend adds recent messages from the same stored conversation, up to about <strong>14,000 characters</strong>. This can include earlier health details and Rowan's replies. <strong>Anthropic (Claude)</strong> is the primary reply provider. If its request fails to start, automatic fallback can send the same message, history and profile context to <strong>OpenAI</strong>. You are not asked again on each fallback; permission covers both named providers.</p>
+    <p>The optional AI intake sends your interview messages through the same service and provider routes after permission. It does not attach your saved profile list, but your answers and earlier interview messages can themselves contain health information.</p>
+    <p>The <strong>independent safety check</strong> can separately send your current message, up to six recent conversation messages and your registered conditions to Anthropic, or to OpenAI if that check falls back. OpenAI can therefore receive this safety context even when Anthropic generates the reply. A model may also receive the arguments and results of actions it proposes during the conversation, such as logging a symptom. This check helps route responses and emergency resources; it is not human monitoring or an emergency service.</p>
+    <p>Your random device identifier and App Store subscription identifiers go to <strong>our backend</strong> for record ownership, usage limits and entitlement checks. They are not included in the AI provider requests. Free-form messages and recordings can still contain identifying information you choose to include.</p>
+
+    <h3>2. Local tools and memory notes</h3>
+    <p>Your tracking views, patterns, monthly recap and visit brief are assembled <strong>on your device</strong>. Building or exporting a brief does not trigger a separate cloud analysis. Your saved questions, discussion points and appointment details form part of your local record.</p>
+    <p><strong>Discuss with Rowan</strong> puts an excerpt of the visit brief in the message box for you to review and edit. It does not send the draft automatically. Depending on the brief and excerpt length, that text can include your name and pronouns, clinician and appointment details, visit purpose, conditions and allergies, symptom summaries and entry notes, medication doses and notes, and questions or discussion points you added. When you choose <strong>Send</strong> with AI sharing allowed, the visible text goes to our backend and the named AI providers, together with the ordinary profile context and recent conversation history described above. Photo files are not included. If you choose to discuss another local finding with Rowan, that AI message follows the same sharing rules.</p>
+    <p>Your phone holds the saved list of <strong>"What Rowan knows"</strong>. Our server does not store a separate copy of that saved list. Up to 24 recent notes are, however, attached to each ordinary AI message and processed by our backend and the AI provider. Removing a saved note stops that note being attached as profile context on later turns; it <strong>does not erase an earlier conversation containing the same information, an existing backup or a provider's retained request</strong>.</p>
+
+    <p><strong>Photos attached to log entries stay in Rowan's local record.</strong> On iPhone, Add a photo opens the system picker so you can choose an image or use the camera. Rowan receives only the image you choose; it does not browse or request broad access to your photo library. It stores a copy in its private app storage and shows it with the entry and visit brief. These attachments are not sent to Rowan's backend or AI providers. The system picker can also create temporary copies separate from Rowan's saved photo record; iOS manages their cleanup timing.</p>
+    <p>The JSON data export contains attachment references, <strong>not the photo files</strong>; visit-brief exports also exclude the images and say so. Show a photo in the app or share a separate copy yourself. Clearing or leaving an unfinished photo draft discards its stored copy; interrupted cleanup can be retried on a later app launch. Removing a saved entry can leave its photo until cleanup on a later launch, so Undo can still work. Delete everything also attempts to remove Rowan's stored photo copies and reports if their removal cannot be confirmed. It does not delete originals in your photo library or copies you have shared elsewhere.</p>
+
+    <p><strong>Exports are copies you control.</strong> A PDF or text visit brief contains the selected summary and its patient context, questions and notes. On iPhone, file exports use a temporary copy in Rowan's cache for the system share sheet. Delete everything attempts to remove Rowan's cached export files, including copies made by earlier versions, and reports if cleanup cannot be confirmed. It cannot recall a share sheet that is already open or a copy you save to Files, send to another app or share with another person. Manage those separate copies where you saved or sent them. A text share may instead use the clipboard, depending on the available sharing controls.</p>
+
+    <h3>3. Microphone transcription and read-aloud</h3>
+    <p><strong>Microphone transcription is optional.</strong> The AI-sharing disclosure explains the OpenAI recording transfer before you allow AI sharing. If sharing is off, choosing the microphone opens that disclosure first. After allowing AI sharing, you still choose when to record by tapping the microphone; iOS separately asks for microphone permission. There is no second Rowan audio-permission dialog, no background listening and no wake word. You can refuse microphone access or revoke it in iOS Settings and continue typing.</p>
+    <p>When you stop recording, the clip goes through our backend to <strong>OpenAI's transcription API</strong>. That provider receives the recording, which may itself contain health or identifying information. Your profile, saved notes and conversation history are <strong>not attached</strong> to the transcription request. Device and subscription identifiers are used by our backend, not passed to OpenAI with the audio.</p>
+    <p>The recording is held temporarily for transcription; Rowan does not save an audio file or put the recording in its database. The returned text goes into the message box for you to review and edit. It is not added to a conversation until you press Send. A transcription request can still leave usage counters and operational request metadata even if you never send that text. Once sent, the text is an ordinary AI message with the processing and retention described here. A recording is limited to about one minute.</p>
+    <p><strong>Read-aloud uses your device's speech synthesis.</strong> Rowan does not send the reply text to our backend or an AI provider to speak it. The backend's cloud text-to-speech capability is disabled. Enabling cloud read-aloud would require a separate disclosure and permission for that use.</p>
+
+    <h2>What we store and how long</h2>
+    <p>Our database holds conversations and their messages, symptom logs created through the conversation, content-free safety events, usage counters and some subscription ownership records. A conversation title uses the first few words of its opening message. Records are linked to the device identifier, or to the separate pseudonymous App Store account token for subscription claims. There is no sign-in or cross-device account sync.</p>
+    <ul>
+      <li><strong>Conversations and messages:</strong> eligible for deletion after 90 days without a new message in that thread. Continuing a thread keeps its older messages until the whole thread has been inactive for 90 days.</li>
+      <li><strong>Server symptom logs:</strong> 365 days from when the server stored them.</li>
+      <li><strong>Safety events:</strong> 90 days. These contain a hashed device identifier, time, tier and bounded route/verdict/reason codes, not your message, symptom or condition text.</li>
+      <li><strong>Usage and rate-limit counters:</strong> 35 days. These contain a day, resource and count keyed to a hashed device or network address, not health content.</li>
+      <li><strong>Subscription ownership claims:</strong> an Apple transaction identifier, pseudonymous app-account token and creation time. These have no automatic expiry, to prevent reuse of the same receipt by another installation. The app's data-deletion request removes claims associated with its app-account token.</li>
+    </ul>
+    <p>Expired rows are removed by a sweep scheduled every six hours. <strong>Database backups have a five-day retention period.</strong> A deleted record can remain in an existing backup until that backup expires; deleting active records does not rewrite those snapshots. Your on-device record remains until you remove it using the app's controls. These periods describe our database, not the separate AI-provider policies below.</p>
+
+    <h2>AI-provider handling and retention</h2>
+    <p>We use the providers' API services, not their public chat products. Their published API policies say inputs and outputs are <strong>not used for model training by default</strong>; opt-in and other stated exceptions are governed by those policies. We do not promise that every provider request is deleted immediately or within an unconditional 30-day maximum.</p>
+    <ul>
+      <li><strong>Anthropic:</strong> its standard API policy deletes inputs and outputs within 30 days, with exceptions including policy enforcement, legal requirements, certain features and separate agreements. Its published policy also describes longer retention for flagged content. <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data" rel="noopener">API retention</a>; <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" rel="noopener">model-training policy</a>.</li>
+      <li><strong>OpenAI:</strong> chat API abuse-monitoring logs can include request content and are normally retained for up to 30 days, with legal exceptions. Its current endpoint table lists no abuse-monitoring or application-state retention for the audio transcription endpoint Rowan uses. These are the retention terms OpenAI publishes for the API requests Rowan&rsquo;s service sends. <a href="https://developers.openai.com/api/docs/guides/your-data" rel="noopener">API data controls and endpoint retention</a>.</li>
+    </ul>
+    <p>Deleting data in Rowan or withdrawing AI permission does not recall requests already sent or directly delete records held by an AI provider. Contact us if you need help with a request about that processing.</p>
+
+    <h2>Protection and operational data</h2>
+    <p>Connections from Rowan to our backend and from the backend to AI providers use <strong>HTTPS/TLS</strong>. Our database runs on Fly.io's private encrypted network, and its storage volume is encrypted at rest. Provider credentials remain on the server. Database reads, exports and deletes are scoped to the requesting device's identifier. This is <strong>not end-to-end encryption</strong>: our backend and the AI provider must process readable content to provide the requested feature.</p>
+    <p>We minimize operational logs and do not intentionally log message or audio bodies. Service logs can include connection metadata, timestamps, status codes and error details; they are separate from the content-free safety-event table. Third-party crash reporting to <strong>Sentry is disabled</strong>.</p>
+    <p>Rowan does not request access to your contacts, calendar, precise location, Apple Health record or iPhone medication list. Its optional photo picker handles only the image you select, as described above. Information you type, record or add to Rowan can include those details. We do not require an email address or account credentials, and do not use an advertising identifier.</p>
+    <p>Rowan is a consumer wellness app; we make no claim that it is a HIPAA-covered service. If a breach requires notification under applicable law, we will provide the required notices. Because Rowan does not require contact details, in-app and public notices may be necessary.</p>
+
+    <h2>Third parties</h2>
+    <p>The providers' published data-processing terms describe restrictions on processing purposes, confidentiality, security measures, assistance with privacy rights and protections when they use subprocessors. Read the <a href="https://www.anthropic.com/legal/data-processing-addendum" rel="noopener">Anthropic data-processing terms</a> and <a href="https://openai.com/policies/data-processing-addendum/" rel="noopener">OpenAI data-processing terms</a> alongside the retention limits above.</p>
+    <ul>
+      <li><strong>Anthropic:</strong> primary AI replies and independent safety checks. <a href="https://www.anthropic.com/legal/privacy" rel="noopener">Privacy policy</a>.</li>
+      <li><strong>OpenAI:</strong> automatic fallback for replies and safety checks, and optional microphone transcription. <a href="https://openai.com/policies/privacy-policy" rel="noopener">Privacy policy</a>.</li>
+      <li><strong>Fly.io:</strong> backend, database and backup hosting. <a href="https://fly.io/legal/privacy-policy" rel="noopener">Privacy policy</a>.</li>
+      <li><strong>Apple:</strong> app distribution and purchases. Apple handles billing; Rowan receives signed subscription information to verify access. <a href="https://www.apple.com/legal/privacy/en-ww/" rel="noopener">Privacy policy</a>.</li>
+    </ul>
+
+    <p><strong>Same or equal protection.</strong> Anthropic and OpenAI receive only the data they need to answer your requests, under commercial API terms that limit their use of it to providing that service to us (and to abuse monitoring and legal compliance) and that require confidentiality and security. We confirm that they protect your data to the same or an equal standard as this policy describes and as Apple&rsquo;s App Store Review Guidelines require. None of them may sell it or use it for advertising. Fly.io hosts our servers under terms that let it use hosted data only to provide and improve its hosting service; it has no right to sell that data or use it for advertising.</p>
+
+    <h2>Your choices and rights</h2>
+    <ul>
+      <li><strong>AI sharing:</strong> review the disclosure under You &rsaquo; Settings &amp; privacy &rsaquo; About the AI &rsaquo; AI data sharing &rsaquo; Review. Choose to use Rowan without AI or allow sharing with the named providers. Turn off AI sharing under You &rsaquo; Settings &amp; privacy &rsaquo; Privacy &rsaquo; Turn off AI sharing to stop later chat and transcription requests. Withdrawal does not undo processing already started or delete previous records.</li>
+      <li><strong>Memory notes:</strong> view, edit or remove an individual note, or clear the saved list under "What Rowan knows". Earlier conversations are separate records.</li>
+      <li><strong>Export:</strong> the app creates a JSON file containing its local record and the server rows tied to its identifiers, including any associated subscription ownership claims. If the server is unavailable, the export says so and includes only the local copy.</li>
+      <li><strong>Delete:</strong> Delete everything stops current AI requests, attempts to erase the saved local record, conversations, attached photos and Rowan's cached exports, cancels medication reminders, and asks the backend to delete the associated conversations, messages, symptom logs, safety events, device usage counters and subscription claims. Confirmed local cleanup also clears unsent chat, brief and Log drafts. Successful server deletion returns a per-table receipt. If local removal or server deletion cannot be confirmed, the app identifies the incomplete part and asks you to retry; "Erased on this device" means the local cleanup was confirmed but the service has not confirmed erasure. A counter keyed to a network-address hash is not tied to one device and is not included; it expires under the 35-day rule. Already-shared copies, existing backups and provider records follow the separate limits above. Removing the app alone does not send a server deletion request.</li>
+      <li><strong>Privacy requests:</strong> you can use the in-app controls or contact <a href="mailto:support@hypersage.ai">support@hypersage.ai</a> to request access, correction, export or deletion, or to withdraw consent. Applicable rights may depend on where you live. We rely on explicit consent for AI processing of health information and use limited operational data to secure and operate the service. We do not sell personal information or share it for cross-context advertising.</li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>Rowan is intended for adults <strong>18 and older</strong> and is not directed at children. We do not knowingly collect data from children. If you believe a minor has used the app, contact <a href="mailto:support@hypersage.ai">support@hypersage.ai</a>.</p>
+
+    <h2>Changes</h2>
+    <p>If we change this policy we will update the date above and post the new version here. Material changes will be noted in the App Store update notes.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy: <a href="mailto:support@hypersage.ai">support@hypersage.ai</a></p>
+
+    <div class="crisis-note">
+      <strong>In an emergency, don't type — call 911.</strong> Rowan is not an emergency service and is not monitored by a human. If you are having a medical emergency, call 911 or your local emergency number. If you are thinking about harming yourself, call or text <strong>988</strong> (US Suicide &amp; Crisis Lifeline). Never delay care because of something in this app.
+    </div>
+  </main>
+
+  <footer class="legal-footer">
+    <a href="index.html">Home</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="support.html">Support</a>
+    <div style="margin-top: 12px;">© 2026 HyperSage AI Labs LLC · Rowan, a HyperSage Studio app</div>
+  </footer>
+
+</body>
+</html>

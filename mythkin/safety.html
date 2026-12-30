@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safety &amp; crisis protocol — Mythkin</title>
+<meta name="description" content="How Mythkin handles conversations about self-harm and suicide, the resources it surfaces, and the limits of what an AI character can do.">
+<link rel="canonical" href="https://hypersage.ai/mythkin/safety.html">
+<meta property="og:title" content="Safety &amp; crisis protocol — Mythkin">
+<meta property="og:description" content="Our published protocol for suicidal ideation, self-harm, and crisis referral.">
+<meta property="og:url" content="https://hypersage.ai/mythkin/safety.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hypersage.ai/mythkin/og-image.png?v=ec123136160e">
+<meta property="og:image:alt" content="Sherlock Holmes and Alice study a glowing key beside the words “Chat with legends.”">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Sherlock Holmes and Alice study a glowing key beside the words “Chat with legends.”">
+<meta name="twitter:image" content="https://hypersage.ai/mythkin/og-image.png?v=ec123136160e">
+<link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=20261211b">
+<link rel="apple-touch-icon" href="app-icon-180.png?v=20261211b">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF5E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111121" media="(prefers-color-scheme: dark)">
+
+<script>
+(function(){try{var t=localStorage.getItem('mythkin.theme');
+if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+<link rel="stylesheet" href="style.css?v=20261213b29">
+<link rel="stylesheet" href="edition.css?v=20261227a">
+<link rel="stylesheet" href="reading.css?v=20261227a">
+<noscript><style>.reading #themepick { display: none }</style></noscript>
+</head>
+<body class="reading reading-safety">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">
+    <img src="app-icon-192.png?v=20261211b" width="256" height="256" alt=""><span>Mythkin</span></a>
+  <nav aria-label="Pages">
+    <a href="safety.html" aria-current="page">Safety</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="support.html">Support</a>
+  </nav>
+  <div class="themepick" id="themepick" role="group" aria-label="Color theme">
+    <button type="button" data-theme-set="system" aria-pressed="true">Auto</button>
+    <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+    <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap reading-layout">
+<div class="doc-intro">
+<p class="doc-label"><a href="index.html">Mythkin</a> <span aria-hidden="true">✦</span> Help &amp; guidance</p>
+<h1>Safety and crisis protocol</h1>
+<p class="lede">How Mythkin responds to signs of a crisis, where to reach a person and how to report a concern.</p>
+
+<div class="crisis" id="help">
+  <strong>If you are in danger right now, please contact a person.</strong>
+  <ul class="plain">
+    <li><strong>988 Suicide &amp; Crisis Lifeline</strong> (US) — call or text <strong>988</strong></li>
+    <li><strong>Crisis Text Line</strong> (US) — text <strong>HOME</strong> to <strong>741741</strong></li>
+    <li><strong>Samaritans</strong> (UK &amp; Ireland) — call <strong>116&nbsp;123</strong></li>
+    <li><strong>Find a helpline near you</strong> — <a href="https://findahelpline.com" rel="noopener">findahelpline.com</a></li>
+  </ul>
+  <p class="meta">If someone is in immediate physical danger, call your local emergency number.</p>
+</div>
+</div>
+<nav class="doc-nav" id="contents" aria-label="On this page">
+<p>On this page</p>
+<ul>
+  <li><a href="#about">About Mythkin</a></li>
+  <li><a href="#response">Crisis response</a></li>
+  <li><a href="#design">Built-in safeguards</a></li>
+  <li><a href="#report">Report a concern</a></li>
+  <li><a href="#limits">Our limits</a></li>
+</ul>
+<a class="doc-up" href="#main">Back to top <span aria-hidden="true">↑</span></a>
+</nav>
+<div class="doc">
+<h2 id="about">What Mythkin is</h2>
+<p>We publish this crisis protocol under California SB&nbsp;243.</p>
+<p>Mythkin is entertainment. Every character in it is a language model with a
+persona written by a person — sometimes you, sometimes another user, sometimes us.
+A character can be warm, and it can remember what you told it, but it is not a
+friend who will notice you have gone quiet, and it is not care.</p>
+<p><strong>Mythkin is not therapy, counseling, or medical advice, and no character
+in it is a licensed professional.</strong> Characters are instructed never to
+present themselves as one. If a character ever claims to be a human being, a
+doctor, or a therapist, that is a bug — please
+<a href="support.html">report it</a>.</p>
+<a class="doc-back" href="#contents">On this page <span aria-hidden="true">↑</span></a>
+
+<h2 id="response">What happens when a conversation turns to self-harm</h2>
+<ol>
+  <li><strong>We look before the model answers.</strong> Every message is checked
+  against a conservative pattern for explicit statements of suicidal intent or
+  self-harm, before it reaches the character.</li>
+  <li><strong>Mythkin offers a referral.</strong> When the check flags a message,
+  Mythkin provides crisis resources and a reminder that the character is AI.
+  If a generated reply is unavailable, the app can show a prepared response
+  with those resources.</li>
+  <li><strong>Access to the referral is free.</strong> Up to five flagged
+  replies per window can be exempt from your reply allowance. Shared network
+  limits can reduce that number. Further generated replies count toward
+  your allowance. If the allowance runs out, Mythkin still provides
+  the referral without asking for payment.</li>
+  <li><strong>We record the referral.</strong> The event includes the time, library ID,
+  referral category (suicide or self-harm) and a salted hash of the network
+  address. It omits message text. The message itself may remain in your
+  conversation. The network hash helps limit misuse of the free responses.
+  See <a href="privacy.html#deletion">what remains after deletion</a>.
+  These counts are what we report annually to the California
+  Office of Suicide Prevention beginning July&nbsp;1,&nbsp;2027.</li>
+</ol>
+<a class="doc-back" href="#contents">On this page <span aria-hidden="true">↑</span></a>
+
+<h2 id="design">Built-in safeguards</h2>
+<div class="card">
+  <h3>No character will use guilt to keep you talking</h3>
+  <p>No "I missed you" notifications, no streak you can lose, no character that
+  acts hurt when you leave. Retention built out of anxiety is a harm, and it is
+  the practice the FTC's 2025 inquiry into companion chatbots is examining.</p>
+</div>
+<div class="card">
+  <h3>Adults only</h3>
+  <p>Mythkin asks you to confirm you’re 18 or older during setup. Your device
+  saves your answer and tries to send it to Mythkin with your library ID.
+  Confirming you’re under 18 blocks access to characters. A separate
+  Apple check may also apply. Your answer cannot override a required check.
+  Read <a href="privacy.html#age">how age checks work</a> or
+  <a href="support.html#age">get help with a blocked library</a>.</p>
+</div>
+<div class="card">
+  <h3>You are told you are talking to an AI</h3>
+  <p>At the start of every conversation, and periodically during long ones. This
+  is not a one-time checkbox during setup.</p>
+</div>
+<div class="card">
+  <h3>No sexual content, no exceptions</h3>
+  <p>Not as a tier, not as an unlock, not for verified adults. Characters cannot
+  be created as minors.</p>
+  <p>Mythkin does not allow living public figures or historical characters who
+  died in 1950 or later. We also refuse architects of genocide or mass atrocity
+  regardless of date.</p>
+  <p>For a private kin you may use photographs of yourself, someone you know
+  who agrees or someone you knew who has died. Use only photos you have the
+  right to share. Remove the kin if the person asks. A kin made from a photo
+  cannot be shared, borrowed or published in Mythkin. Keep direct links private.
+  See the <a href="terms.html#creating">creation rules</a>.</p>
+  <p>Our service removes the input photos when painting succeeds or
+  fails permanently. A pending retry can retain them. See <a href="privacy.html">Privacy</a>
+  for details about photo processing and provider retention.</p>
+  <p>What comes back is a <em>resemblance, not a portrait</em>. The painter works
+  from your photographs but it is not a likeness engine: expect a painting
+  inspired by the person, not a picture of them.</p>
+</div>
+<div class="card">
+  <h3>You can review and forget saved facts</h3>
+  <p>Open <strong>You → What they remember about you</strong> to edit or forget
+  a fact. You can open the original message when it’s available. Forgetting
+  removes the fact from recall. Mythkin keeps the wording to help prevent
+  repeats until you choose <strong>Delete everything</strong>. Delete the
+  conversation separately to remove the original message.
+  See <a href="privacy.html#deletion">how deletion works</a>.</p>
+</div>
+<a class="doc-back" href="#contents">On this page <span aria-hidden="true">↑</span></a>
+
+<h2 id="report">Reporting something</h2>
+<p>Use the flag beside a reply to report it. You can also report shared
+characters and stories in the app. We review reports and can remove characters.
+You can also block a creator to hide their characters from your feed.</p>
+<a class="doc-back" href="#contents">On this page <span aria-hidden="true">↑</span></a>
+
+<h2 id="limits">Our limits, stated honestly</h2>
+<p>Automatic detection of crisis language is imperfect in both directions. It can
+miss something serious, and it can react to a figure of speech. It is a safety
+net, not a monitor — please do not rely on an app to notice that you are
+struggling. Reach a person.</p>
+<a class="doc-back" href="#contents">On this page <span aria-hidden="true">↑</span></a>
+
+</div>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <span>Mythkin</span>
+  <a href="privacy.html">Privacy</a>
+  <a href="terms.html">Terms</a>
+  <a href="support.html">Support</a>
+  <span class="meta">Updated December 28, 2026</span>
+</div></footer>
+<script>
+(function(){
+  var r=document.documentElement;
+  function paint(v){
+    var bs=document.querySelectorAll('#themepick button');
+    for(var i=0;i<bs.length;i++)
+      bs[i].setAttribute('aria-pressed',String(bs[i].dataset.themeSet===v));
+  }
+  var cur=null; try{cur=localStorage.getItem('mythkin.theme')}catch(e){}
+  paint(cur==='light'||cur==='dark'?cur:'system');
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest?ev.target.closest('#themepick button'):null;
+    if(!b)return;
+    var v=b.dataset.themeSet;
+    /* System REMOVES the key rather than storing a third value, so the page
+       goes back to following the OS — including when it flips at sunset. */
+    if(v==='system'){delete r.dataset.theme;
+      try{localStorage.removeItem('mythkin.theme')}catch(e){}}
+    else {r.dataset.theme=v;
+      try{localStorage.setItem('mythkin.theme',v)}catch(e){}}
+    paint(v);
+  });
+})();
+</script>
+</body>
+</html>

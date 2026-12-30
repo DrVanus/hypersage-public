@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms — Hoardling</title>
+<meta name="description" content="The terms for playing Hoardling, in plain language.">
+<link rel="canonical" href="https://hypersage.ai/hoardling/terms.html">
+<meta property="og:title" content="Terms — Hoardling">
+<meta property="og:description" content="The terms for playing Hoardling, in plain language.">
+<meta property="og:url" content="https://hypersage.ai/hoardling/terms.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213b">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#17100e">
+<link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=5b3b8533c6">
+<link rel="apple-touch-icon" href="app-icon-180.png?v=5b3b8533c6">
+<link rel="stylesheet" href="legal.css?v=b87236755a">
+  <link rel="stylesheet" href="/assets/reading.css?v=20261212a">
+</head>
+<body>
+  <a class="reading-skip" href="#main">Skip to content</a>
+<header class="site"><span class="mark"></span><a class="brand" href="./">Hoardling</a><a class="play" id="back-to-game" href="play/?v=d639f8d39b" hidden><span aria-hidden="true">←</span> Back to the game</a></header>
+<script>
+/* Offered only on a trip that started in the game, and never as a second copy of it. An in-app browser opens
+   this page with no referrer; a home-screen copy opens it in a window of its own (or hands it to the browser).
+   So: in a normal tab it goes back; in a window the game opened it closes that window; a later page of
+   the same trip links to play/; with no way back to the running game it is not offered at all. */
+(function () { try {
+  var a = document.getElementById('back-to-game'), key = 'hoardling.back', mode = null;
+  if (document.referrer.indexOf(location.origin + '/hoardling/play/') === 0) {
+    mode = history.length > 1 ? 'back' : (window.opener && !window.opener.closed ? 'close' : '');
+    try { sessionStorage.setItem(key, mode); } catch (e) {}
+  } else if (document.referrer.indexOf(location.origin + '/hoardling/') === 0) {
+    try { mode = sessionStorage.getItem(key); } catch (e) {}
+    if (mode === 'back') mode = 'link';
+  }
+  if (!mode) return;
+  a.hidden = false;
+  a.addEventListener('click', function (e) {
+    if (mode === 'back') { e.preventDefault(); history.back(); }
+    else if (mode === 'close') { e.preventDefault(); window.close(); }
+  });
+} catch (e) {} })();
+</script>
+<main class="wrap" id="main" tabindex="-1">
+<h1>Terms of Use</h1>
+<p class="updated">Last updated 22 December 2026</p>
+
+<div class="card">
+<h2 style="margin-top:0">The short version</h2>
+<p>You can play Hoardling on iPhone or in a browser without a Hoardling account.
+Your progress stays on your device. Optional Game Center features on iPhone require
+sign-in. In the browser game, you can choose to use an anonymous account to post Daily
+Siege scores to a public board. The iPhone app has no leaderboard.</p>
+</div>
+
+<h2>Who provides Hoardling</h2>
+<p>Hoardling is provided by HyperSage AI Labs LLC ("we"). By playing the game you agree to these
+terms. If you downloaded Hoardling from the App Store, Apple's standard
+<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">Licensed
+Application End User License Agreement</a> also applies. Where the two differ, Apple's terms
+govern your use of the app.</p>
+
+<h2>Download price and in-game items</h2>
+<p>The browser game is free. The iPhone edition is shown as a preview. If offered for sale, its local download price will appear in the App Store. Hoardling has no ads,
+subscriptions or in-app purchases. You earn Hoard Marks by playing and can spend them
+on cosmetic items. You can’t buy marks or cosmetics with money.</p>
+<p>If a paid in-game feature is ever added, the price and what it unlocks will be shown
+in full before you can buy it, and this page will be updated the same day.</p>
+
+<h2>Your progress</h2>
+<p>The game saves campaign stars, checkpoints, Forge upgrades, trial badges and Daily Siege
+records on your device. Your progress belongs to you. We cannot restore it if you delete
+the app, clear site data or switch devices. Posting a score to the optional browser
+leaderboard does not back up your save.</p>
+
+<h2>Playing with friends on the web and iPhone</h2>
+<p>In either version, choose <em>Friends</em> to play live, take turns on one device or exchange
+score codes. Anyone with a score code can view the result and replay the same challenge.
+Choose who you share it with.</p>
+<p>Live play is optional. Share a room code privately with your intended opponent.
+Anyone with the code can claim the second spot. Join only rooms you were invited to.
+The iPhone app also offers Game Center for invitations, matchmaking and friend requests,
+subject to Apple’s terms and account restrictions. Game Center requires sign-in.</p>
+<p>Each player defends against the same eight waves. Results compare waves cleared,
+then treasure kept, enemies defeated and build gold left, in that order. Matching all
+four gives a draw. Results come from the players’ devices and are for friendly comparison.
+They do not award prizes, campaign progress or public rankings.</p>
+<p>A room waits up to five minutes for a guest and can stay connected for up to 30 minutes
+once joined. Leaving early or losing the connection can end the live comparison.
+A disconnect does not award a win. Play your own matches
+and do not alter codes or results, disrupt rooms or interfere with another player’s game.
+See <a href="privacy.html">Privacy</a> for what the players and services receive.</p>
+
+<h2>The leaderboard (browser game)</h2>
+<p>The iPhone app has no leaderboard. The browser game asks for permission before posting
+Daily Siege scores. You can change your choice on the results screen. The public board shows
+generated names and ranks players by their best number of waves survived. The service links
+scores to anonymous accounts. Turning posting off or clearing browser data leaves previously
+posted scores on the service. See <a href="privacy.html">Privacy</a> for details and data requests.</p>
+<p>Submit only runs you played yourself. The server checks timing and can reject scores. We may
+remove scores or reset the board at any time, without notice, to keep it trustworthy for everyone.</p>
+
+<h2>Acceptable use</h2>
+<p>Don't use Hoardling to break the law, to interfere with the leaderboard or the service it runs
+on, or to try to extract or resell any part of the game.</p>
+
+<h2>No warranty</h2>
+<p>Hoardling is provided "as is," with no guarantee it will be free of bugs, always available, or
+compatible with every device or browser. To the fullest extent the law allows, we are not liable
+for losses arising from playing it — including lost progress from a deleted app, a cleared browser
+or a device switch. Nothing here limits liability that cannot be limited by law.</p>
+
+<h2>Changes</h2>
+<p>If these terms change materially, we'll say so on this page. The date above is when it last
+changed.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:support@hypersage.ai">support@hypersage.ai</a></p>
+</main>
+<footer class="site">
+  <span>© 2026 HyperSage AI Labs LLC</span>
+  <a href="./">Hoardling</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="terms.html">Terms</a>
+  <a href="support.html">Support</a>
+  <a href="https://hypersage.ai/">HyperSage</a>
+</footer>
+</body>
+</html>

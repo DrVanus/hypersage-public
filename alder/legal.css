@@ -1,0 +1,194 @@
+/* Alder reading pages and missing-page view. */
+@font-face {
+  font-family: "Fraunces";
+  src: url("fonts/Fraunces-Roman.var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #09191B;
+  --surface: #12272A;
+  --card: #1B3335;
+  --border: #2C4140;
+  --fg: #FFF5E4;
+  --muted-fg: #C6D3CF;
+  --tint: #FFC780;
+  --danger: #FFA694;
+  --display: "Fraunces", Georgia, ui-serif, serif;
+  --gutter: clamp(18px, 5vw, 28px);
+}
+
+html { scroll-behavior: smooth; color-scheme: only dark; background: var(--bg); scroll-padding-top: 88px; }
+body {
+  font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  color: var(--fg);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: var(--tint); text-decoration: none; transition: color 0.2s; }
+main a { text-decoration: underline; text-underline-offset: 0.2em; }
+a:hover { color: var(--fg); }
+a:focus-visible { outline: 3px solid var(--tint); outline-offset: 3px; border-radius: 4px; }
+main:focus { outline: none; }
+.skip-link {
+  position: absolute; left: 12px; top: 12px; z-index: 100;
+  transform: translateY(calc(-100% - 24px));
+  background: var(--tint); color: var(--bg); font-weight: 700;
+  padding: 12px 18px; border-radius: 12px;
+}
+.skip-link:focus { transform: none; color: var(--bg); }
+
+.legal-nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(9,25,27,0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.legal-nav .container {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1080px; margin-inline: auto; padding: 12px var(--gutter);
+}
+.legal-nav .brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--display); font-weight: 600; color: var(--fg); font-size: 1.4rem;
+  letter-spacing: -.025em;
+}
+.legal-nav .brand img { width: 36px; height: 36px; border-radius: 10px; }
+.legal-nav .links { display: flex; gap: 24px; font-size: 0.95rem; }
+.legal-nav .links a { color: var(--muted-fg); font-weight: 600; }
+.legal-nav .links a:hover { color: var(--fg); }
+.legal-nav .links a.active {
+  color: var(--tint);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+main.legal { padding-bottom: clamp(36px, 5vw, 72px); }
+main.legal > :not(header) { width: min(44rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.legal-heading {
+  padding: clamp(32px, 4vw, 64px) var(--gutter) clamp(5.5rem, 9vw, 9.25rem);
+  margin-bottom: 22px;
+  text-align: center;
+  /* Leave the lake below the byline and fade gently into the reading column. */
+  background:
+    linear-gradient(to bottom, rgba(9,25,27,.34), rgba(9,25,27,.72) 56%, rgba(9,25,27,.15) 78%, var(--bg)),
+    url("art/daybreak.webp") center 78% / cover;
+}
+h1, h2 { font-family: var(--display); font-weight: 550; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 5vw, 3.75rem); line-height: 1.12; letter-spacing: -.035em; }
+.legal-heading .updated {
+  max-width: 32rem; margin: 12px auto 0;
+  line-height: 1.5; font-size: .975rem;
+  text-wrap: balance;
+}
+main.legal h2 {
+  line-height: 1.25; font-size: clamp(1.45rem, 3vw, 1.75rem);
+  letter-spacing: -.018em; margin-block: 40px 14px; color: var(--tint);
+}
+main.legal h3 { line-height: 1.35; font-size: 1.05rem; font-weight: 700; margin-block: 22px 8px; }
+main.legal :is(p, li) { color: var(--muted-fg); margin-bottom: 16px; }
+main.legal .updated { margin-bottom: 0; color: var(--fg); }
+main.legal ul { padding-left: 22px; margin-bottom: 16px; }
+main.legal li { margin-bottom: 10px; }
+main.legal li::marker { color: var(--tint); }
+main.legal strong { color: var(--fg); font-weight: 700; }
+main.legal code { background: var(--card); padding: 2px 6px; border-radius: 6px; font-size: 0.9em; color: var(--tint); }
+
+.crisis-note {
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 4px solid var(--danger); border-radius: 14px;
+  padding: clamp(16px, 4vw, 24px); margin-block: 24px;
+}
+main.legal .crisis-note strong, .crisis strong { color: var(--danger); }
+:is(.crisis-note, .crisis, .res-list) a {
+  color: var(--fg); font-weight: 700;
+  text-decoration-color: var(--tint); text-decoration-thickness: 2px; text-underline-offset: 4px;
+}
+:is(.crisis-note, .crisis, .res-list) a:is(:hover, :focus-visible) { color: var(--tint); }
+
+footer.legal-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px var(--gutter) 36px;
+  text-align: center; color: var(--muted-fg); font-size: 0.9rem;
+}
+footer.legal-footer a {
+  color: var(--fg); margin-inline: 9px; font-weight: 600;
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+footer.legal-footer a:hover { color: var(--tint); }
+
+.not-found {
+  min-height: 100vh; min-height: 100svh;
+  display: grid; place-items: center;
+  text-align: center; padding: 48px var(--gutter);
+  position: relative; isolation: isolate;
+}
+.not-found::before {
+  content: ""; position: absolute; inset: 0 0 auto; z-index: -1;
+  height: clamp(12rem, min(27vw, 40svh), 24rem);
+  background:
+    linear-gradient(to bottom, rgba(9,25,27,.14), rgba(9,25,27,.44) 55%, var(--bg)),
+    url("art/daybreak.webp") center 78% / cover;
+}
+.not-found .wrap { max-width: 28rem; }
+.not-found .mark { width: 84px; height: 84px; border-radius: 22px; margin-bottom: 20px; }
+.not-found .error-number { font: 550 3rem/1 var(--display); color: var(--tint); margin-bottom: 10px; }
+.not-found h1 { font-size: clamp(2rem, 4vw, 2.6rem); margin-bottom: 12px; }
+.not-found p { color: var(--muted-fg); line-height: 1.6; }
+.not-found .home {
+  display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px;
+  margin-top: 26px; background: var(--tint); color: var(--bg);
+  font-weight: 700; border-radius: 999px; text-decoration: none;
+}
+.not-found .home:hover { background: var(--fg); }
+.not-found .crisis { margin-top: 38px; font-size: 0.93rem; text-wrap: pretty; }
+main a[href^="tel:"] { display: inline-block; max-width: 100%; }
+
+@media (max-width: 36rem) {
+  html { scroll-padding-top: 12px; }
+  .legal-nav .brand { font-size: 1.16rem; gap: 7px; }
+  .legal-nav .brand img { width: 30px; height: 30px; }
+  .legal-nav .links { gap: 14px; font-size: .875rem; }
+  footer.legal-footer a { margin-inline: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  a { transition: none; }
+}
+
+/* Long policy titles, anchored sections and the reading view. */
+.legal-heading h1{max-width:21ch;margin:auto;font-size:clamp(2.25rem,5vw,3.7rem);text-wrap:balance}
+main.legal :is(h2,div)[id]{scroll-margin-top:1rem}
+main.legal h2:target{color:var(--fg)}
+main.legal :is(p,li){text-wrap:pretty}
+.legal-footer a{line-height:1.4;display:inline-block;padding-block:.8rem}
+@media (max-width:520px){
+ .legal-nav .container{justify-content:center}
+ .legal-nav .links{gap:1.2rem}
+ .legal-heading{padding-bottom:6rem}
+ .legal-heading h1{font-size:2.15rem}
+}
+@media print{
+ .legal-nav,.legal-footer,.skip-link,.support-jump{display:none!important}
+ html,body,main.legal,.legal-heading,main.legal *{color:black!important;background:white!important}
+ .legal-heading{padding:1rem 0}
+ h2,h3{break-after:avoid}
+}
+
+.legal-nav .container, .legal-nav .links {flex-wrap:wrap;row-gap:0}
+.legal-nav :is(.brand,.links a){display:inline-flex;align-items:center;min-height:44px}
+main .email-link{max-width:100%}
+@media(max-width:36rem),(max-height:30rem){
+ .legal-nav{position:static}
+ .legal-nav .container{padding-block:6px}
+ html{scroll-padding-top:1rem}
+}

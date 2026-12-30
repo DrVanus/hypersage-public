@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fleet — App analytics and release tracking for Mac · HyperSage</title>
+<meta name="description" content="Track App Review, downloads, proceeds and campaign links with Fleet 1.6 for Mac. Try the free demo or connect your own App Store Connect team.">
+<link rel="canonical" href="https://hypersage.ai/fleet-app/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121517">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fleet">
+<meta property="og:title" content="Fleet — Every app. One dashboard.">
+<meta property="og:description" content="Compare downloads, estimated proceeds and App Review status across all your apps on Mac. Free with your own App Store Connect team key.">
+<meta property="og:url" content="https://hypersage.ai/fleet-app/">
+<meta property="og:image" content="https://hypersage.ai/fleet-app/og-image.png?v=20261230a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fleet: your App Store portfolio in one Mac workspace">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fleet — Every app. One dashboard.">
+<meta name="twitter:description" content="Compare downloads, estimated proceeds and App Review status across all your apps on Mac.">
+<meta name="twitter:image" content="https://hypersage.ai/fleet-app/og-image.png?v=20261230a">
+<meta name="twitter:image:alt" content="Fleet: your App Store portfolio in one Mac workspace">
+<link rel="icon" type="image/png" href="app-icon.png?v=20261203a">
+<link rel="apple-touch-icon" href="app-icon-180.png?v=20261203a">
+<link rel="stylesheet" href="/fonts/fonts.css?v=20260907f">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://hypersage.ai/fleet-app/#app",
+      "name": "Fleet",
+      "alternateName": "Fleet: App Portfolio",
+      "description": "Follow App Review, compare downloads and estimated proceeds, and track campaign links with your own App Store Connect team key.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS 14 or later on Apple silicon",
+      "softwareVersion": "1.6",
+      "url": "https://hypersage.ai/fleet-app/",
+      "downloadUrl": "https://hypersage.ai/fleet/downloads/Fleet-1.6-27-arm64.zip",
+      "image": "https://hypersage.ai/fleet-app/og-image.png?v=20261230a",
+      "screenshot": "https://hypersage.ai/fleet-app/shots/mac-overview-20261230.webp",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "publisher": { "@type": "Organization", "name": "HyperSage AI Labs", "legalName": "HyperSage AI Labs LLC", "url": "https://hypersage.ai/", "email": "support@hypersage.ai" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is Fleet free?", "acceptedAnswer": { "@type": "Answer", "text": "Fleet for Mac is free, with no subscription or in-app purchase. The planned iPhone and iPad app will keep basic reports free and offer an optional Fleet Pro subscription for custom date ranges, Apple Ads campaign reports, results for individual campaign links and downloads by device type." } },
+        { "@type": "Question", "name": "What do I need to use Fleet?", "acceptedAnswer": { "@type": "Answer", "text": "You need an Apple silicon Mac running macOS 14 or later. The demo works right away. To see your own reports, connect a team API key from App Store Connect." } },
+        { "@type": "Question", "name": "Can I try Fleet before connecting my account?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Fleet includes a demo workspace with clearly labeled sample data. It does not require an API key." } },
+        { "@type": "Question", "name": "When is Fleet for iPhone and iPad available?", "acceptedAnswer": { "@type": "Answer", "text": "Fleet for iPhone and iPad is still in development. These screenshots show version 1.6 with sample data. The mobile app opens a workspace shared from Fleet for Mac, and its built-in demo shows clearly labeled sample data." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #121517;
+  --bg-deep: #0d1012;
+  --surface: #171b1e;
+  --raised: #1d2327;
+  --line: #262d31;
+  --line-strong: #343c41;
+  --ink: #eef2f3;
+  --muted: #a5b0b7;
+  --faint: #86939b;
+  --accent: #88d5c9;
+  --preview-accent: var(--accent);
+  --preview-bg: var(--bg-deep);
+  --preview-fg: var(--ink);
+  --accent-strong: #a0e2d7;
+  --accent-ink: #102622;
+  --teal: #20938e;
+  --teal-deep: #0e5f5f;
+  --paper: #f7f8fa;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --shadow-float: 0 1px 0 rgba(255,255,255,.06) inset, 0 30px 80px -24px rgba(0,0,0,.75), 0 10px 30px -10px rgba(0,0,0,.5);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--bg); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--font); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+svg { display: block; flex: none; }
+a { color: var(--accent); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; color: var(--ink); }
+p { margin: 0; }
+code, .mono { font-family: var(--mono); font-size: .92em; }
+.container { width: min(100% - 48px, 1180px); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 100; background: var(--accent); color: var(--accent-ink); padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
+
+/* ---------- Navigation ---------- */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(18,21,23,.78); -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px); border-bottom: 1px solid rgba(255,255,255,.06); }
+.nav-inner { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 650 1.12rem/1 var(--font-display); letter-spacing: -.02em; min-height: 44px; }
+.brand img { width: 30px; height: 30px; border-radius: 7px; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+.brand small { font: 500 .78rem/1 var(--font); color: var(--faint); letter-spacing: 0; margin-left: 2px; }
+.nav-links { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; padding: 10px 12px; border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center; }
+.nav-links a:hover { color: var(--ink); background: rgba(255,255,255,.04); }
+.nav-cta { margin-left: 8px; }
+/* .nav-links a outranks .btn-primary; keep the header CTA's ink and fill. */
+.nav-links a.nav-cta { color: var(--accent-ink); font-weight: 600; padding: 8px 16px; border-radius: 10px; }
+.nav-links a.nav-cta:hover { color: var(--accent-ink); background: var(--accent-strong); }
+.menu { display: none; margin-left: auto; position: relative; }
+.menu summary { list-style: none; cursor: pointer; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; color: var(--ink); border: 1px solid var(--line-strong); }
+.menu summary::-webkit-details-marker { display: none; }
+.menu[open] summary { background: var(--raised); }
+.menu-panel { position: absolute; right: 0; top: calc(100% + 10px); width: min(260px, calc(100vw - 32px)); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 14px; padding: 8px; box-shadow: var(--shadow-float); display: grid; max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain; }
+.menu-panel a { color: var(--ink); text-decoration: none; padding: 12px 14px; border-radius: 9px; min-height: 44px; }
+.menu-panel a:hover { background: var(--raised); }
+
+/* ---------- Buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 22px; border-radius: 12px; font: 600 .97rem/1.2 var(--font); text-decoration: none; letter-spacing: -.005em; transition: background-color .15s ease, border-color .15s ease, transform .15s ease; max-width: 100%; text-align: center; }
+main { overflow-wrap: anywhere; }
+.btn svg { flex: none; width: 18px; height: 18px; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 30px -8px rgba(136,213,201,.45), 0 1px 0 rgba(255,255,255,.35) inset; }
+.btn-primary:hover { background: var(--accent-strong); text-decoration: none; }
+.btn-ghost { color: var(--ink); border: 1px solid var(--line-strong); background: rgba(255,255,255,.02); }
+.btn-ghost:hover { border-color: #4a545a; background: rgba(255,255,255,.05); text-decoration: none; }
+.btn-sm { min-height: 40px; padding: 8px 16px; font-size: .88rem; border-radius: 10px; }
+.btn:active { transform: translateY(1px); }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; padding: 56px 0 0; text-align: center; isolation: isolate; }
+.hero::before { content: ""; position: absolute; inset: -64px 0 auto; height: 980px; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 52% 42% at 50% 62%, rgba(32,147,142,.32), transparent 70%),
+    radial-gradient(ellipse 36% 30% at 50% 18%, rgba(136,213,201,.10), transparent 70%);
+}
+.hero::after { content: ""; position: absolute; inset: -64px 0 auto; height: 820px; z-index: -1; pointer-events: none; opacity: .5;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 56px 56px; background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 30%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 60% 70% at 50% 30%, #000 20%, transparent 75%);
+}
+.pill { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(23,27,30,.7); color: var(--muted); font-size: .86rem; text-decoration: none; min-height: 36px; }
+.pill:hover { color: var(--ink); border-color: #4a545a; text-decoration: none; }
+.pill-tag { flex: none; background: rgba(136,213,201,.14); color: var(--accent); border-radius: 999px; padding: 3px 10px; font-weight: 600; font-size: .78rem; }
+.hero .lede, .section-head p { text-wrap: balance; }
+.hero h1 { margin: 20px auto 0; font-size: clamp(2.7rem, 6.7vw, 4.85rem); line-height: 1.02; letter-spacing: -.045em; font-weight: 700; max-width: 17ch; }
+.hero h1 .accent { display: block; background: linear-gradient(100deg, #b9efe6 0%, var(--accent) 45%, #4fc0b3 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+.lede { margin: 18px auto 0; max-width: 40rem; color: var(--muted); font-size: clamp(1.05rem, 1.6vw, 1.22rem); line-height: 1.55; text-wrap: balance; }
+.cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.fine { margin-top: 18px; color: var(--faint); font-size: .86rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; }
+.fine span { display: inline-flex; align-items: center; gap: 7px; }
+.fine svg { width: 15px; height: 15px; color: var(--accent); }
+
+.hero-visual { position: relative; margin: 44px auto 0; width: min(100% - 48px, 1120px); }
+.window-bar { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; background: #eceff2; border-bottom: 1px solid #dde2e6; }
+.window-bar i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; box-shadow: 0 0 0 .5px rgba(0,0,0,.12) inset; }
+.window-bar i:nth-child(2) { background: #febc2e; }
+.window-bar i:nth-child(3) { background: #28c840; }
+.window-bar span { flex: 1; text-align: center; color: #6a747c; font: 600 .78rem/1 var(--font); margin-right: 45px; }
+.download-notice { margin: 14px auto 0; max-width: 40rem; color: var(--muted); font-size: .875rem; line-height: 1.6; text-align: center; }
+.download-notice a { display: inline-flex; align-items: center; min-height: 24px; }
+.download .download-notice { margin-top: 14px; max-width: 40rem; font-size: .875rem; }
+.hero-caption { margin: 24px auto 0; color: var(--muted); font-size: .9rem; text-wrap: balance; }
+
+/* ---------- Proof strip ---------- */
+.proof { padding: 72px 0 24px; }
+.proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(180deg, rgba(23,27,30,.9), rgba(18,21,23,.9)); }
+.proof-item { padding: 26px 24px; display: grid; gap: 8px; align-content: start; }
+.proof-item + .proof-item { border-left: 1px solid var(--line); }
+.proof-item svg { width: 22px; height: 22px; color: var(--accent); margin-bottom: 4px; }
+.proof-item strong { font: 650 1rem/1.3 var(--font-display); letter-spacing: -.01em; }
+.proof-item p { color: var(--muted); font-size: .9rem; line-height: 1.55; }
+
+/* ---------- Sections ---------- */
+.section { padding: 112px 0; }
+.section-head { max-width: 46rem; margin: 0 auto 64px; text-align: center; }
+.eyebrow { display: inline-block; color: var(--accent); font: 650 .76rem/1 var(--font); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 16px; }
+.section-head h2, .split-copy h2 { font-size: clamp(2rem, 4.2vw, 3.15rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 700; }
+.section-head p { margin-top: 18px; color: var(--muted); font-size: 1.1rem; line-height: 1.65; }
+
+.feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; }
+.feature + .feature { margin-top: 120px; }
+.feature.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.feature.flip .feature-copy, .devices.flip .feature-copy { order: 2; }
+.feature-copy h3 { font-size: clamp(1.6rem, 2.8vw, 2.15rem); line-height: 1.12; letter-spacing: -.03em; font-weight: 700; }
+.feature-copy > p { margin-top: 16px; color: var(--muted); font-size: 1.05rem; line-height: 1.65; }
+.ticks { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+.ticks li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; color: var(--ink); font-size: .96rem; line-height: 1.5; }
+.ticks li svg { width: 18px; height: 18px; margin-top: 2px; color: var(--accent); }
+.ticks li span { color: var(--muted); }
+.ticks li b { color: var(--ink); font-weight: 600; }
+
+.stage { position: relative; padding: 44px; border-radius: 24px; background:
+    radial-gradient(ellipse 80% 70% at 30% 20%, rgba(32,147,142,.30), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 90% 100%, rgba(136,213,201,.12), transparent 70%),
+    linear-gradient(160deg, #1a2225, #121719);
+  border: 1px solid var(--line); overflow: hidden; }
+.stage .card { position: relative; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(16,38,34,.05), 0 30px 70px -24px rgba(0,0,0,.7), 0 8px 24px -10px rgba(0,0,0,.4); }
+.stage .card + .card { margin-top: 18px; }
+/* Staggered right, never overlapping: every capture has real rows down to its bottom edge. */
+.stage .card.offset { width: 78%; margin-left: auto; margin-top: 16px; }
+.stage .card.narrow { width: 62%; }
+.stage-caption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; margin-top: 12px; color: var(--muted); font-size: .875rem; }
+.stage-caption a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- Devices ---------- */
+.devices { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 64px; align-items: center; }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(136,213,201,.3); color: var(--accent); background: rgba(136,213,201,.08); font: 600 .8rem/1 var(--font); }
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.phones { position: relative; display: flex; justify-content: center; align-items: flex-start; gap: 28px; padding: 24px 0; }
+.phones::before { content: ""; position: absolute; inset: 10% 5%; background: radial-gradient(ellipse at center, rgba(32,147,142,.35), transparent 65%); filter: blur(10px); z-index: 0; }
+.phone { position: relative; z-index: 1; width: min(280px, 44vw); padding: 9px; border-radius: 46px; background: linear-gradient(160deg, #2b3236, #0b0e10); box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 40px 90px -30px rgba(0,0,0,.85); }
+.phone:nth-child(2) { margin-top: 64px; }
+.phone-screen { position: relative; border-radius: 38px; overflow: hidden; background: var(--paper); }
+.phone-screen img { display: block; width: 100%; height: auto; }
+/* Let both displays stay fully visible, including the iPad sidebar. */
+.phones.device-pair {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: end; gap: clamp(10px, 1.25vw, 18px); width: min(100%, 610px); margin-inline: auto;
+}
+.device-pair .tablet {
+  position: relative; padding: clamp(6px, 1vw, 12px); border-radius: 7% / 5.3%;
+  background: linear-gradient(145deg, #323c41, #0b0e10); box-shadow: inset 0 0 0 1px #ffffff38, 0 16px 36px #0006;
+}
+.device-pair .shot-link { position: relative; }
+.tablet .shot-link { border-radius: 4.3% / 3.25%; overflow: hidden; }
+.device-pair img { display: block; width: 100%; height: auto; }
+.phones.device-pair .phone { width: 100%; padding: clamp(4px, .55vw, 7px); margin: 0; border-radius: 19% / 9%; }
+.phones.device-pair .phone-screen { border-radius: 17.5% / 8%; }
+.devices + .devices { margin-top: 112px; }
+.devices h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.03em; }
+.devices-caption { margin-top: 40px; color: var(--faint); font-size: .875rem; text-align: center; }
+
+/* ---------- Bento ---------- */
+.bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tile { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(180deg, var(--surface), rgba(23,27,30,.6)); display: grid; gap: 10px; align-content: start; }
+.tile svg { width: 24px; height: 24px; color: var(--accent); margin-bottom: 6px; }
+.tile h3 { font-size: 1.08rem; letter-spacing: -.015em; font-weight: 650; }
+.tile p { color: var(--muted); font-size: .94rem; line-height: 1.6; }
+.tile.wide { grid-column: span 2; }
+
+/* ---------- Reporting preview ---------- */
+#reporting-title { font-size: clamp(1.85rem, 3vw, 2.55rem); line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
+.hero-visual .device-gallery .phone-view img, .devices .phone-screen { border-radius: 7% / 3.2%; }
+.hero-visual .device-gallery .phone-view .display, .devices .phone { border-radius: 10% / 4.8%; }
+
+/* ---------- Steps ---------- */
+#how .split { align-items: center; }
+.setup-shot { display: block; position: relative; width: min(100%, 448px); margin: auto; border: 1px solid var(--line-strong); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-float); }
+.setup-shot img { width: 100%; }
+.steps { padding: 0; margin: 28px 0 0; list-style: none; counter-reset: step; }
+.step { position: relative; padding: 0 0 22px 48px; counter-increment: step; }
+.step::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: rgba(136,213,201,.12); color: var(--accent); font: 700 .95rem/1 var(--font); }
+.step h3 { font-size: 1.16rem; letter-spacing: -.015em; font-weight: 650; }
+.step p { margin-top: 6px; color: var(--muted); font-size: .96rem; line-height: 1.6; }
+.path { color: var(--ink); }
+#how .setup-help { margin-top: 0; font-size: .94rem; }
+#how .setup-help a { display: inline-block; padding: 8px 0; }
+#how .split { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+@media (max-width: 820px) { #how .split { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Privacy ---------- */
+.privacy { background: var(--bg-deep); border-block: 1px solid var(--line); }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+.split-copy p { margin-top: 18px; color: var(--muted); font-size: 1.05rem; line-height: 1.65; }
+.split-copy .btn { margin-top: 28px; }
+.vault { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.vault .tile { background: var(--surface); }
+
+/* ---------- FAQ ---------- */
+.faq { max-width: 52rem; margin: 0 auto; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 4px; font: 600 1.06rem/1.4 var(--font-display); letter-spacing: -.01em; min-height: 44px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s ease; }
+.faq details[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.faq summary:hover { color: var(--accent-strong); }
+.faq .answer { padding: 0 4px 24px; color: var(--muted); line-height: 1.7; max-width: 46rem; }
+.faq .answer p + p { margin-top: 12px; }
+
+/* ---------- Download ---------- */
+.download { position: relative; overflow: hidden; border-radius: 28px; border: 1px solid var(--line-strong); padding: 64px; text-align: center; background:
+    radial-gradient(ellipse 60% 80% at 50% 0%, rgba(32,147,142,.38), transparent 70%),
+    linear-gradient(180deg, #172024, #111517); }
+.download-icon { width: 96px; height: 96px; margin: 0 auto 24px; border-radius: 22px; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 24px 60px -16px rgba(32,147,142,.7); }
+.download h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); letter-spacing: -.04em; line-height: 1.06; font-weight: 700; }
+.download > p { margin: 16px auto 0; color: var(--muted); max-width: 34rem; font-size: 1.08rem; }
+.download .cta-row { margin-top: 30px; }
+.specs { list-style: none; padding: 0; margin: 28px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.specs li { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); font-size: .84rem; background: rgba(13,16,18,.5); }
+.install { margin: 40px auto 0; max-width: 54rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; text-align: left; }
+.install li { list-style: none; padding: 18px 18px 18px 20px; border-radius: 14px; background: rgba(13,16,18,.55); border: 1px solid var(--line); color: var(--muted); font-size: .9rem; line-height: 1.55; }
+.install li b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
+.install { padding: 0; }
+.checksum { margin: 26px auto 0; max-width: 54rem; color: var(--faint); font-size: .8rem; line-height: 1.6; overflow-wrap: anywhere; }
+.checksum code { color: var(--muted); font-size: .95em; }
+
+/* ---------- Footer ---------- */
+.footer { padding: 56px 0 40px; border-top: 1px solid var(--line); margin-top: 112px; }
+.footer-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.footer-brand p { margin-top: 12px; color: var(--muted); font-size: .9rem; max-width: 22rem; line-height: 1.6; }
+.footer-cols { display: flex; gap: 56px; flex-wrap: wrap; }
+.footer-col h3 { font: 650 .76rem/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-bottom: 14px; }
+.footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.footer-col a { color: var(--muted); text-decoration: none; font-size: .92rem; display: inline-flex; align-items: center; min-height: 36px; }
+.footer-col a:hover { color: var(--ink); }
+.footer-bottom { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; gap: 8px; color: var(--faint); font-size: .8rem; line-height: 1.6; }
+
+/* ---------- Reveal (progressive enhancement) ---------- */
+.js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.js-reveal .reveal.in { opacity: 1; transform: none; }
+.js-reveal .reveal:focus-within { opacity: 1; transform: none; }
+
+/* ---------- Responsive ---------- */
+/* Leave room for the first row of dashboard metrics on laptop displays. */
+@media (min-width: 960px) {
+  .hero { padding-top: clamp(36px, 5vh, 60px); }
+  .hero h1 { max-width: none; text-wrap: balance; }
+  .hero h1 .accent { display: inline; margin-inline-start: .08em; }
+  .hero-visual { margin-top: clamp(30px, 4vh, 44px); }
+}
+@media (min-width: 960px) and (max-height: 810px) {
+  .hero { padding-top: 24px; }
+  .hero h1 { margin-top: 14px; font-size: clamp(3.1rem, 5.8vw, 4.4rem); }
+  .hero .lede { margin-top: 14px; }
+  .hero .cta-row { margin-top: 18px; }
+  .hero .fine { margin-top: 12px; }
+}
+/* On wider screens the download stays beside the full set of previews. */
+.hero { container: fleet-hero / inline-size; }
+@media (orientation: landscape), (min-width: 72rem) {
+@container fleet-hero (min-width: 62rem) {
+  .hero-grid {
+    display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+    align-items: center; column-gap: 36px; max-width: 1416px;
+    margin: 0 auto; padding-inline: 48px;
+  }
+  .hero .container { width: 100%; text-align: left; }
+  .hero h1 { margin-inline: 0; font-size: min(4.4vw, 4rem); }
+  .hero h1 .accent { display: block; margin: 0; }
+  .hero .cta-row, .hero .fine { justify-content: start; }
+  .hero .fine { font-size: .81rem; column-gap: 12px; color: var(--muted); }
+  .hero .download-notice, .hero .lede { text-align: left; text-wrap: pretty; }
+  .hero .download-notice a { display: inline; white-space: nowrap; }
+  .hero-visual { width: 100%; margin: 0; }
+}
+@container fleet-hero (62rem <= width < 72rem) {
+  /* Leave room for the three screens to stay in one row. */
+  .hero-grid { grid-template-columns: 1fr 38.5rem; padding-inline: 24px; column-gap: 20px; }
+  .hero h1 { font-size: 4vw; }
+  .hero .btn { padding-inline: 12px; font-size: .91rem; }
+  .hero .cta-row { gap: 8px; }
+}
+}
+@media (min-width: 72rem) {
+  .nav-inner { width: min(100% - 96px, 1320px); }
+  .hero { padding-top: clamp(48px, 6vw, 88px); }
+}
+@media (max-width: 360px) {
+  .hero .pill { padding-inline: 5px 9px; gap: 6px; font-size: .82rem; }
+}
+
+@media (max-width: 1020px) {
+  .nav-links { display: none; }
+  .menu { display: block; }
+  .nav-cta { margin-left: 0; }
+  .feature, .feature.flip, .devices, .split { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .feature.flip .feature-copy, .devices.flip .feature-copy { order: 0; }
+  .devices + .devices { margin-top: 88px; }
+  .feature + .feature { margin-top: 88px; }
+  .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proof-item:nth-child(3) { border-left: 0; }
+  .proof-item:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .install { grid-template-columns: minmax(0, 1fr); }
+  .section { padding: 88px 0; }
+}
+@media (max-width: 640px) {
+  .container { width: calc(100% - 32px); }
+  .hero { padding-top: 32px; }
+  .hero-visual { width: calc(100% - 32px); margin-top: 30px; }
+  .window-bar { height: 24px; gap: 6px; padding: 0 10px; }
+  .window-bar i { width: 8px; height: 8px; }
+  .window-bar span { display: none; }
+  .cta-row .btn { width: 100%; }
+  .hero .cta-row { gap: 10px; margin-top: 18px; }
+  .hero .btn-ghost { min-height: 44px; }
+  .hero .download-notice { margin-top: 12px; }
+  .hero .fine { gap: 6px 14px; margin-top: 12px; font-size: .81rem; }
+  .hero h1 { font-size: clamp(2.03rem, 10vw, 3.5rem); }
+  .phones .phone-screen { border-radius: min(29px, 5vw); }
+  .phones .phone { border-radius: calc(min(29px, 5vw) + 6px); }
+  .proof { padding-top: 56px; }
+  .proof-grid { grid-template-columns: minmax(0, 1fr); }
+  .proof-item + .proof-item { border-left: 0; border-top: 1px solid var(--line); }
+  .bento, .vault { grid-template-columns: minmax(0, 1fr); }
+  .tile.wide { grid-column: auto; }
+  .section { padding: 72px 0; }
+  .section-head { margin-bottom: 44px; }
+  .stage { padding: 14px; border-radius: 18px; }
+  .stage .card { border-radius: 7px; }
+  .stage .card.offset { width: 92%; margin-top: 12px; }
+  .stage .card.narrow { width: 86%; }
+  .phones { gap: 14px; }
+  .phone { padding: 6px; border-radius: 34px; }
+  .phone-screen { border-radius: 29px; }
+  .phone:nth-child(2) { margin-top: 40px; }
+  .download { padding: 44px 20px; border-radius: 22px; }
+  .footer { margin-top: 80px; }
+  .footer-cols { gap: 36px; }
+  .brand small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .faq summary::after { transition: none; }
+  .js-reveal .reveal { opacity: 1; transform: none; transition: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --muted: #c9d1d6; --faint: #b3bec5; --line: #4a545a; --line-strong: #5e696f; }
+}
+@media (forced-colors: active) {
+  .hero h1 .accent { background: none; color: CanvasText; }
+  .btn-primary { border: 1px solid ButtonText; }
+}
+@media print {
+  .nav, .hero::before, .hero::after, .download .cta-row { display: none; }
+  .hero-caption { margin-top: 18px; }
+  body { background: #fff; color: #111; }
+}
+
+/* A link always opens the original capture, even without dialog support. */
+.shot-link { display: block; }
+main a.shot-link:focus-visible { outline: 3px solid #0e7774; outline-offset: -4px; }
+.phone-screen .shot-link:focus-visible { outline-color: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  .shot-link::after {
+    content: ""; position: absolute; right: 10px; bottom: 10px;
+    width: 32px; height: 32px; border-radius: 10px; pointer-events: none;
+    background: no-repeat center / 18px url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%23efffff' stroke-width='2' stroke-linecap='round' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6M7 10h6M10 7v6'/%3E%3C/svg%3E") rgba(7, 28, 30, .86);
+    opacity: 0;
+  }
+  .shot-link:is(:hover, :focus-visible)::after { opacity: 1; }
+}
+</style>
+<link rel="stylesheet" href="/assets/preview.css?v=20261230map">
+<link rel="stylesheet" href="/assets/device-gallery.css?v=20261230fit">
+<style>.stage .card img { width:100%; height:auto; object-fit:contain; }</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="./" aria-label="Fleet home"><img src="app-icon-180.png?v=20261203a" alt="" width="30" height="30">Fleet <small>by HyperSage AI Labs</small></a>
+    <nav class="nav-links" aria-label="Fleet">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+      <a href="/fleet/support.html">Support</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="#download">Download</a>
+    </nav>
+    <details class="menu">
+      <summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <div class="menu-panel">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <a href="/fleet/support.html">Support</a>
+        <a href="#download">Download for Mac</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-grid">
+    <div class="container">
+      <a class="pill" href="#download"><span class="pill-tag">New</span>Fleet 1.6 for Mac · Free download</a>
+      <h1 id="hero-title">Every app. <span class="accent">One dashboard.</span></h1>
+      <p class="lede">See which apps are ready to release, where downloads came from and how much you earned. Explore sample reports or connect your own App Store Connect team.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://hypersage.ai/fleet/downloads/Fleet-1.6-27-arm64.zip" download="Fleet-1.6-27-arm64.zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+          Download for Mac
+        </a>
+        <a class="btn btn-ghost" href="#how">See setup steps</a>
+      </div>
+      <p class="download-notice">By downloading Fleet, you agree to the <a href="/fleet/terms.html#license">Mac license terms</a>. <a href="/fleet/privacy.html">Privacy guide</a></p>
+      <p class="fine">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No subscription</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Apple silicon · macOS 14+</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Signed and notarized</span>
+      </p>
+    </div>
+
+    <figure class="hero-visual">
+      <div class="device-gallery">
+        <a class="desktop-view" href="shots/mac-overview-20261230.webp" data-preview="Portfolio on Mac" aria-label="Enlarge the portfolio overview on Mac">
+          <span class="display">
+            <span class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Fleet</span></span>
+            <img src="shots/mac-overview-20261230.webp" srcset="shots/mac-overview-small-20261230.webp 1200w, shots/mac-overview-20261230.webp 2960w" sizes="(min-width: 992px) 60vw, 96vw" width="2960" height="1850" alt="Fleet on Mac shows 280 first-time downloads, $39.20 in proceeds, five active trials and two live apps in the demo workspace. Orbit Notes is ready to release." fetchpriority="high">
+          </span>
+          <span class="screen-label">Mac<small>Portfolio overview</small></span>
+        </a>
+        <a class="tablet-view" href="shots/ipad-trends-20261230.webp" data-preview="Downloads on iPad" aria-label="Enlarge the iPad preview of download trends">
+          <span class="display">
+            <img src="shots/ipad-trends-small-20261230.webp" srcset="shots/ipad-trends-small-20261230.webp 840w, shots/ipad-trends-20261230.webp 1596w" sizes="(min-width: 1152px) 200px, (min-width: 664px) 26vw, 57vw" width="840" height="1120" alt="Fleet’s sample report on iPad shows 280 first-time downloads over 28 days, with Apple Ads and estimated organic and other downloads in separate colors.">
+          </span>
+          <span class="screen-label">iPad<small>Download trends</small></span>
+        </a>
+        <a class="phone-view" href="shots/phone-activity-20261230.webp" data-preview="Activity on iPhone" aria-label="Enlarge the iPhone preview of release activity">
+          <span class="display">
+            <img src="shots/phone-activity-20261230.webp" width="804" height="1748" alt="The sample activity feed on iPhone shows Orbit Notes ready for release and Trail Journal waiting for review.">
+          </span>
+          <span class="screen-label">iPhone<small>Release activity</small></span>
+        </a>
+      </div>
+      <figcaption class="hero-caption">Sample data · Mac 1.6 · iPhone and iPad preview</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="proof" aria-label="Why developers trust Fleet">
+  <div class="container">
+    <div class="proof-grid">
+      <div class="proof-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V9M10 18V5M16 18v-7M22 18H2"/></svg>
+        <strong>Straight from Apple</strong>
+        <p>Reports come from your own App Store Connect account, using your team API key.</p>
+      </div>
+      <div class="proof-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="14" r="4"/><path d="M11 11l9-9M16 6l3 3M14 8l2 2"/></svg>
+        <strong>Stored in Keychain</strong>
+        <p>Your Mac stores the private key Fleet uses to request reports in Keychain.</p>
+      </div>
+      <div class="proof-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <strong>You control releases</strong>
+        <p>Fleet checks release status without editing or publishing any of your apps.</p>
+      </div>
+      <div class="proof-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+        <strong>Free on Mac</strong>
+        <p>Fleet for Mac is free, with no subscriptions or in-app purchases.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Features</span>
+      <h2 id="features-title">Which apps need your attention?</h2>
+      <p>See which release is waiting for review, which app picked up downloads and what needs a response.</p>
+    </div>
+
+    <article class="feature reveal">
+      <div class="feature-copy">
+        <span class="eyebrow">Apps</span>
+        <h3>Every app, side by side.</h3>
+        <p>Check each app’s status and 14-day trend in the same list. Compare downloads for the last day, week or 28 days, or choose your own dates.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Search</b> the whole portfolio from one field.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Spot an approved update in <b>Ready to release</b>.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Recognize each app by <b>its App Store icon</b>.</span></li>
+        </ul>
+      </div>
+      <div class="stage">
+        <a data-preview-note="Mac detail · Sample data" class="shot-link card" href="shots/card-apps-20261230.webp" data-preview="Apps and trends" aria-label="Enlarge screenshot of Apps and trends"><img src="shots/card-apps-20261230.webp" width="2328" height="412" alt="Orbit Notes and Trail Journal each had 140 first-time downloads. Trail Journal also had 198 updates." loading="lazy"></a>
+        <a data-preview-note="Mac detail · Sample data" class="shot-link card offset" href="shots/card-needs-20261230.webp" data-preview="Awaiting release" aria-label="Enlarge screenshot of Awaiting release"><img src="shots/card-needs-20261230.webp" width="2328" height="204" alt="Orbit Notes 1.1 (12) is approved and ready for release." loading="lazy"></a>
+        <span class="stage-caption">Demo workspace <a data-preview="Apps on Mac" data-preview-note="Demo workspace" href="shots/mac-apps-20261230.webp" aria-label="Two sample apps sorted by downloads, with their release status and update trends.">See the full window</a></span>
+      </div>
+    </article>
+
+    <article class="feature flip reveal">
+      <div class="feature-copy">
+        <span class="eyebrow">Reports</span>
+        <h3>See growth, day by day.</h3>
+        <p>Follow daily downloads across your portfolio. Select a day to compare apps or see which devices people used when Apple provides that detail.</p>
+        <p><a href="#reporting-preview">See how campaign links work</a></p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Estimates.</b> Fleet marks figures Apple estimates.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Preliminary data.</b> Lighter bars show days Apple may still revise.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Missing reports.</b> Gaps stay visible so a delay never looks like a drop to zero.</span></li>
+        </ul>
+      </div>
+      <div class="stage">
+        <a data-preview-note="Mac detail · Sample data" class="shot-link card" href="shots/card-daily-20261230.webp" data-preview="Daily downloads" aria-label="Enlarge screenshot of Daily downloads"><img src="shots/card-daily-20261230.webp" width="1784" height="754" alt="The sample daily chart shows 280 first-time downloads, 198 updates and 56 redownloads. The two most recent days are provisional." loading="lazy"></a>
+        <a data-preview-note="Mac detail · Sample data" class="shot-link card narrow offset" href="shots/card-day-20261230.webp" data-preview="Day details" aria-label="Enlarge screenshot of Day details"><img src="shots/card-day-20261230.webp" width="920" height="1196" alt="On November 10 the demo shows 11 first-time downloads. Apple Ads accounts for four, with an estimated seven from organic and other sources." loading="lazy"></a>
+        <span class="stage-caption">Demo workspace <a data-preview="Reports on Mac" data-preview-note="Demo workspace" href="shots/mac-reports-20261230.webp" aria-label="Sample App Store report with first-time downloads, proceeds and the daily chart.">See the full window</a></span>
+      </div>
+    </article>
+
+    <article class="feature reveal">
+      <div class="feature-copy">
+        <span class="eyebrow">Releases &amp; activity</span>
+        <h3>Follow every release.</h3>
+        <p>Check a version’s App Review status, see what changed since the last refresh and read your latest customer reviews.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Release pipeline</b> shows every version still in progress.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Filter <b>Activity</b> by app, release changes or reviews.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Compare <b>the live version</b> with the update in review.</span></li>
+        </ul>
+      </div>
+      <div class="stage">
+        <a data-preview-note="Mac detail · Sample data" class="shot-link card narrow" href="shots/card-release-20261230.webp" data-preview="Release pipeline" aria-label="Enlarge screenshot of Release pipeline"><img src="shots/card-release-20261230.webp" width="862" height="584" alt="Orbit Notes 1.1 is ready to release and Trail Journal 1.2 is waiting for review." loading="lazy"></a>
+        <a data-preview-note="Mac detail · Sample data" class="shot-link card offset" href="shots/card-reviews-20261230.webp" data-preview="Latest reviews" aria-label="Enlarge screenshot of Latest reviews"><img src="shots/card-reviews-20261230.webp" width="1014" height="708" alt="Latest reviews card: two clearly labeled sample reviews, five stars for Orbit Notes and four stars for Trail Journal." loading="lazy"></a>
+        <span class="stage-caption">Demo workspace <a data-preview="Activity on Mac" data-preview-note="Demo workspace" href="shots/mac-activity-20261230.webp" aria-label="Sample review and release activity for Orbit Notes and Trail Journal.">See the full window</a></span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="reporting-preview" aria-labelledby="reporting-title" style="padding-top: 0">
+  <div class="container feature flip reveal">
+    <div class="feature-copy">
+      <span class="eyebrow">New in Fleet 1.6 for Mac</span>
+      <h2 id="reporting-title">Which links brought people to your app?</h2>
+      <p>Start with one campaign link from App Store Connect. In Fleet, create a link for each post, newsletter or ad. Compare first-time downloads as Apple reports them.</p>
+      <p>In this sample week, two links brought in 11 downloads. Campaign results can overlap with Apple Ads and App Store totals.</p>
+      <p><a href="/fleet/support.html#campaign-links">Create your first campaign link</a></p>
+    </div>
+    <div class="stage">
+      <a class="shot-link card" data-preview="Download sources and campaign links" data-preview-note="Mac · Sample data" aria-label="Enlarge Download sources and campaign links" href="shots/card-sources-20261230.webp"><img src="shots/card-sources-20261230.webp" width="1784" height="1376" alt="The demo shows 70 first-time downloads, including six attributed to tiktok_launch and five to instagram_story." loading="lazy"></a>
+      <span class="stage-caption">Sample data · 7 days <a href="shots/card-compare-20261230.webp" data-preview="Changes by app" data-preview-note="Mac · Sample data">Compare weeks</a></span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="devices" aria-labelledby="devices-title" style="padding-top: 0">
+  <div class="container devices">
+    <div class="feature-copy reveal">
+      <span class="badge">Mobile preview · Sample data</span>
+      <h2 id="devices-title" style="margin-top: 20px; font-size: clamp(2rem, 4.2vw, 3.15rem); line-height: 1.08; letter-spacing: -.035em;">Your reports on iPhone and iPad.</h2>
+      <p>Share your Mac workspace through iCloud Drive. See downloads, proceeds and pending releases side by side on iPad, or check a widget on your iPhone.</p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Widgets, small to large.</b> This week against last week, for your Home Screen and Lock Screen.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Release notifications.</b> Get an alert on your iPhone when Fleet detects a change in App Review status.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Keys stay on the Mac.</b> Shared files carry reports, never credentials.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Your last dashboard stays put</b> when a file or report is briefly unavailable.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Another Mac</b> can open the same shared workspace, read-only.</span></li>
+      </ul>
+    </div>
+    <div class="phones device-pair reveal" role="group" aria-label="Fleet on iPad and iPhone with sample data">
+      <div class="tablet">
+        <a class="shot-link" href="shots/ipad-overview-20261230.webp" data-preview="Portfolio overview on iPad" aria-label="Enlarge the sample portfolio on iPad">
+          <img src="shots/ipad-overview-small-20261230.webp" srcset="shots/ipad-overview-small-20261230.webp 768w, shots/ipad-overview-20261230.webp 1596w" sizes="(max-width: 620px) 62vw, 384px" width="768" height="1024" alt="Fleet on iPad in Light Mode. The sample workspace shows 70 first-time downloads, estimated proceeds of $9.80 and an approved version awaiting release." loading="lazy">
+        </a>
+      </div>
+      <div class="phone">
+        <div class="phone-screen">
+          <a class="shot-link" href="shots/phone-overview-20261230.webp" data-preview="Portfolio overview on iPhone" aria-label="Enlarge screenshot of the iPhone portfolio overview"><img src="shots/phone-overview-20261230.webp" width="860" height="1864" alt="Sample portfolio on iPhone with 280 first-time downloads, five active trials and two live apps." loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container devices flip">
+    <div class="feature-copy reveal">
+      <span class="eyebrow">iPhone preview · Sample reports</span>
+      <h3>See what changed on a given day.</h3>
+      <p>Tap a bar and open the day’s details. Of the 11 first-time downloads in this example, seven were for Orbit Notes and four were for Trail Journal.</p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Spot a trend.</b> Add a 7-day average to longer charts. Fleet remembers your choice.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Explore a day.</b> Fleet Pro breaks down each app&rsquo;s downloads by device type.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Follow Apple Ads.</b> See impressions, taps, installs and cost per new download with Fleet Pro.</span></li>
+      </ul>
+    </div>
+    <div class="phones reveal" role="group" aria-label="Fleet for iPhone reports, demo workspace">
+      <div class="phone">
+        <div class="phone-screen">
+          <a class="shot-link" href="shots/phone-day-20261230.webp" data-preview="Downloads by device" aria-label="Enlarge screenshot of Downloads by device"><img src="shots/phone-day-20261230.webp" width="860" height="1864" alt="Sample daily report for November 10. Orbit Notes had five first-time downloads on iPhone and two on iPad. Trail Journal had four downloads." loading="lazy"></a>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="phone-screen">
+          <a class="shot-link" href="shots/phone-campaigns-20261230.webp" data-preview="Apple Ads results" aria-label="Enlarge screenshot of Apple Ads results"><img src="shots/phone-campaigns-20261230.webp" width="860" height="1864" alt="Sample Apple Ads campaigns in Dark Mode. Each campaign had 16 new downloads in seven days. Trail discovery cost $0.74 per new download and Orbit search cost $0.56." loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container"><p class="devices-caption">Choose System, Light or Dark in <a href="/fleet/support.html#appearance">Settings → Appearance</a>.</p></div>
+</section>
+
+<section class="section" aria-labelledby="details-title" style="padding-top: 0">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The details</span>
+      <h2 id="details-title">Know what each number means.</h2>
+      <p>Compare campaign results with app downloads, check what’s estimated and see when your reports refresh.</p>
+    </div>
+    <div class="bento reveal">
+      <div class="tile wide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>
+        <h3>Apple Ads, side by side</h3>
+        <p>Compare spending, taps and installs across campaigns. When Apple reports both spend and new downloads, Fleet shows the cost per new download. For Apple Ads, authorize your ad account with Apple or use an Apple Ads API key. Fleet can read campaign results. It can’t change your bids, budgets or campaigns.</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.6-1-1.6-1.5-2.8-1.5-1.6 0-2.8.8-2.8 2.1 0 3.1 5.8 1.6 5.8 4.6 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.6-3-1.6M12 6v1.7M12 16.6v1.6"/></svg>
+        <h3>What you earn</h3>
+        <p>“Proceeds” shows what you earn after Apple’s commission and applicable taxes. Fleet marks estimates so you can tell which figures may change.</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h3M8 17h6"/></svg>
+        <h3>Custom date ranges</h3>
+        <p>Pick a launch week or the dates of an ad campaign to see how many downloads each app received.</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <h3>Light and dark</h3>
+        <p>Match your system appearance or choose Light or Dark in Settings.</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.4 6.4M3 12a9 9 0 0 1 15.4-6.4M18 2v4h-4M6 22v-4h4"/></svg>
+        <h3>Keeps itself current</h3>
+        <p>Leave Fleet open on an awake Mac. It checks release status every 30 minutes and can notify you when a new Sales report arrives.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how" aria-labelledby="how-title" style="padding-top: 0">
+  <div class="container split">
+    <div class="split-copy reveal">
+      <span class="eyebrow">How it works</span>
+      <h2 id="how-title">Connect your own team.</h2>
+      <p>Choose <strong>Explore demo</strong> to try Fleet without a key. For live reports, use your team’s App Store Connect API key. There’s no separate Fleet login.</p>
+      <ol class="steps" role="list">
+        <li class="step">
+          <h3>Open your team’s keys</h3>
+          <p>Open <a href="https://appstoreconnect.apple.com/access/integrations/api">Team Keys in App Store Connect</a>. An Account Holder or Admin can create a team key. Save its <code>.p8</code> file securely. Apple allows one download.</p>
+        </li>
+        <li class="step">
+          <h3>Choose your key on this Mac</h3>
+          <p>Paste the Issuer ID and choose the file. Fleet fills in the Key ID from Apple’s original filename. Check it, then choose <strong>Connect account</strong>. Fleet checks access with Apple before it saves the key in Keychain.</p>
+        </li>
+        <li class="step">
+          <h3>Check your reports</h3>
+          <p>If your team hasn’t enabled analytics yet, use an Admin key and choose <strong>Workspace Settings → Analytics reports → Enable analytics reports</strong>. Apple may take a day or two to prepare them.</p>
+        </li>
+      </ol>
+      <p class="setup-help"><a href="/fleet/support.html#get-started">Get help with keys and permissions</a></p>
+    </div>
+    <a class="shot-link setup-shot reveal" data-preview="Fleet setup on Mac" data-preview-note="First launch · Mac 1.6" aria-label="Enlarge Fleet setup on Mac" href="shots/mac-setup-20261230.webp"><img src="shots/mac-setup-20261230.webp" width="1640" height="2100" alt="Fleet welcome screen with Explore demo, Open shared workspace and the App Store Connect form. No credentials entered." loading="lazy"></a>
+  </div>
+</section>
+
+<section class="section privacy" id="privacy" aria-labelledby="privacy-title">
+  <div class="container split">
+    <div class="split-copy reveal">
+      <span class="eyebrow">Privacy</span>
+      <h2 id="privacy-title">Your keys stay on your Mac.</h2>
+      <p>Your Mac reads App Store Connect reports directly from Apple. That connection doesn&rsquo;t upload your portfolio or your private key to a Fleet-operated service. Sharing a workspace uses the file provider you choose. If you connect Apple Ads by signing in with your Apple Account, Fleet&rsquo;s reporting service keeps encrypted Apple authorization tokens to request your campaign reports.</p>
+      <a class="btn btn-ghost" href="/fleet/privacy.html">Read the Fleet privacy guide</a>
+    </div>
+    <div class="vault reveal">
+      <div class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <h3>Kept in your Keychain</h3>
+        <p>Fleet stores its working copy of your App Store Connect key in your Mac&rsquo;s Keychain and uses it to sign short-lived tokens for Apple.</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <h3>Directly to Apple</h3>
+        <p>Your Mac requests App Store Connect reports from Apple itself, and so does a manual Apple Ads key. The Apple Account sign-in goes through Fleet&rsquo;s reporting service, which passes reports to your Mac without saving them in its own storage.</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5l1.8-1.8a3.5 3.5 0 0 1 5 5l-1.8 1.8"/><path d="M9.5 17.5l-1.8 1.8a3.5 3.5 0 0 1-5-5l1.8-1.8"/><path d="M8 3v3M3 8h3M16 21v-3M21 16h-3"/></svg>
+        <h3>Disconnect any time</h3>
+        <p>Disconnecting removes the account&rsquo;s keys from your Keychain and stops automatic refresh. For an Apple Ads sign-in, Fleet also asks its service to delete the stored authorization. Your saved reports stay on the Mac. To cut access at the source, revoke the key in App Store Connect.</p>
+      </div>
+      <div class="tile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+        <h3>Plain files you control</h3>
+        <p>A shared workspace is a readable JSON snapshot without credentials. Fleet doesn&rsquo;t password-protect it, so keep it in a private folder.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-title">Questions, answered.</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary>Is Fleet free?</summary>
+        <div class="answer"><p>Fleet for Mac is free, with no subscription or in-app purchase.</p><p>The planned iPhone and iPad app will keep basic reports free. An optional Fleet Pro subscription will add custom date ranges, Apple Ads campaign reports, results for individual campaign links and downloads by device type.</p></div>
+      </details>
+      <details>
+        <summary>What do I need?</summary>
+        <div class="answer"><p>You need an Apple silicon Mac running macOS 14 or later. The demo works right away. To see your own reports, connect a team API key from App Store Connect.</p><p>The planned iPhone and iPad app requires iOS or iPadOS 17 or later and reads a workspace shared from that Mac.</p></div>
+      </details>
+      <details>
+        <summary>Which API key permissions does Fleet need?</summary>
+        <div class="answer"><p>Fleet uses a team key, its issuer ID and key ID, and the matching private <code>.p8</code> file. Team keys cover all apps in that App Store Connect account. Existing analytics reports can be read with <strong>Admin</strong>, <strong>Sales and Reports</strong> or <strong>Finance</strong> access. Turning on ongoing analytics reports needs an <strong>Admin</strong> key.</p><p>Fleet checks access to your app list before saving a connection. That check doesn&rsquo;t confirm that every report is available.</p></div>
+      </details>
+      <details>
+        <summary>Does Fleet change anything in my account?</summary>
+        <div class="answer"><p>Normal refreshes only read. Choosing <strong>Enable analytics reports</strong> asks Apple to create ongoing analytics report requests. Fleet never publishes or edits an app, and with Apple Ads it only reads campaign performance.</p></div>
+      </details>
+      <details>
+        <summary>Why are some figures marked as estimates?</summary>
+        <div class="answer"><p>Analytics downloads and USD proceeds come from Apple&rsquo;s analytics reports, which Apple provides as estimates. Fleet keeps that label, draws recent days paler while they&rsquo;re provisional, and keeps an unavailable figure distinct from a measured zero. Reporting periods and Apple&rsquo;s processing can explain differences from other App Store Connect views.</p></div>
+      </details>
+      <details>
+        <summary>How fresh is the data?</summary>
+        <div class="answer"><p>Your app list can load as soon as you connect. Apple usually prepares the first ongoing analytics reports within 1–2 days of enabling them. Fleet checks for updates while the app is open and your Mac is awake and online. You can also sync manually. The report date shows which day Apple’s figures cover, even if you just synced.</p></div>
+      </details>
+      <details>
+        <summary>Can I try Fleet before connecting my account?</summary>
+        <div class="answer"><p>Yes. Choose <strong>Explore demo</strong> on the welcome screen. The sample apps and reports are fictional. When you’re ready, open <strong>Workspace Settings → Connect your own account</strong>.</p></div>
+      </details>
+      <details>
+        <summary>When is Fleet for iPhone and iPad available?</summary>
+        <div class="answer"><p>Fleet for iPhone and iPad is still in development. These screenshots show version 1.6 with sample data. The mobile app opens a <code>.fleetworkspace</code> file that Fleet for Mac shares through iCloud Drive or another Files provider, and your keys stay on the Mac. Its built-in demo, with clearly labeled sample data, needs no Mac.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="download" aria-labelledby="download-title" style="padding-top: 0">
+  <div class="container">
+    <div class="download reveal">
+      <img class="download-icon" src="app-icon.png?v=20261203a" width="512" height="512" alt="Fleet app icon">
+      <h2 id="download-title">Know where every app stands.</h2>
+      <p>Start with the demo or connect your own team. No Fleet account or subscription is required on Mac.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://hypersage.ai/fleet/downloads/Fleet-1.6-27-arm64.zip" download="Fleet-1.6-27-arm64.zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>
+          Download Fleet 1.6 for Mac
+        </a>
+        <a class="btn btn-ghost" href="mailto:support@hypersage.ai?subject=Fleet">Email support</a>
+      </div>
+      <p class="download-notice">By downloading Fleet for Mac, you agree to its <a href="/fleet/terms.html#license">Mac license terms</a>. Read the <a href="/fleet/privacy.html">privacy guide</a> for how it handles your data.</p>
+      <ul class="specs" aria-label="Download details">
+        <li>Version 1.6 (27)</li>
+        <li>Apple silicon</li>
+        <li>macOS 14 or later</li>
+        <li>ZIP · 27.3 MB</li>
+        <li>Free</li>
+      </ul>
+      <ol class="install">
+        <li><b>1. Unzip</b>Open the downloaded ZIP file in Finder to extract Fleet.</li>
+        <li><b>2. Move to Applications</b>Drag Fleet into your Applications folder.</li>
+        <li><b>3. Open and connect</b>Choose Explore demo or <a href="#how">connect your team</a>.</li>
+      </ol>
+      <p class="download-notice">Fleet 1.6 adds campaign links, update and redownload charts, and filters for release activity and reviews. <a href="/fleet/support.html#download">Installation and upgrade help</a></p>
+      <p class="checksum">SHA-256 of Fleet-1.6-27-arm64.zip: <code>04955e3c280caf32fa158c9fda6c8ffb8f2aa726526d17094d888bf972423f26</code></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="./"><img src="app-icon-180.png?v=20261203a" alt="" width="30" height="30">Fleet</a>
+        <p>App analytics and release tracking for developers. Made by HyperSage AI Labs, an independent studio.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3>Fleet</h3>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#reporting-preview">Campaign links</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#download">Download for Mac</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Help</h3>
+          <ul>
+            <li><a href="/fleet/support.html">Support</a></li>
+            <li><a href="/fleet/privacy.html">Privacy</a></li>
+            <li><a href="/fleet/terms.html">Terms</a></li>
+            <li><a href="mailto:support@hypersage.ai?subject=Fleet">support@hypersage.ai</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>HyperSage AI Labs</h3>
+          <ul>
+            <li><a href="https://hypersage.ai/">Studio home</a></li>
+            <li><a href="https://hypersage.ai/#products">All apps</a></li>
+            <li><a href="https://hypersage.ai/press.html">Press</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 HyperSage AI Labs LLC. All rights reserved.</p>
+      <p>Apple, App Store, App Store Connect, Mac, iPhone, iPad and iCloud are trademarks of Apple Inc. Fleet is an independent app and is not affiliated with or endorsed by Apple.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var items = document.querySelectorAll('.reveal');
+    try {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      // Hide only after the observer exists; incomplete loads stay readable.
+      setTimeout(function () { root.classList.remove('js-reveal'); io.disconnect(); }, 4000);
+      root.classList.add('js-reveal');
+      items.forEach(function (el) { io.observe(el); });
+    } catch (e) { root.classList.remove('js-reveal'); }
+  })();
+  (function () {
+    var menu = document.querySelector('.menu');
+    if (!menu) return;
+    var summary = menu.querySelector('summary');
+    function closeMenu(restoreFocus) {
+      menu.removeAttribute('open');
+      if (restoreFocus) summary.focus();
+    }
+    menu.addEventListener('click', function (event) {
+      var link = event.target.closest('.menu-panel a');
+      if (!link) return;
+      closeMenu(false);
+      if (link.hash && link.pathname === location.pathname) {
+        var target = document.getElementById(link.hash.slice(1));
+        if (target) { target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); }
+      }
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menu.open) { event.preventDefault(); closeMenu(true); }
+    });
+    document.addEventListener('pointerdown', function (event) {
+      if (menu.open && !menu.contains(event.target)) closeMenu(menu.contains(document.activeElement));
+    });
+    menu.addEventListener('focusout', function (event) {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget)) closeMenu(false);
+    });
+  })();
+</script>
+
+<script defer src="/assets/preview.js?v=20261230map"></script>
+</body>
+</html>

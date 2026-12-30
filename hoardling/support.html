@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support — Hoardling</title>
+<meta name="description" content="How to get help with Hoardling on iPhone and on the web.">
+<link rel="canonical" href="https://hypersage.ai/hoardling/support.html">
+<meta property="og:title" content="Support — Hoardling">
+<meta property="og:description" content="How to get help with Hoardling on iPhone and on the web.">
+<meta property="og:url" content="https://hypersage.ai/hoardling/support.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213b">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#17100e">
+<link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=5b3b8533c6">
+<link rel="apple-touch-icon" href="app-icon-180.png?v=5b3b8533c6">
+<link rel="stylesheet" href="legal.css?v=b87236755a">
+  <link rel="stylesheet" href="/assets/reading.css?v=20261212a">
+</head>
+<body>
+  <a class="reading-skip" href="#main">Skip to content</a>
+<header class="site"><span class="mark"></span><a class="brand" href="./">Hoardling</a><a class="play" id="back-to-game" href="play/?v=d639f8d39b" hidden><span aria-hidden="true">←</span> Back to the game</a></header>
+<script>
+/* Offered only on a trip that started in the game, and never as a second copy of it. An in-app browser opens
+   this page with no referrer; a home-screen copy opens it in a window of its own (or hands it to the browser).
+   So: in a normal tab it goes back; in a window the game opened it closes that window; a later page of
+   the same trip links to play/; with no way back to the running game it is not offered at all. */
+(function () { try {
+  var a = document.getElementById('back-to-game'), key = 'hoardling.back', mode = null;
+  if (document.referrer.indexOf(location.origin + '/hoardling/play/') === 0) {
+    mode = history.length > 1 ? 'back' : (window.opener && !window.opener.closed ? 'close' : '');
+    try { sessionStorage.setItem(key, mode); } catch (e) {}
+  } else if (document.referrer.indexOf(location.origin + '/hoardling/') === 0) {
+    try { mode = sessionStorage.getItem(key); } catch (e) {}
+    if (mode === 'back') mode = 'link';
+  }
+  if (!mode) return;
+  a.hidden = false;
+  a.addEventListener('click', function (e) {
+    if (mode === 'back') { e.preventDefault(); history.back(); }
+    else if (mode === 'close') { e.preventDefault(); window.close(); }
+  });
+} catch (e) {} })();
+</script>
+<main class="wrap" id="main" tabindex="-1">
+<h1>Support</h1>
+<p class="lede">A real person reads this mailbox.
+<a href="mailto:support@hypersage.ai">support@hypersage.ai</a></p>
+
+<div class="card">
+<p style="margin:0">When you write in, include the device, the version you play (iPhone app or
+browser) and the keep, trial or wave you reached. If you attach a screenshot, please hide
+personal details and any active room code.</p>
+</div>
+
+<h2>Common questions</h2>
+
+<h3>Does the iPhone app need an internet connection?</h3>
+<p>Live matches and Game Center need a connection. You can play the campaign, Trials, Daily Siege,
+AI Duel, Pass &amp; play and score challenges without one. The Privacy and Terms
+links open web pages in a Safari view and require an internet connection. Your best wave
+is saved on your phone. The optional online leaderboard is only available in the browser game.</p>
+
+<h3 id="friends">How do we play together?</h3>
+<p>Choose <em>Friends</em> on the title screen in the <a href="play/?v=d639f8d39b">browser game</a>
+or the iPhone app. If you don’t see it, reload the page or check for an app update.</p>
+<ul>
+  <li><strong>Take turns.</strong> Choose <em>Pass &amp; play</em>, then <em>Start player 1</em>.
+  After the first turn, hand over the device for <em>Start player 2</em>. The first score
+  stays hidden. If you choose <em>Play later</em>, open <em>Pass &amp; play</em> again to
+  continue. To start a different match, choose <em>Discard match</em>, then
+  <em>Discard result</em>. If storage is unavailable, finish both turns before closing the app or browser tab.</li>
+  <li><strong>Send a score.</strong> Choose <em>Score challenge</em>, <em>Play a new
+  challenge</em> and <em>Start challenge</em>. Finish the run and choose <em>Share my
+  score code</em>. Your friend opens <em>Score challenge</em>, taps <em>Enter score code</em>,
+  enters the full <code>HK1-</code> code and taps <em>View challenge</em>, then
+  <em>Try to beat it</em>. Find your latest saved result under <em>My last score code</em>.</li>
+  <li><strong>Play live.</strong> Both choose <em>Live match</em>. One player taps
+  <em>Create a room</em> and uses <em>Share room code</em> to send the six characters
+  privately. The other taps <em>Join a room</em> and enters the code or pastes the full invitation
+  sent from the iPhone app. Check the six characters, then tap <em>Join room</em>.
+  Both tap <em>I’m ready</em>.</li>
+</ul>
+<p>In a browser, Share opens a menu or copies the code. If neither happens,
+select the code and copy it yourself. Send room codes privately.</p>
+
+<h3>Do I need Game Center?</h3>
+<p>Room codes work without Game Center in the browser and the iPhone app.
+For Game Center on iPhone, both players need to be signed in to Game Center
+with separate accounts. Check that multiplayer is allowed in each account’s settings.</p>
+<p>To invite someone, open <em>Friends</em> and choose <em>Live match</em>, then
+<em>Invite or find a player</em>. Select your friend in Apple’s screen.
+To send a friend request first, choose <em>Add a friend</em> in <em>Live match</em>.</p>
+<p>To join, open the invitation from Apple. In Hoardling, tap <em>Friends</em>,
+<em>Live match</em>, then <em>Accept invitation</em>. If you were looking for
+another match, close the old search first. Once you both join, tap <em>I’m ready</em>
+on each device. You each defend your own keep against the same eight waves.</p>
+<p>Invitations expire after one minute in Hoardling. If one expires, ask your friend
+to send another or use a room code. If a friend request is unavailable, check
+communication restrictions in your Game Center settings.</p>
+<p>To receive invitations, Hoardling checks for a Game Center session when it opens.
+You can still play offline without signing in.</p>
+
+<h3>My code didn’t work, or we got disconnected.</h3>
+<p>Live room codes have six characters and exclude I, O, 0 and 1. The other player must
+join within five minutes while the host keeps the room open. Only one guest can join.
+If the room is closed, full or expired, create a new one. A code beginning with
+<code>HK1-</code> goes under <em>Enter score code</em>.</p>
+<p>Room matches have a 30-minute limit after both players join. Stay in the game until
+both results arrive. If the connection drops during play, keep the game open to finish
+for a score code. If you finish first and need to go, choose <em>Leave match</em>, then
+<em>Leave with score code</em>. This ends live play for both players without awarding
+a win. Compare score codes instead, or start a new match to play live again.</p>
+
+<h3>How is a friend match decided?</h3>
+<p>Both players face the same eight waves. Most waves cleared wins. Ties go to the player
+with more treasure, then more enemies defeated, then more build gold left. If all four match,
+it’s a draw. Finishing first gives no advantage. Friend matches leave campaign progress alone.</p>
+
+<h3>Where can I build?</h3>
+<p>Tap a machine, then clear ground inside the dashed border. You can build below the road
+if there’s room. Drag a machine from the bar to see its range and price. Round pads save
+20%. If a Pry-Hand jams a machine, the jam clears on its own. When <em>Send Wick</em>
+appears, tap it to put Wick aboard and speed up the repair.</p>
+
+<h3>How do I return to a saved wave?</h3>
+<p>Tap the keep marked <em>Resume</em> on the title screen, then choose <em>Resume wave</em>.
+The workshop returns to the start of the saved wave. Changes you made after that point
+are lost. Campaign and Trial runs share one checkpoint. Starting the first wave of
+another run in either mode replaces it. If Pause warns that a wave didn’t save, check
+available storage.</p>
+<p>If you see <em>Progress not saved</em> after a run, check storage and tap
+<em>Retry save</em> before closing the game. If the game says it couldn’t load your profile,
+you won’t see a retry button. Reopen the game to try loading the profile again.</p>
+
+<h3>Why does the game say my progress changed elsewhere?</h3>
+<p>Another tab saved a newer version of your game. Keep playing in that tab, or choose
+<em>Reload game</em> to load its save here. Reloading discards unsaved changes in this tab.
+Use one tab at a time for the same workshop.</p>
+<p>If a Forge change can’t be saved, you keep your stars and existing upgrades.
+If sound changes are temporary, they last until you close or reload the game.
+Check available storage, then try the change again.</p>
+
+<h3>I lost my progress.</h3>
+<p>Check that you opened the same app or browser on the same device. The iPhone app and each
+browser keep separate saves. Deleting the app or clearing site data removes that local save.
+We have no backup to restore, and the optional browser leaderboard cannot restore a game.</p>
+
+<h3>Does anything cost extra?</h3>
+<p>Play free in your browser. The <a href="./#iphone">iPhone edition</a> is shown as a preview. There are no
+ads, subscriptions or in-app purchases. Earn Hoard Marks by playing and spend them on
+looks in <em>Cavern Shop</em>. You can’t buy marks or looks with money.</p>
+
+<h3>Where is the Daily Siege leaderboard?</h3>
+<p>On iPhone, the app tracks your best wave locally. The browser version also offers an optional
+public leaderboard. If you choose to post, the game generates a name like <code>WICK-1234</code>
+when it connects to the board.</p>
+
+<h3>How do I start or stop posting scores in a browser?</h3>
+<p>Before your first Daily Siege, choose <em>Post my waves</em> or <em>Don't post</em>.
+To change your choice, finish a Daily Siege. On the results screen, tap the posting status to
+stop or join. Joining takes effect for your next run. Stopping discards pending scores. Scores
+already posted can remain public. Campaign, Trial and AI Duel scores stay on your device.
+Friend matches never post to the leaderboard.</p>
+
+<h3>Why is my browser score missing?</h3>
+<p>The results screen shows a limited number of leaders, and the board keeps your best score.
+You need posting turned on, a connection when the first wave starts so the server can time your
+run, and at least one completed wave. If a score is waiting to send, reconnect and tap
+<em>Retry score</em> on the results screen. A run started without a server token cannot be
+posted later.</p>
+
+<h3>What's the difference between Hoardling and Hoardling 3D?</h3>
+<p>They're the same defend-the-hoard game. <a href="https://hypersage.ai/hoardling3d/">Hoardling
+3D</a> is a separate, experimental build with a real-time 3D renderer instead of the painted 2D
+one. It forked from an earlier
+version of the game, so it has three campaign keeps instead of four and no Duels or Cavern Shop.
+It has no leaderboard. Your campaign progress in each is kept separate.</p>
+
+<h3>How do I delete my data?</h3>
+<p>Deleting the iPhone app removes its local save. Clearing site data removes that browser’s
+save and leaderboard session. Each removes the pending Pass &amp; play turn and last saved
+score code for that copy of the game. Neither removes shared codes, an online account or posted scores.
+If you have a browser leaderboard data request, contact
+<a href="mailto:support@hypersage.ai">support@hypersage.ai</a> before clearing site data if
+possible. See <a href="privacy.html">Privacy</a> for the details.</p>
+
+<h3>The game feels slow, laggy, or won't load.</h3>
+<p>On iPhone, closing the app from the app switcher and opening it again usually helps. In a
+browser, closing other heavy tabs usually helps, and a fresh page load can clear a stuck asset
+download. If it keeps happening, tell us your device (and browser) and we'll dig in.</p>
+
+<h2>Report a bug</h2>
+<p>Tell us what happened, what you expected instead, and (if you can) which map, wave, or menu you
+were in at <a href="mailto:support@hypersage.ai">support@hypersage.ai</a>.</p>
+</main>
+<footer class="site">
+  <span>© 2026 HyperSage AI Labs LLC</span>
+  <a href="./">Hoardling</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="terms.html">Terms</a>
+  <a href="support.html">Support</a>
+  <a href="https://hypersage.ai/">HyperSage</a>
+</footer>
+</body>
+</html>

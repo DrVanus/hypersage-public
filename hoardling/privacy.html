@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy — Hoardling</title>
+<meta name="description" content="What Hoardling stores on your iPhone or in your browser, what leaves your device, and what we never collect.">
+<link rel="canonical" href="https://hypersage.ai/hoardling/privacy.html">
+<meta property="og:title" content="Privacy — Hoardling">
+<meta property="og:description" content="What Hoardling stores on your iPhone or in your browser, what leaves your device, and what we never collect.">
+<meta property="og:url" content="https://hypersage.ai/hoardling/privacy.html">
+<meta property="og:type" content="article">
+
+<meta property="og:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213b">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#17100e">
+<link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png?v=5b3b8533c6">
+<link rel="apple-touch-icon" href="app-icon-180.png?v=5b3b8533c6">
+<link rel="stylesheet" href="legal.css?v=b87236755a">
+  <link rel="stylesheet" href="/assets/reading.css?v=20261212a">
+</head>
+<body>
+  <a class="reading-skip" href="#main">Skip to content</a>
+<header class="site"><span class="mark"></span><a class="brand" href="./">Hoardling</a><a class="play" id="back-to-game" href="play/?v=d639f8d39b" hidden><span aria-hidden="true">←</span> Back to the game</a></header>
+<script>
+/* Offered only on a trip that started in the game, and never as a second copy of it. An in-app browser opens
+   this page with no referrer; a home-screen copy opens it in a window of its own (or hands it to the browser).
+   So: in a normal tab it goes back; in a window the game opened it closes that window; a later page of
+   the same trip links to play/; with no way back to the running game it is not offered at all. */
+(function () { try {
+  var a = document.getElementById('back-to-game'), key = 'hoardling.back', mode = null;
+  if (document.referrer.indexOf(location.origin + '/hoardling/play/') === 0) {
+    mode = history.length > 1 ? 'back' : (window.opener && !window.opener.closed ? 'close' : '');
+    try { sessionStorage.setItem(key, mode); } catch (e) {}
+  } else if (document.referrer.indexOf(location.origin + '/hoardling/') === 0) {
+    try { mode = sessionStorage.getItem(key); } catch (e) {}
+    if (mode === 'back') mode = 'link';
+  }
+  if (!mode) return;
+  a.hidden = false;
+  a.addEventListener('click', function (e) {
+    if (mode === 'back') { e.preventDefault(); history.back(); }
+    else if (mode === 'close') { e.preventDefault(); window.close(); }
+  });
+} catch (e) {} })();
+</script>
+<main class="wrap" id="main" tabindex="-1">
+<h1>Privacy</h1>
+<p class="updated">Last updated 22 December 2026</p>
+
+<div class="card">
+<h2 style="margin-top:0">The short version</h2>
+<p>Hoardling works on iPhone and in a browser at hypersage.ai. You can play either version
+without an account. Both save your progress on your device. We use no advertising, analytics
+or third-party tracking tools in the game.</p>
+<p><strong>On iPhone, solo modes including Daily Siege need no internet connection.</strong> Live matches
+are optional and share game information with the other player. The optional public
+leaderboard is available only in a browser.</p>
+</div>
+
+<h2>The iPhone app</h2>
+<p>The app includes the game on your phone. Solo play keeps your scores and campaign save
+on your device. You can play against computer rivals without going online.</p>
+<ul>
+  <li><strong>Your save.</strong> The app stores campaign stars and checkpoints, Daily Siege
+  records, Forge upgrades, trial badges, Duel wins, Hoard Marks, looks, raider encounters,
+  sound and screen-shake settings on your iPhone. Deleting the app removes its local save.
+  Device backups may include app data. We have no backup to restore.</li>
+  <li><strong>Web pages.</strong> Tapping Privacy or Terms opens a Safari view inside the app.
+  These pages need an internet connection. The section below on web requests explains what
+  our host receives.</li>
+  <li><strong>Ratings.</strong> After several wins, Hoardling may ask Apple to show its standard
+  rating prompt. The counters that control how often we ask stay on your iPhone. Apple decides
+  whether the prompt appears and handles your rating.</li>
+  <li><strong>Apple reports.</strong> If you choose to share diagnostics and usage data with
+  developers, Apple may share statistics and crash reports with us. You can review your choice in
+  <a href="https://support.apple.com/en-us/108971" rel="noopener">Analytics &amp; Improvements</a>
+  under Privacy &amp; Security in Settings.</li>
+</ul>
+
+<h2>Playing with friends on the web and iPhone</h2>
+<p>Choose <em>Friends</em> in either version to play live, exchange scores or take turns.
+Hoardling has no in-game chat and keeps no friends list.</p>
+<ul>
+  <li><strong>Pass &amp; play.</strong> Two people can take turns on one device. The game keeps
+  the first result in the app or browser for the second turn. Finishing the second turn clears the pending
+  match. To clear it yourself, choose <em>Discard match</em>, then <em>Discard result</em>.
+  If storage is unavailable, closing the app or tab can lose the pending turn.</li>
+  <li><strong>Score codes.</strong> A code starting with <code>HK1-</code> contains the number
+  that recreates the match and your result. Anyone with it can see your score, play the same
+  waves and send back their own code. The game creates and reads score codes on your device.
+  When storage is available, the app or browser keeps your latest score code.
+  This includes your result when you finish a live match, even if your opponent has
+  not finished yet.</li>
+  <li><strong>Sharing.</strong> When you choose to share a room or score code, the iPhone app
+  opens the share sheet. Depending on your browser, the game opens a share menu, copies the
+  code to your clipboard or lets you copy it yourself. The service you choose handles delivery.
+  Deleting the app or clearing browser data cannot erase copies you sent.</li>
+</ul>
+<h3>Live matches</h3>
+<p>Both players exchange ready signals, a number that generates the same waves, progress
+and results. Your opponent can see waves cleared and treasure remaining. Final scores also
+include enemies defeated and unspent build gold. Live matches require an internet connection.</p>
+<p><strong>Room codes.</strong> When you create or join a room in the browser or app, our relay on
+<a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a> uses a
+six-character code in the connection address to pair the players. The relay passes the
+match messages between them. Anyone with the code can take the open spot. There is no
+sign-in. Cloudflare processes connection details such as IP addresses to carry the
+traffic and protect the service.</p>
+<p>The room waits up to five minutes for a second player. Once joined, the connection can
+last up to 30 minutes. The relay tracks room status, expiry, the two connections, message
+rates and whether each player finished. When a room closes, the relay schedules removal
+of its closed-room marker after one minute. The relay keeps no score archive or match
+history. Cloudflare handles its own service records under its privacy policy.</p>
+<p><strong>Game Center (iPhone app only).</strong> Apple handles friend requests, invitations and matchmaking.
+At launch, Hoardling checks whether you’re signed in to Game Center. If you’re
+signed in and multiplayer is allowed, the game listens for invitations. Apple may
+show your Game Center profile when it connects. Hoardling only presents a sign-in
+screen when you choose a Game Center option.</p>
+<p>Opening an invitation gives you the option to accept it in the game. You can
+play solo or join a room by code without signing in to Game Center.</p>
+<p>Players exchange match messages through Game Center using temporary match identifiers.
+Hoardling does not request your Game Center friends list. The game uses no player
+names for scoring. Game Center matches bypass our room relay. Apple may process
+game activity and show your profile to other players.
+See Apple’s <a href="https://www.apple.com/legal/privacy/data/en/game-center/" rel="noopener">Game Center &amp; Privacy</a>
+for details and controls.</p>
+
+<h2>Playing in a browser</h2>
+<p>The browser game keeps its own save in local storage. It includes your campaign progress,
+checkpoint, Daily Siege records, unlocks, equipment, raider encounters and preferences.
+A pending Pass &amp; play turn and your last score code are also stored in that browser.
+Clearing site data erases this save. Switching browsers or devices can give you a different
+save. Neither the website nor a leaderboard account can restore your game.</p>
+<p><strong>Hoardling 3D</strong> is a separate experimental browser version. It has its own
+campaign save and no active leaderboard. On hypersage.ai, both games can share the sound setting
+in the same browser. A session left by the former 3D leaderboard can be reused by the 2D game
+only after you agree to post scores.</p>
+
+<h2>The optional browser leaderboard</h2>
+<p><strong>Posting is off until you choose <em>Post my waves</em>.</strong> The browser asks
+before your first Daily Siege. Choose <em>Don't post</em> to keep your Daily scores private, or tap outside
+the question to return to the title without answering. The browser remembers your choice.
+Campaign, Trial and AI Duel scores stay on your device. Friend matches never post to the leaderboard.</p>
+<p>If you agree, the game contacts Supabase, our leaderboard provider, when you call the first
+wave. If you join from the results screen, it can contact Supabase immediately to load the board.
+Posting then starts with your next run. If you played before 13 September 2026, the game asks
+for permission under the current system unless you had already opted out.</p>
+<ul>
+  <li><strong>Account.</strong> Supabase creates or resumes an anonymous account without an email
+  address or password. The browser stores your account ID, session tokens and generated name,
+  such as <code>WICK-1234</code>. Session tokens allow the game to resume your account.</li>
+  <li><strong>Scores.</strong> The server issues a token at the start of an eligible run to
+  check its timing. The game sends the token, board name, generated name and number of waves
+  you survived with your authenticated request. The service associates the best score and
+  update time with the account ID and board. The public all-time leaderboard displays generated
+  names and best scores. Other players can see these even after you stop posting.</li>
+  <li><strong>Pending runs.</strong> A run that never obtained a token cannot be posted. If a
+  submission fails, the game can hold up to ten pending runs in local storage, including their
+  tokens, wave and kill counts, challenge seeds, times and retry counts. The game can retry
+  when the connection returns or you tap <em>Retry score</em>. It drops rejected scores and
+  stops retrying a submission after seven failed attempts or a failed attempt more than an hour
+  after the run ended.</li>
+</ul>
+
+<h2>Stopping posts and removing data</h2>
+<p>On the browser Daily Siege results screen, use <em>Tap to stop</em> to stop posting and
+discard queued scores. Use <em>Tap to join the ladder</em> to reconsider. Turning posting off
+leaves the local session in place. Clearing your site data removes the session and your local
+save, and you may lose access to the account.</p>
+<p>Neither action deletes the account or previously posted scores from the service.
+There is currently no account deletion control in the browser game. For requests about your
+account or score, email <a href="mailto:support@hypersage.ai">support@hypersage.ai</a>
+before clearing your site data if possible. A generated name alone may be insufficient to verify
+ownership. Never send us your session tokens.</p>
+
+<h2>Who sees web requests</h2>
+<p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" rel="noopener">GitHub Pages</a>
+hosts the browser game and these pages, including when you open them from the iPhone app.
+GitHub receives normal web request details and logs IP addresses for security.
+These pages and the game set no cookies. If you enable the browser leaderboard,
+<a href="https://supabase.com/privacy" rel="noopener">Supabase</a> also receives request
+details such as your IP address and browser information. These details can appear in service logs.</p>
+<p>If you contact support, we receive your email address and the information you choose to
+include so we can respond. Hide personal details and active room codes in screenshots.</p>
+
+<h2>Device access</h2>
+<p>Hoardling does not request access to your camera, microphone, photos, contacts or location.
+It uses no advertising identifiers and does not track you across apps or websites.</p>
+
+<h2>Purchases and ads</h2>
+<p>The browser game is free. The iPhone edition is shown as a preview. If it goes on sale, Apple will handle the purchase.
+Hoardling has no ads, subscriptions or in-app purchases. You earn Hoard Marks by playing.
+You can’t buy marks or cosmetic items with money. If that ever changes, this page and
+the game’s own screens will be updated on the same day, before the change ships.</p>
+
+<h2>Children</h2>
+<p>Hoardling is a fantasy strategy game with cartoon combat, and it is not directed at children
+under 13. Neither version has in-game chat. Share room codes only with people you trust.
+Game Center handles invitations and friend requests in the iPhone app, subject to Apple’s
+account restrictions. The optional browser leaderboard displays only generated names and scores.</p>
+
+<h2>Changes</h2>
+<p>We update this page when our privacy practices change. The date above shows the latest revision.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:support@hypersage.ai">support@hypersage.ai</a></p>
+</main>
+<footer class="site">
+  <span>© 2026 HyperSage AI Labs LLC</span>
+  <a href="./">Hoardling</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="terms.html">Terms</a>
+  <a href="support.html">Support</a>
+  <a href="https://hypersage.ai/">HyperSage</a>
+</footer>
+</body>
+</html>
