@@ -22,6 +22,7 @@
     icon('M14 4h6v6m0-6L10 14M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4'), '</a>',
     button('preview-icon','Close preview','M6 6l12 12M6 18 18 6'), '</div>',
     '<div class="preview-stage" role="region" tabindex="0" aria-label="Screenshot. Use plus and minus to zoom, drag or use the arrow keys to pan. Press 0 to fit."></div>',
+    '<div class="preview-strip" role="group" aria-label="Choose a screenshot" hidden></div>',
     '<div class="preview-bar preview-foot">',
     button('preview-arrow','Previous screenshot','M15 5l-7 7 7 7'),
     '<div class="preview-tools">',
@@ -155,11 +156,33 @@
       img.src = src;
     });
   }
+  // Catalog galleries have independent thumbnails. Build the picker only
+  // on open and keep the same focus targets during swipes and keyboard use.
+  const strip = find('.preview-strip');
+  function populateStrip() {
+    strip.replaceChildren();
+    strip.hidden = !links.every(item => item.picker) || links.length < 2;
+    if (strip.hidden) return;
+    links.forEach((item, n) => {
+      const choice = document.createElement('button');
+      choice.type = 'button';
+      choice.title = item.title;
+      choice.setAttribute('aria-label', (n + 1) + ' of ' + links.length + ' · ' + item.title);
+      const mini = new Image();
+      mini.alt = '';
+      mini.src = item.thumb;
+      mini.onerror = () => { choice.textContent = String(n + 1); };
+      choice.append(mini);
+      choice.addEventListener('click', () => { if (index !== n) show(n); });
+      strip.append(choice);
+    });
+  }
   async function show(n) {
     const ticket = ++generation;
     reset();
     index = (n + links.length) % links.length;
     const item = links[index];
+    Array.from(strip.children).forEach((el, i) => el.setAttribute('aria-current', String(i === index)));
     find('a').href = item.url;
     find('.preview-label').textContent = item.title;
     find('.preview-note').textContent = item.note || '';
@@ -196,7 +219,7 @@
     const selector = link.dataset.previewFrames;
     if (selector) {
       links = [...group.querySelectorAll(selector)].map(img => ({
-        url:img.dataset.full ? new URL(img.dataset.full,document.baseURI).href : img.src, thumb:img.currentSrc || img.src, alt:img.alt,
+        url:img.dataset.full ? new URL(img.dataset.full,document.baseURI).href : img.src, thumb:img.dataset.thumb || img.currentSrc || img.src, picker:!!img.dataset.thumb, alt:img.alt,
         title:img.dataset.title || img.dataset.caption || link.dataset.preview, note:link.dataset.previewNote
       }));
     } else {
@@ -210,6 +233,7 @@
   });
   function present(link, at) {
     owner = link;
+    populateStrip();
     document.documentElement.classList.add('preview-open');
     dialog.showModal();
     close.focus({preventScroll:true});
@@ -280,6 +304,8 @@
     ++generation;
     reset();
     stage.removeAttribute('aria-busy');
+    strip.replaceChildren();
+    strip.hidden = true;
     document.documentElement.classList.remove('preview-open');
     const target = owner.isConnected && owner.getClientRects().length ? owner : group.querySelector('a[data-preview]');
     target?.focus({preventScroll:true});

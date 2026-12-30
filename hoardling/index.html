@@ -406,6 +406,25 @@
     .screen-kind { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ember); font-weight: 700; }
     .screen-name { font-weight: 700; font-size: 1rem; color: var(--ink); }
 
+    #screens .screens { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 16px; margin-top: 30px; }
+    #screens .screen-frame { padding: 5px; border-radius: 20px; }
+    #screens .screen-frame :is(a,img) { border-radius: 15px; }
+    #screens .screen-name { font-size: .93rem; line-height: 1.35; }
+    #screens .screen-kind { font-size: .7rem; letter-spacing: .09em; margin-bottom: 5px; }
+    #screens .app-shots { grid-template-columns: repeat(6,minmax(0,1fr)); }
+    #screens .preview-heading { margin: 60px auto 8px; }
+    #screens h3 { font-size: clamp(1.3rem,3vw,1.75rem); color: var(--ink); }
+    @media (max-width: 1000px) {
+      #screens .screens {
+        display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+        scrollbar-color: var(--brass) transparent; overscroll-behavior-inline: contain;
+        margin: 19px -6px 0; padding: 10px 6px 20px; scroll-padding-inline: 6px;
+      }
+      #screens .screen-card { flex: 0 0 min(55vw,210px); scroll-snap-align: start; }
+      #screens .screen-frame { box-shadow: 0 6px 12px #0005; }
+      #screens .preview-heading { margin-top: 32px; }
+    }
+
     /* ===== THE DEAL ===== */
     .honest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
     .honest > div { display: flex; gap: 14px; align-items: flex-start; padding: 18px 22px; }
@@ -648,7 +667,7 @@
         "name": "Can I play with a friend?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Choose Friends, then Live match. Enter the six-character code or paste the full invitation from your friend’s iPhone. You can also exchange scores or take turns on one device. The iPhone app also offers Game Center. See the steps for each mode."
+          "text": "Choose Friends, then Live match. Enter the six-character code or paste the full invitation from your friend’s iPhone. You can also exchange scores or take turns on one device. The iPhone preview also offers Game Center invitations. See the steps for each mode."
         }
       },
       {
@@ -697,7 +716,7 @@
         Hoardling
       </a>
       <div class="links">
-        <a href="#iphone">iPhone</a>
+        <a href="#iphone">Friends</a>
         <a href="#play">How it plays</a>
         <a href="#machines">Machines</a>
         <a href="#raiders">Raiders</a>
@@ -711,7 +730,7 @@
         <summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></summary>
         <div class="mobile-links">
           <a href="play/?v=d639f8d39b">Play free</a>
-          <a href="#iphone">iPhone</a>
+          <a href="#iphone">Friends</a>
           <a href="#play">How it plays</a>
           <a href="#machines">Machines</a>
           <a href="#raiders">Raiders</a>
@@ -735,15 +754,15 @@
     <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="container">
       <div>
-        <span class="eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="14" r="4.2"/><path d="M12 2c1.7 2.2 2.6 4.1 2.6 5.9A2.7 2.7 0 0 1 12 10.5a2.7 2.7 0 0 1-2.6-2.6C9.4 6.1 10.3 4.2 12 2z"/></svg>Tower defense &middot; Web &amp; iPhone preview</span>
+        <span class="eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="14" r="4.2"/><path d="M12 2c1.7 2.2 2.6 4.1 2.6 5.9A2.7 2.7 0 0 1 12 10.5a2.7 2.7 0 0 1-2.6-2.6C9.4 6.1 10.3 4.2 12 2z"/></svg>Solo or with friends</span>
         <h1 id="hero-title">Guard the hoard.<br><span class="hl">Catch the thieves.</span></h1>
-        <p class="lede">Help Wick defend his sleeping mother’s gold with eight homemade machines. <strong>Stop thieves on the way out to win it back.</strong></p>
+        <p class="lede">Build a line of crossbows and traps to protect Wick’s gold. If a thief gets through, <strong>catch them on the way out to win it back.</strong></p>
         <div class="hero-cta">
           <a class="btn-primary" href="play/?v=d639f8d39b">
             <span>Play free in browser</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn-ghost" href="#iphone"><span>iPhone<span class="edition-label"> preview</span></span></a>
+          <a class="btn-ghost" href="#screens">See gameplay</a>
         </div>
         <p class="hero-note">Live match with a friend · Browser gameplay</p>
       </div>
@@ -759,13 +778,13 @@
     <section class="section-block panel" id="iphone" aria-labelledby="iphone-title">
       <div class="container iphone-layout">
         <div>
-          <div class="section-eyebrow">Friends &middot; Browser and iPhone preview</div>
+          <div class="section-eyebrow">Play with friends</div>
           <h2 id="iphone-title">Two keeps. Eight waves.<br>One friend to beat.</h2>
           <p class="section-lede">Open <b>Friends</b> in your browser. Defend separate keeps against the same eight waves. Clear more waves to win. If you tie, every coin matters.</p>
           <p class="edition-price plate"><strong>Play free on the web</strong>
-            <a href="play/?v=d639f8d39b">Start a game in your browser</a>. The iPhone preview shows how to invite friends through Game Center and play solo offline.</p>
+            <a href="play/?v=d639f8d39b">Start a game in your browser</a>. Choose Live match to play now or send a score challenge for later.</p>
           <ul class="match-options">
-            <li><b>Live match.</b> Share a six-character room code and watch your friend’s progress as you play. In the iPhone app you can also invite or find a player through Game Center.</li>
+            <li><b>Live match.</b> Share a six-character room code and watch your friend’s progress as you play. The iPhone preview also supports Game Center invitations.</li>
             <li><b>Score challenge.</b> Finish your run and share a score code. Your friend can try to beat it later.</li>
             <li><b>Pass &amp; play.</b> Take turns on one device. The first score stays hidden until both of you finish.</li>
           </ul>
@@ -776,7 +795,7 @@
           <div class="phone">
             <a href="shots/iphone-live-host.webp" data-preview="Live match on iPhone" data-preview-note="iPhone preview" aria-label="Enlarge screenshot of Live match on iPhone"><img src="shots/iphone-live-host.webp" width="792" height="1720" loading="lazy" alt="Wick guards a winding road. The live strip above his keep shows a friend with four waves cleared and 55 treasure left."></a>
           </div>
-          <figcaption>Your friend just cleared wave four. Can you hold on to all 60 coins?</figcaption>
+          <figcaption>iPhone preview · Your friend just cleared wave four. Can you hold on to all 60 coins?</figcaption>
         </figure>
       </div>
     </section>
@@ -922,31 +941,65 @@
 
     <section class="section-block panel" id="screens">
       <div class="container">
-        <div class="section-eyebrow center">iPhone preview</div>
+        <div class="section-eyebrow center">Browser gameplay</div>
         <h2 class="center">Inside Wick’s workshop</h2>
-        <p class="center screens-note">Select a screen to zoom in or browse the gallery.</p>
-        <div class="screens">
-          <figure class="screen-card reveal">
+        <p class="center screens-note">Select a scene to zoom in and browse the full gallery.</p>
+        <div class="screens" role="group" aria-label="Browser screenshots" data-preview-gallery>
+          <figure class="screen-card">
+            <div class="screen-frame"><a href="/assets/showcase/screens/hoardling-keep.webp" data-preview="Choose a keep" data-preview-note="Browser gameplay · Campaign" aria-label="Enlarge Choose a keep">
+              <img src="/assets/showcase/screens/hoardling-keep-sm.webp" width="456" height="987" loading="lazy" decoding="async" alt="Wick guards a mound of gold above the campaign map. The Long Sleep is the first keep.">
+            </a></div>
+            <figcaption><div class="screen-kind">Campaign</div><div class="screen-name">Choose a keep</div></figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame"><a href="/assets/showcase/screens/hoardling-flame.webp" data-preview="Breathe fire" data-preview-note="Browser gameplay · Defense" aria-label="Enlarge Breathe fire">
+              <img src="/assets/showcase/screens/hoardling-flame-sm.webp" width="456" height="987" loading="lazy" decoding="async" alt="Wick breathes fire at raiders rounding the bend below a crossbow.">
+            </a></div>
+            <figcaption><div class="screen-kind">Defense</div><div class="screen-name">Breathe fire</div></figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame"><a href="/assets/showcase/screens/hoardling-upgrade.webp" data-preview="Upgrade a tower" data-preview-note="Browser gameplay · Workshop" aria-label="Enlarge Upgrade a tower">
+              <img src="/assets/showcase/screens/hoardling-upgrade-sm.webp" width="456" height="987" loading="lazy" decoding="async" alt="The Kobold Crossbow’s range appears with the price and effect of its next upgrade.">
+            </a></div>
+            <figcaption><div class="screen-kind">Workshop</div><div class="screen-name">Upgrade a tower</div></figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame"><a href="/assets/showcase/dec30/with-friends.webp" data-preview="Pick a challenge" data-preview-note="Browser gameplay · Friends" aria-label="Enlarge Pick a challenge">
+              <img src="/assets/showcase/dec30/with-friends-sm.webp" width="430" height="932" loading="lazy" decoding="async" alt="Two dragons frame the options for Live match, Score challenge and Pass &amp; play.">
+            </a></div>
+            <figcaption><div class="screen-kind">Friends</div><div class="screen-name">Pick a challenge</div></figcaption>
+          </figure>
+          <figure class="screen-card">
+            <div class="screen-frame"><a href="/assets/showcase/dec30/live-match.webp" data-preview="Race a friend" data-preview-note="Browser gameplay · Live match" aria-label="Enlarge Race a friend">
+              <img src="/assets/showcase/dec30/live-match-sm.webp" width="430" height="932" loading="lazy" decoding="async" alt="Nine raiders approach Wick as a friend clears two of eight waves with all 60 treasure.">
+            </a></div>
+            <figcaption><div class="screen-kind">Live match</div><div class="screen-name">Race a friend</div></figcaption>
+          </figure>
+        </div>
+        <div class="section-eyebrow center preview-heading">iPhone preview</div>
+        <h3 class="center">From your first duel to the final keep</h3>
+        <div class="screens app-shots" role="group" aria-label="iPhone preview screenshots" data-preview-gallery>
+          <figure class="screen-card">
             <div class="screen-frame"><a data-preview-note="iPhone preview" href="shots/iphone-paths.webp" data-preview="Final upgrade" aria-label="Enlarge screenshot of Final upgrade"><img src="shots/iphone-paths.webp" width="792" height="1720" loading="lazy" alt="The Latch Mimic upgrade panel offers Gearjaw and Magnet Jaws, each with its own effect."></a></div>
             <figcaption><div class="screen-kind">Final upgrade</div><div class="screen-name">Choose a path</div></figcaption>
           </figure>
-          <figure class="screen-card reveal">
+          <figure class="screen-card">
             <div class="screen-frame"><a data-preview-note="iPhone preview" href="shots/iphone-duel.webp" data-preview="AI Duel" aria-label="Enlarge screenshot of AI Duel"><img src="shots/iphone-duel.webp" width="792" height="1720" loading="lazy" alt="Wick and a computer rival guard their own roads in the Split Cavern."></a></div>
             <figcaption><div class="screen-kind">AI Duel</div><div class="screen-name">Two roads, two keeps</div></figcaption>
           </figure>
-          <figure class="screen-card reveal">
+          <figure class="screen-card">
             <div class="screen-frame"><a data-preview-note="iPhone preview" href="shots/iphone-friends.webp" data-preview="Friends" aria-label="Enlarge screenshot of Friends"><img src="shots/iphone-friends.webp" width="792" height="1720" loading="lazy" alt="The Friends menu offers Live match, Score challenge and Pass &amp; play."></a></div>
             <figcaption><div class="screen-kind">Friends</div><div class="screen-name">Pick a challenge</div></figcaption>
           </figure>
-          <figure class="screen-card reveal">
+          <figure class="screen-card">
             <div class="screen-frame"><a data-preview-note="iPhone preview" href="shots/iphone-trials.webp" data-preview="Trials" aria-label="Enlarge screenshot of Trials"><img src="shots/iphone-trials.webp" width="792" height="1720" loading="lazy" alt="Six twists on The Long Sleep include One Gold Purse, Kobold Picnic and Greased Boots."></a></div>
             <figcaption><div class="screen-kind">Trials</div><div class="screen-name">Change the rules</div></figcaption>
           </figure>
-          <figure class="screen-card reveal">
+          <figure class="screen-card">
             <div class="screen-frame"><a data-preview-note="iPhone preview" href="shots/iphone-cavern.webp" data-preview="Cavern Shop" aria-label="Enlarge screenshot of Cavern Shop"><img src="shots/iphone-cavern.webp" width="792" height="1720" loading="lazy" alt="The Sea Serpent look is equipped. Other colors show which are owned and how many earned Hoard Marks unlock each one."></a></div>
             <figcaption><div class="screen-kind">Cavern Shop</div><div class="screen-name">Give Wick a new look</div></figcaption>
           </figure>
-          <figure class="screen-card reveal">
+          <figure class="screen-card">
             <div class="screen-frame"><a data-preview-note="iPhone preview" href="shots/iphone-finale.webp" data-preview="Campaign" aria-label="Enlarge screenshot of Campaign"><img src="shots/iphone-finale.webp" width="792" height="1720" loading="lazy" alt="A smiling Wick sits atop his hoard after all four keeps are held with three stars on the last keep."></a></div>
             <figcaption><div class="screen-kind">Campaign</div><div class="screen-name">Bring the gold home</div></figcaption>
           </figure>
@@ -1123,7 +1176,7 @@
           </details>
           <details class="faq">
             <summary>Can I play with a friend?</summary>
-            <p>Choose Friends, then Live match. Enter the six-character code or paste the full invitation from your friend’s iPhone. You can also exchange scores or take turns on one device. The iPhone app also offers Game Center. <a href="support.html#friends">See the steps for each mode</a>.</p>
+            <p>Choose Friends, then Live match. Enter the six-character code or paste the full invitation from your friend’s iPhone. You can also exchange scores or take turns on one device. The iPhone preview also offers Game Center invitations. <a href="support.html#friends">See the steps for each mode</a>.</p>
           </details>
           <details class="faq">
             <summary>How is my progress saved?</summary>
@@ -1177,7 +1230,7 @@
     <div class="foot-brand">Hoardling</div>
     <nav class="links" aria-label="Hoardling links">
       <a href="play/?v=d639f8d39b">Play in browser</a>
-      <a href="#iphone">iPhone</a>
+      <a href="#iphone">Friends</a>
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
       <a href="support.html">Support</a>

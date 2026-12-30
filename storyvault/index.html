@@ -35,7 +35,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&display=swap" rel="stylesheet"></noscript>
-  <link rel="preload" as="image" href="screenshots/release135-adventure.webp?v=20261212a" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/showcase/dec30/story-home-sm.webp" fetchpriority="high">
 
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -500,6 +500,29 @@
     .gallery-controls[data-controls] { gap: 10px; margin-top: 22px; }
     .gallery-controls p { text-align: center; font-size: .8rem; line-height: 1.5; flex: 1; min-width: 0; overflow-wrap: anywhere; }
     #gallery-caption [data-position] { display: block; color: var(--muted-fg); font-size: .72rem; letter-spacing: .1em; margin: 0; }
+    .hero-image .gallery-controls[data-controls] { flex-wrap:wrap; position:static; }
+    .hero-image .gallery-controls > button, #gallery-caption { position:relative; z-index:1; }
+    .gallery-controls .book-strip[data-dots] { flex:0 0 100%; justify-content:center; }
+    .book-strip[data-dots] button { flex:1 1 0; min-height:76px; max-width:50px; border-radius:10px; }
+    .gallery-controls .book-strip[data-dots] button::before {
+      width:32px; height:auto; aspect-ratio:92 / 200; border-radius:5px;
+      background:transparent center / contain no-repeat; opacity:.9; box-shadow:0 0 0 1px #edd9ba66;
+    }
+    .gallery-controls .book-strip[data-dots] button:is(:hover,[aria-pressed="true"])::before { opacity:1; }
+    .gallery-controls .book-strip[data-dots] button[aria-pressed="true"]::before { width:32px; box-shadow:0 0 0 2px #211137,0 0 0 4px var(--accent-light); }
+    .gallery-controls .book-strip button:nth-child(1)::before { background-image:url("screenshots/home-thumb.webp"); }
+    .gallery-controls .book-strip button:nth-child(2)::before { background-image:url("screenshots/release135-adventure-thumb.webp"); }
+    .gallery-controls .book-strip button:nth-child(3)::before { background-image:url("screenshots/write-story-thumb.webp"); }
+    .gallery-controls .book-strip button:nth-child(4)::before { background-image:url("screenshots/release135-worlds-thumb.webp"); }
+    .gallery-controls .book-strip button:nth-child(5)::before { background-image:url("screenshots/library-thumb.webp"); }
+    .gallery-controls .book-strip button:nth-child(6)::before { background-image:url("screenshots/reader-dark-thumb.webp"); }
+    @media (min-width:1040px) {
+      .gallery-controls .book-strip[data-dots] {
+        position:absolute; left:calc(100% + 16px); top:calc(50% - 36px);
+        transform:translateY(-50%); flex-direction:column; gap:7px; width:48px;
+        padding:8px 0; border-radius:11px; background:rgba(15,8,30,.76);
+      }
+    }
     /* ===== STATS STRIP ===== */
     .stats-strip {
       display: flex; flex-wrap: wrap; justify-content: center;
@@ -1378,6 +1401,7 @@
   "alternateName": "StoryVault: AI Adventures",
   "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "iOS",
+  "softwareVersion": "1.3.11",
   "description": "Step inside Dracula’s castle or invent a world of your own. Type your move and AI writes the next scene. Read all 84 classics offline and try 10 adventure turns free.",
   "url": "https://hypersage.ai/storyvault/",
   "author": {
@@ -1472,7 +1496,7 @@
   <nav class="site" aria-label="Main navigation">
     <div class="container">
       <a class="brand" href="#top" aria-label="StoryVault home">
-        <img src="app-icon-192.png?v=20261211b" alt="" width="640" height="640">
+        <img src="app-icon-192.png?v=20261211b" alt="" width="192" height="192">
         StoryVault
       </a>
       <div class="links">
@@ -1507,7 +1531,7 @@
         <div class="hero-text">
           <span class="hero-eyebrow">AI adventures for iPhone</span>
           <h1>Branching tales,<br><span class="italic-anything grad">written with you.</span></h1>
-          <p class="lede">Dracula invites you into his castle. Take his hand, search for a way out or type your own move. The AI writes the next scene around your choice.</p>
+          <p class="lede">Follow Alice down the rabbit hole or step into Dracula’s castle. Choose a path or write your own move. The AI writes the next scene around your choice.</p>
           <div class="hero-buttons">
             <a href="https://apps.apple.com/app/id6792759454" class="btn-warm" target="_blank" rel="noopener" aria-label="Download StoryVault: AI Adventures on the App Store">
               <span>Download on the App Store</span>
@@ -1529,17 +1553,18 @@
           <div class="device-stage" data-walkthrough="gallery">
             <div class="device device-hero">
               <div class="hero-carousel" data-frames id="book-gallery" role="group" aria-roledescription="carousel" aria-label="StoryVault app screenshots">
-                <img data-caption="Dracula · Scene art with Pro" data-current data-allow-duplicate="true" src="screenshots/release135-adventure.webp?v=20261212a" width="900" height="1955" alt="An illustrated Dracula adventure in StoryVault Pro, with the castle scene, story passage, Listen control, three choices and a field for your own response." fetchpriority="high">
+                <img data-caption="Home · Light mode" data-current src="/assets/showcase/dec30/story-home-sm.webp" data-full="screenshots/home.jpg?v=20261212a" width="430" height="934" fetchpriority="high" alt="StoryVault home in light mode — Continue Reading Alice's Adventures in Wonderland, Write a Story and AI Adventure buttons, and Most Popular classics">
+                <img data-caption="Dracula · Scene art with Pro" aria-hidden="true" data-allow-duplicate="true" src="screenshots/release135-adventure.webp?v=20261212a" width="900" height="1955" alt="An illustrated Dracula adventure in StoryVault Pro, with the castle scene, story passage, Listen control, three choices and a field for your own response." loading="lazy">
                 <img data-caption="Write your own story" aria-hidden="true" data-allow-duplicate="true" src="screenshots/write-story.jpg?v=20261212a" width="720" height="1564" alt="Write Your Own Story composer in light mode — quick-start flavors and Help build my brief" loading="lazy">
                 <img data-caption="Explore original worlds" aria-hidden="true" data-allow-duplicate="true" src="screenshots/release135-worlds.webp?v=20261212a" width="900" height="1955" alt="StoryVault Original Worlds catalog with painted covers for Beowulf at Heorot, The Scribes of the Veiled Mere, The Same Day at Vialdi and Veilkeep Manor." loading="lazy">
-                <img data-caption="Your literary home" aria-hidden="true" src="screenshots/home.jpg?v=20261212a" width="720" height="1564" loading="lazy" alt="StoryVault home in light mode — Continue Reading Alice's Adventures in Wonderland, Write a Story and AI Adventure buttons, and Most Popular classics">
-                <img data-caption="A quieter reading view" aria-hidden="true" src="screenshots/reader-dark.jpg?v=20261027a" width="720" height="1564" alt="The reader in dark mode — Alice in Wonderland in a clean night-reading view" loading="lazy">
                 <img data-caption="Your personal vault" aria-hidden="true" data-allow-duplicate="true" src="screenshots/library.jpg?v=20261212a" width="720" height="1564" alt="Your Vault library in light mode — the Prismshard Heist adventure beside Alice, Dracula, and Frankenstein" loading="lazy">
+                <img data-caption="Reader · Dark mode" aria-hidden="true" src="screenshots/reader-dark.jpg?v=20261027a" width="720" height="1564" alt="The reader in dark mode — Alice in Wonderland in a clean night-reading view" loading="lazy">
               </div>
             </div>
             <div class="gallery-controls" data-controls hidden role="group" aria-label="App screenshot gallery">
+              <div class="book-strip" data-dots role="group" aria-label="Choose a StoryVault screen"></div>
               <button type="button" id="gallery-prev" data-prev aria-controls="book-gallery" aria-label="Previous app screenshot">←</button>
-              <p id="gallery-caption" aria-live="polite"><span data-legend>Dracula · Scene art with Pro</span><small data-position>1 / 6</small></p>
+              <p id="gallery-caption" aria-live="polite"><span data-legend>Home · Light mode</span><small data-position>1 / 6</small></p>
               <button type="button" id="gallery-next" data-next aria-controls="book-gallery" aria-label="Next app screenshot">→</button>
             </div>
             <div role="status"></div>
@@ -1717,7 +1742,7 @@
     <div class="container">
       <div class="section-eyebrow center">A look inside</div>
       <h2 style="text-align:center;" class="reveal">From page to <em class="grad">play.</em></h2>
-      <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Browse the library, choose an adventure and follow along in the reader. These are real StoryVault screens.</p>
+      <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Choose a world, follow a chapter or return to an unfinished adventure. Select any screen to see it full size.</p>
       <div class="screens-grid reveal-stagger" tabindex="0" role="region" aria-label="App screenshots">
         <div class="screen-card">
           <div class="device-stage">
@@ -1782,7 +1807,7 @@
           </div>
           <div class="screen-label">
             <strong>Book detail</strong>
-            Painted cover, blurb, first pages
+            Read the book or play the adventure
           </div>
         </div>
         <div class="screen-card">
@@ -1820,7 +1845,7 @@
         </div>
       </div>
       <figure class="narration" id="narration" data-voice-preview>
-        <figcaption>Hear one scene three ways. Preview the new Adventurer and Mystery voices alongside Storyteller.</figcaption>
+        <figcaption>Hear one scene three ways. Compare Adventurer and Mystery with Storyteller.</figcaption>
         <div class="narrators" role="group" aria-label="Narrator previews">
           <a href="audio/20261031/storyteller.mp3" data-sample="Storyteller"><span><img src="audio-art/storyteller.webp" width="48" height="48" loading="lazy" alt=""></span>Storyteller</a>
           <a href="audio/20261214/adventurer.mp3" data-sample="Adventurer"><span><img src="audio-art/adventurer.webp" width="48" height="48" loading="lazy" alt=""></span>Adventurer</a>
@@ -1992,7 +2017,7 @@
   <footer class="site">
     <div class="footer-inner">
       <div class="brand">
-        <img src="app-icon-192.png?v=20261211b" alt="" width="640" height="640" loading="lazy">
+        <img src="app-icon-192.png?v=20261211b" alt="" width="192" height="192" loading="lazy">
         <span>StoryVault
           <small>Branching tales, written with you.</small>
         </span>

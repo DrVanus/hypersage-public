@@ -10,7 +10,8 @@
     const buttons = [...selector.querySelectorAll('[data-preview]')];
     const captions = {
       scan: 'Illustrative scan',
-      market: 'Sample sets',
+      market: 'Browse the market',
+      set: 'Pokémon 151 · Six cards to go',
       home: 'Sample collection',
       hound: 'Ask Hound (limited preview)'
     };

@@ -378,3 +378,9 @@ nav.site .container { min-height:72px; }
   #compare tfoot tr:first-child th { padding-top:12px }
   #compare tfoot tr:last-child td { font-size:clamp(.94rem,5.3cqi,1.3rem) }
 }
+
+/* Keep the five screen choices together on a phone. */
+.preview-switch button { padding-inline: clamp(10px, 1.15vw, 17px); }
+@media (max-width: 460px) {
+  .preview-switch button { padding-inline: clamp(5px, 2vw, 9px); font-size: .78rem; min-width: 44px; }
+}

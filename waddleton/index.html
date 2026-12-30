@@ -140,7 +140,6 @@
   </script>
 
   <link rel="stylesheet" href="/assets/preview.css?v=20261230map">
-  <link rel="stylesheet" href="/assets/device-gallery.css?v=20261230fit">
   <script defer src="/assets/preview.js?v=20261230map"></script>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -324,13 +323,25 @@
     @keyframes snow-near { to { transform: translate3d(-260px, 260px, 0); } }
     @keyframes snow-far  { to { transform: translate3d(-200px, 200px, 0); } }
 
-    .hero-devices { margin: 40px auto 0; }
-    .hero-devices .desktop-view .display { background: #172342; }
-    .browser-bar {
-      display: flex; align-items: center; gap: 5px; padding: 0 12px;
-      height: clamp(22px, 2.65cqw, 30px); border-bottom: 1px solid var(--border);
+    .island-show { display: flex; flex-direction: column; min-width: 0; width: 100%; max-width: 760px; margin: 36px auto 0; }
+    .island-frame {
+      overflow: hidden; background: var(--bg-2); touch-action: pan-y pinch-zoom;
+      border: 1px solid var(--border-strong); box-shadow: 0 24px 65px #04071799, 0 0 60px #4fd0c019;
     }
-    .browser-bar i { width: clamp(6px, .75cqw, 8px); aspect-ratio: 1; border-radius: 50%; background: #a8bede80; }
+    .island-frame img { display: block; width: 100%; aspect-ratio: 3/2; height: auto; object-fit: contain; }
+    .island-show .island-frame::after { right: 12px; left: auto; }
+    .island-selector { order: 1; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(6px,1vw,12px); }
+    .island-selector a {
+      display: block; min-height: 44px; border-radius: 12px; overflow: hidden; background: var(--bg-2);
+      border: 2px solid var(--border-strong); cursor: pointer;
+    }
+    .island-selector img { display: block; width: 100%; height: 100%; aspect-ratio: 3/2; object-fit: cover; opacity: .74; }
+    .island-selector a[aria-current] { border-color: var(--aurora-teal); }
+    .island-selector a:is(:hover,:focus-visible,[aria-current]) img { opacity: 1; }
+    .island-show figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 13px; position: relative; }
+    .island-show figcaption strong { font-size: 1.05rem; text-align: left; }
+    .island-show figcaption span { flex-shrink: 0; font-variant-numeric: tabular-nums; color: var(--aurora-teal); }
+    .island-selector a:focus-visible { outline-color: var(--snow); }
 
     /* ===== STATS ===== */
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 900px; margin: 44px auto 0; }
@@ -543,13 +554,13 @@
       .hero .lede, .hero-note { text-wrap: pretty; }
       .hero-buttons { justify-content: start; gap: 12px; }
       .hero-buttons a { padding-inline: 18px; font-size: 1rem; }
-      .hero-devices { margin: 0; }
+      .island-show { margin: 0; }
       .stats { grid-column: 1 / -1; margin-top: 64px; width: 100%; max-width: 1092px; }
     }
-    /* Keep all three views side by side on smaller landscape tablets. */
+    /* Preserve space for the island view on landscape tablets. */
     @container island (64rem <= width < 72rem) {
       .hero .container {
-        grid-template-columns: minmax(0,1fr) max(38.5rem, 62%);
+        grid-template-columns: minmax(0,1fr) 56%;
         column-gap: 24px; padding-inline: 24px;
       }
       .hero .lede { font-size: 1.05rem; }
@@ -571,8 +582,10 @@
       .places { grid-template-columns: 1fr; }
       .hero h1 { font-size: clamp(1.9rem, 9.5vw, 2.4rem); }
       .hero .lede { font-size: 1.04rem; margin-bottom: 24px; text-wrap: balance; }
-      .hero-devices { margin-top: 32px; }
-      .hero-buttons a { justify-content: center; min-width: min(100%, 15rem); padding-inline: 18px; }
+      .island-show { margin-top: 24px; }
+      .hero-buttons { gap: 10px; }
+      .hero-buttons a { justify-content: center; padding: 12px clamp(12px, 4vw, 18px); font-size: .96rem; }
+      .hero-note { margin-top: 14px; }
       .stat { padding: 18px 10px; }
     }
     @container island (max-width: 18rem) {
@@ -583,7 +596,8 @@
   </style>
 <style>
 .place .darts-phone[data-preview] { display:inline-block; min-height:44px; line-height:44px; color:var(--ice); text-decoration:underline; text-underline-offset:4px; }
-.place .darts-phone[data-preview]::after { content:none; }
+.place .darts-phone[data-preview]::after, .faq a[data-preview]::after { content:none; }
+.faq a[data-preview] { display:inline; text-decoration:underline; }
 </style>
 </head>
 <body id="top">
@@ -628,38 +642,30 @@
         <span class="eyebrow">Free browser game</span>
         <h1>A snowy island to <span class="grad">waddle around.</span></h1>
 
-        <p class="lede">Pick a beanie and save a friend a seat on the boat. Race down the mountain, then warm up with cocoa in your very own igloo.</p>
+        <p class="lede">Share a boat ride with a friend. Race down the slopes, play darts, then warm up with cocoa in your igloo.</p>
         <div class="hero-buttons">
           <a href="https://waddleton.pages.dev/" class="btn-play" target="_blank" rel="noopener">
-            <span>Play Waddleton free</span>
+            <span>Play free</span>
             <span aria-hidden="true">→</span>
           </a>
           <a href="#island" class="btn-ghost">Island tour</a>
         </div>
-        <p class="hero-note">Play on a computer, tablet or phone. No download needed.</p>
+        <p class="hero-note">Play on your phone, tablet or computer. No download needed.</p>
       </div>
 
-      <div class="hero-devices device-gallery landscape" role="group" aria-label="Waddleton screenshots">
-        <a class="desktop-view" href="shots/waddleton-boat-20261215.webp" data-preview="Boat to the Iceberg" aria-label="Enlarge the boat ride">
-          <span class="display">
-            <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-            <img src="shots/waddleton-boat-20261215.webp" width="1200" height="800" fetchpriority="high" alt="Two penguins in matching pom-pom hats and scarves wave from a little boat under the northern lights.">
-          </span>
-          <span class="screen-label">Desktop browser<small>Boat to the Iceberg</small></span>
+      <figure class="island-show" data-preview-gallery aria-label="Waddleton browser gameplay">
+        <a href="shots/waddleton-boat-20261215.webp" class="island-frame" data-preview="Boat to the Iceberg" data-preview-note="Browser gameplay" data-preview-frames=".island-selector img" aria-label="Enlarge Boat to the Iceberg">
+          <img src="shots/waddleton-boat-20261215.webp" width="1200" height="800" fetchpriority="high" alt="Two penguins in matching pom-pom hats and scarves wave from a little boat under the northern lights.">
         </a>
-        <a class="tablet-view" href="shots/ipad-aurora-20261213.webp" data-preview="Aurora City on iPad" aria-label="Enlarge Aurora City in the iPad browser">
-          <span class="display">
-            <img src="shots/ipad-aurora-small-20261213.webp" srcset="shots/ipad-aurora-small-20261213.webp 560w, /assets/showcase/waddleton-aurora-ipad-20261213.webp 1100w" sizes="(min-width: 1416px) 270px, (min-width: 1152px) 20vw, (min-width: 664px) 35vw, 67vw" width="560" height="420" alt="Three penguins by the fountain under the northern lights in Aurora City, with the browser game’s chat controls below.">
-          </span>
-          <span class="screen-label">iPad browser<small>Aurora City</small></span>
-        </a>
-        <a class="phone-view" href="shots/iphone-map-20261227.webp" data-preview="Island map · iPhone preview" aria-label="Enlarge the island map in the upcoming iPhone app">
-          <span class="display">
-            <img src="shots/iphone-map-20261227.webp" srcset="shots/iphone-map-20261227-300.webp 300w, shots/iphone-map-20261227-400.webp 400w, shots/iphone-map-20261227.webp 622w" sizes="(min-width: 1152px) 107px, (min-width: 664px) 14vw, 23vw" width="622" height="1350" alt="The iPhone map shows seven island destinations, the Find field and shortcuts to the boat and fishing dock.">
-          </span>
-          <span class="screen-label">iPhone app<small>Coming soon</small></span>
-        </a>
-      </div>
+        <div class="island-selector" role="group" aria-label="Choose a screenshot">
+          <a href="shots/waddleton-boat-20261215.webp" aria-label="Show Boat to the Iceberg" aria-current="true"><img src="/assets/showcase/thumbs/waddleton-7b6d6cbb8f.webp" alt="Two penguins in matching pom-pom hats and scarves wave from a little boat under the northern lights." data-title="Boat to the Iceberg" data-full="shots/waddleton-boat-20261215.webp" width="320" height="213" decoding="async" fetchpriority="low"></a>
+          <a href="shots/waddleton-igloo-20261215.webp" aria-label="Show Cocoa with a friend"><img src="/assets/showcase/thumbs/waddleton-e23034c359.webp" alt="Two penguins share a couch by the fire with hot cocoa and cookies on an ice table." data-title="Cocoa with a friend" data-full="shots/waddleton-igloo-20261215.webp" width="320" height="200" decoding="async" fetchpriority="low"></a>
+          <a href="shots/ipad-aurora-20261213.webp" aria-label="Show Aurora City"><img src="/assets/showcase/thumbs/waddleton-77ed824140.webp" alt="Three penguins gather next to the fountain in Aurora City under the northern lights." data-title="Aurora City" data-full="shots/ipad-aurora-20261213.webp" width="320" height="240" decoding="async" fetchpriority="low"></a>
+          <a href="shots/chess-20261228.webp" aria-label="Show Glacier Chess"><img src="/assets/showcase/thumbs/waddleton-7094820046.webp" alt="A bishop’s possible moves glow on a red and green dragon chessboard." data-title="Glacier Chess" data-full="shots/chess-20261228.webp" width="320" height="240" decoding="async" fetchpriority="low"></a>
+          <a href="shots/waddleton-gondola-20261215.webp" aria-label="Show Gondola to the summit"><img src="/assets/showcase/thumbs/waddleton-ea13235dbd.webp" alt="Two penguins ride a red gondola over the snowy village and a moonlit bay." data-title="Gondola to the summit" data-full="shots/waddleton-gondola-20261215.webp" width="320" height="213" decoding="async" fetchpriority="low"></a>
+        </div>
+        <figcaption aria-live="polite" aria-atomic="true"><strong>Boat to the Iceberg</strong><span>1 / 5</span></figcaption>
+      </figure>
 
       <div class="stats">
         <div class="stat"><div class="n">38</div><div class="l">mini-games</div></div>
@@ -1084,9 +1090,9 @@
           <summary>What do you collect about me?</summary>
           <p>Your device saves your penguin, age band and progress. Online Play also stores your guest ID, profile, friend connections, shared scores, purchase history and any reports you send, which can include chat. We use signup IP addresses and times to limit abuse. Apple handles iPhone payments. If you choose an available browser sign-in, the provider shares an identifier and email. The game has no ads or third-party analytics. The details are in the <a href="privacy.html">privacy policy</a>.</p>
         </details>
-        <details class="faq">
+        <details class="faq" data-preview-gallery>
           <summary>What can I play today?</summary>
-          <p>You can explore the island, decorate your igloo and play all 38 mini-games in your browser. The iPhone app is being prepared for its first App Store release.</p>
+          <p>You can explore the island, decorate your igloo and play all 38 mini-games in your browser. The iPhone app is being prepared for its first App Store release. <a href="shots/iphone-map-20261227.webp" data-preview="Island map" data-preview-note="iPhone preview">Preview the iPhone map</a>.</p>
         </details>
       </div>
     </div>
@@ -1096,7 +1102,7 @@
     <h2>See you on the ice.</h2>
     <p>Free, right in your browser. Pick a color and waddle in.</p>
     <a href="https://waddleton.pages.dev/" class="btn-play" target="_blank" rel="noopener">
-      <span>Play Waddleton free</span>
+      <span>Play free</span>
       <span aria-hidden="true">→</span>
     </a>
   </section>
@@ -1147,5 +1153,49 @@
       document.addEventListener('pointerdown', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
     })();
   </script>
+<script>
+  (() => {
+    const gallery = document.querySelector('.island-show');
+    const frame = gallery.querySelector('.island-frame');
+    const picks = [...gallery.querySelectorAll('.island-selector a')];
+    let current = 0, touch = null;
+    function show(n) {
+      current = (n + picks.length) % picks.length;
+      const choice = picks[current], picture = choice.querySelector('img');
+      const name = picture.dataset.title;
+      picks.forEach(p => p.removeAttribute('aria-current'));
+      choice.setAttribute('aria-current', 'true');
+      frame.href = choice.href;
+      frame.dataset.preview = name;
+      frame.setAttribute('aria-label', 'Enlarge ' + name);
+      frame.firstElementChild.src = choice.href;
+      frame.firstElementChild.alt = picture.alt;
+      gallery.querySelector('figcaption strong').textContent = name;
+      gallery.querySelector('figcaption span').textContent = (current+1) + ' / ' + picks.length;
+    }
+    picks.forEach((p, i) => p.addEventListener('click', e => {
+      if (e.metaKey || e.shiftKey || e.ctrlKey || e.altKey || e.button) return;
+      e.preventDefault();
+      show(i);
+    }));
+    gallery.addEventListener('keydown', e => {
+      if (e.altKey || e.metaKey || e.ctrlKey || !['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+      e.preventDefault();
+      show(e.key === 'Home' ? 0 : e.key === 'End' ? picks.length - 1 : current + (e.key === 'ArrowRight' ? 1 : -1));
+      if (frame !== e.target) picks[current].focus({preventScroll:true});
+    });
+    frame.addEventListener('touchstart', e => { touch = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
+    frame.addEventListener('touchcancel', () => { touch = null; }, {passive:true});
+    frame.addEventListener('touchend', e => {
+      if (!touch) return;
+      const dx = e.changedTouches[0].clientX - touch.clientX;
+      const dy = e.changedTouches[0].clientY - touch.clientY;
+      touch = null;
+      if (Math.abs(dx) < Math.max(40, 1.6 * Math.abs(dy))) return;
+      if (e.cancelable) e.preventDefault();
+      show(current + (dx < 0 ? 1 : -1));
+    }, {passive:false});
+  })();
+</script>
 </body>
 </html>

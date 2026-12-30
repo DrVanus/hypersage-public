@@ -161,7 +161,8 @@ html.dialog-open { overflow:hidden; }
  .container { padding-inline:22px; } nav.site .container { min-height:66px; padding-block:10px; } section.hero { padding-top:48px; }
  .hero-text h1 { font-size:clamp(2.75rem,10.3vw,3.7rem); letter-spacing:-.045em; } .hero-text .lede { font-size:.95rem; }
  .eyebrow { font-size:.59rem; letter-spacing:.14em; margin-bottom:20px; }
- .hero-buttons { flex-direction:column; align-items:center; gap:12px; } .hero-buttons a { min-width:205px; justify-content:center; padding:14px 22px; font-size:.86rem; }
+ .hero-buttons { align-items:center; gap:10px; }
+ .hero-buttons a { min-height:48px; justify-content:center; padding:12px 18px; font-size:.88rem; }
  .hero-note { font-size:.69rem; } .hero-image { width:380px; max-width:100%; min-height:min(520px,148vw); padding-right:4px; }
  .hero-app { width:min(230px,65vw); transform:rotate(2deg); } .hero-preview-label { right:33px; }
  h2 { font-size:2.25rem; } .section-heading h2 br, .cta-strip h2 br { display:none; } .section-heading h2 em::before { content:' '; }

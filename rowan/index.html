@@ -654,7 +654,7 @@
           </div>
         </div>
       </div>
-      <p class="screens-help" role="status">A look at the next update with fictional diary entries.</p>
+      <p class="screens-help" role="status">Rowan 1.3 on iPhone, with fictional diary entries. Choose Light or Dark, then select a screen to enlarge it.</p>
       <div class="screens-grid" id="screenshots" tabindex="0" role="region" aria-label="Rowan app screenshots, scroll horizontally">
         <div class="screen-card">
           <div class="screen-frame"><img class="shot-img" src="shots/v13/log-light.webp" data-light="shots/v13/log-light.webp" data-dark="shots/v13/log-dark.webp" alt="Headache selected at 7 out of 10, with Highlight in visit brief turned on" width="880" height="1912" loading="lazy" decoding="async"></div>
@@ -665,20 +665,20 @@
           <div class="screen-label"><strong>Trends</strong>See your entries across 7, 30 or 90 days.</div>
         </div>
         <div class="screen-card">
-          <div class="screen-frame"><img class="shot-img" src="shots/v13/reminders-light.webp" data-light="shots/v13/reminders-light.webp" data-dark="shots/v13/reminders-dark.webp" alt="Morning and evening medication reminders with two doses recorded" width="880" height="1912" loading="lazy" decoding="async"></div>
-          <div class="screen-label"><strong>Medications</strong>Review your day, one dose at a time.</div>
-        </div>
-        <div class="screen-card">
-          <div class="screen-frame"><img class="shot-img" src="shots/v13/chat-light.webp" data-light="shots/v13/chat-light.webp" data-dark="shots/v13/chat-dark.webp" alt="An AI chat recording a headache alongside poor sleep" width="880" height="1912" loading="lazy" decoding="async"></div>
-          <div class="screen-label"><strong>Optional AI chat</strong>Describe your day and check the saved entry.</div>
-        </div>
-        <div class="screen-card">
           <div class="screen-frame"><img class="shot-img" data-allow-duplicate="true" src="shots/v13/brief-light.webp" data-light="shots/v13/brief-light.webp" data-dark="shots/v13/brief-dark.webp" alt="Visit with Dr. Reed on December 18 with a question about sleep and two highlighted diary entries" width="880" height="1912" loading="lazy" decoding="async"></div>
           <div class="screen-label"><strong>Visit brief</strong>Bring your questions and highlights together.</div>
         </div>
         <div class="screen-card">
           <div class="screen-frame"><img class="shot-img" src="shots/v13/report-light.webp" data-light="shots/v13/report-light.webp" data-dark="shots/v13/report-dark.webp" alt="Report preview with Share PDF, Share text and the optional sections menu" width="880" height="1912" loading="lazy" decoding="async"></div>
           <div class="screen-label"><strong>Review report</strong>Choose the details you want to share.</div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-frame"><img class="shot-img" src="shots/v13/reminders-light.webp" data-light="shots/v13/reminders-light.webp" data-dark="shots/v13/reminders-dark.webp" alt="Morning and evening medication reminders with two doses recorded" width="880" height="1912" loading="lazy" decoding="async"></div>
+          <div class="screen-label"><strong>Medications</strong>Review your day, one dose at a time.</div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-frame"><img class="shot-img" src="shots/v13/chat-light.webp" data-light="shots/v13/chat-light.webp" data-dark="shots/v13/chat-dark.webp" alt="An AI chat recording a headache alongside poor sleep" width="880" height="1912" loading="lazy" decoding="async"></div>
+          <div class="screen-label"><strong>Optional AI chat</strong>Describe your day and check the saved entry.</div>
         </div>
         <div class="screen-card">
           <div class="screen-frame"><img class="shot-img" data-allow-duplicate="true" src="shots/v13/home-light.webp" data-light="shots/v13/home-light.webp" data-dark="shots/v13/home-dark.webp" alt="Today with one symptom entry and the next appointment" width="880" height="1912" loading="lazy" decoding="async"></div>
@@ -892,10 +892,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const register = window.studioScreens;
   if (!register) return;
   const examples = [...document.querySelectorAll('.scene a.phone, .visit-figure .phone')];
-  register({targets:examples, note:'Sample entries', items:() => examples.map((el, i) => ({
-    img:el.querySelector('img'), title:i ? 'Prepare for a visit' : 'Today in Rowan'
-  }))});
   const cards = [...document.querySelectorAll('.screens-grid .screen-frame')];
+  // Each entry point opens the whole tour in the theme shown on that phone.
+  for (const example of examples) {
+    const hero = example.querySelector('img');
+    const mode = hero.src.endsWith('-dark.webp') ? 'dark' : 'light';
+    const tour = cards.map(card => {
+      const image = card.querySelector('.shot-img');
+      return {url:image.dataset[mode], alt:image.alt, title:card.nextElementSibling.querySelector('strong').textContent};
+    });
+    const start = tour.findIndex(item => new URL(item.url, document.baseURI).href === hero.src);
+    if (start < 0) continue;
+    const ordered = [...tour.slice(start), ...tour.slice(0, start)];
+    register({targets:[example], note:'Fictional diary entries', items:() => ordered});
+  }
   register({targets:cards, note:'Sample entries', items:() => cards.map(el => ({
     img:el.querySelector('.shot-img'), title:el.nextElementSibling?.querySelector('strong')?.textContent.trim()
   }))});

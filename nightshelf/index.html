@@ -129,6 +129,11 @@
 <link rel="stylesheet" href="/assets/preview.css?v=20261230map">
 <script src="/assets/preview.js?v=20261230map" defer></script>
 <style>
+.brand img.app-mark { width:38px; height:38px; border-radius:23%; }
+@media (max-width:600px) {
+  .site-nav .brand img.app-mark { width:29px; height:29px; }
+  .site-nav .brand img.wordmark { width:clamp(96px,26vw,125px); }
+}
 .living-frame .living-video { object-fit:contain; }
 .library-art .living-toggle { min-width:44px; min-height:44px; }
 </style>
@@ -136,7 +141,7 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Main navigation"><div class="container nav-inner">
-<a class="brand" href="#top"><img class="wordmark" src="Nightshelf.svg" width="470" height="110" alt="Nightshelf"></a>
+<a class="brand" href="#top"><img class="app-mark" src="app-icon-192.png?v=5fb0c91ad044" width="38" height="38" alt=""><img class="wordmark" src="Nightshelf.svg" width="470" height="110" alt="Nightshelf"></a>
 <div class="nav-links"><a href="#library">The library</a><a href="#screens">Inside the app</a><a href="#sound">Take a listen</a><a href="#family">Family Mode</a></div><details class="mobile-nav"><summary aria-label="Explore Nightshelf">Explore <span aria-hidden="true">⌄</span></summary><div><a href="#library">The library</a><a href="#screens">Inside the app</a><a href="#sound">Take a listen</a><a href="#family">Family Mode</a><a href="#features">Free &amp; Pro</a><a href="#faq">Questions</a></div></details>
 <a class="nav-download" href="https://apps.apple.com/app/id6792761643">Get Nightshelf <span aria-hidden="true">↗</span></a>
 </div></nav>
@@ -166,7 +171,7 @@
 <script src="shared-book.js?v=20261005-versioned" defer></script>
 
 
-<main id="main" tabindex="-1">
+<main id="main" tabindex="-1" data-preview-gallery>
 <header class="hero" id="top">
 <div class="river-scene" aria-hidden="true"></div><div class="night-sky" aria-hidden="true"></div>
 <div class="container hero-grid">
@@ -185,7 +190,7 @@
 </header>
 
 <section class="library section" id="library" aria-labelledby="living-title"><div class="container editorial-grid">
-<div class="library-art" data-preview-gallery><span class="library-constellation" aria-hidden="true">✧ &nbsp; · &nbsp; ☾ &nbsp; · &nbsp; ✧</span><div class="device library-device living-device"><a class="living-frame" data-preview="Living covers · Saved for Later" data-preview-note="NightShelf · iPhone 1.9.42" href="shots/137/saved.webp" target="_blank" rel="noopener" aria-label="Enlarge screenshot of Saved for Later with Alice’s Adventures in Wonderland, Little Women, Treasure Island and Anne of Green Gables."><picture><source type="image/webp" srcset="shots/137/saved-sm.webp 480w, shots/137/saved.webp 1320w" sizes="(max-width: 600px) 75vw, 310px"><img src="shots/137/saved.webp" alt="Saved for Later with Alice’s Adventures in Wonderland, Little Women, Treasure Island and Anne of Green Gables." width="1320" height="2868" loading="lazy" decoding="async"></picture><video class="living-video" data-living data-src="shots/137/saved.mp4" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video></a><button type="button" class="living-toggle" aria-label="Pause cover motion" hidden><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path class="lc-pause" d="M3 2h2.2v8H3zM6.8 2H9v8H6.8z"/><path class="lc-play" d="M3.5 1.8v8.4L10 6z"/></svg></button></div></div>
+<div class="library-art"><span class="library-constellation" aria-hidden="true">✧ &nbsp; · &nbsp; ☾ &nbsp; · &nbsp; ✧</span><div class="device library-device living-device"><a class="living-frame" data-preview="Living covers · Saved for Later" data-preview-note="NightShelf · iPhone 1.9.42" href="shots/137/saved.webp" target="_blank" rel="noopener" aria-label="Enlarge screenshot of Saved for Later with Alice’s Adventures in Wonderland, Little Women, Treasure Island and Anne of Green Gables."><picture><source type="image/webp" srcset="shots/137/saved-sm.webp 480w, shots/137/saved.webp 1320w" sizes="(max-width: 600px) 75vw, 310px"><img src="shots/137/saved.webp" alt="Saved for Later with Alice’s Adventures in Wonderland, Little Women, Treasure Island and Anne of Green Gables." width="1320" height="2868" loading="lazy" decoding="async"></picture><video class="living-video" data-living data-src="shots/137/saved.mp4" muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video></a><button type="button" class="living-toggle" aria-label="Pause cover motion" hidden><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path class="lc-pause" d="M3 2h2.2v8H3zM6.8 2H9v8H6.8z"/><path class="lc-play" d="M3.5 1.8v8.4L10 6z"/></svg></button></div></div>
 <div class="editorial-copy" id="living">
 <p class="eyebrow">Living covers · NightShelf 1.9.42</p>
 <h2 id="living-title">Pick a story<br>for tonight.</h2>
@@ -199,7 +204,7 @@
 </div></div></section>
 
 <section class="experience section" id="screens"><div class="container"><div class="section-header"><div><p class="eyebrow">Inside the iPhone app</p><h2>Read along.<br>Or just listen.</h2></div><p>Set a sleep timer and let the story fade as you drift off. Choose whether the rain fades too or keeps falling.</p></div>
-<div class="gallery-controls"><p>Nightshelf 1.9.42 <span><span class="gallery-sep">· </span>Tap a screen to enlarge</span></p><div><button type="button" class="gallery-prev circle-button" aria-label="Previous app screens">←</button><button type="button" class="gallery-next circle-button" aria-label="Next app screens">→</button></div></div>
+<div class="gallery-controls"><p>Nightshelf 1.9.42 <span><span class="gallery-sep">· </span>Tap to browse all seven screens</span></p><div><button type="button" class="gallery-prev circle-button" aria-label="Previous app screens">←</button><button type="button" class="gallery-next circle-button" aria-label="Next app screens">→</button></div></div>
 <div class="screen-gallery" tabindex="0" role="region" aria-label="Nightshelf app screenshots; scroll to explore">
 <figure class="screen-card"><div class="device"><a class="screen-open" href="shots/137/shelf.webp" data-preview="Pick a book" data-preview-note="NightShelf · iPhone 1.9.42" aria-label="Enlarge Pick a book screenshot"><img src="shots/137/shelf-sm.webp" width="480" height="1043" alt="Continue The Wind in the Willows, start Puss in Boots, or choose a cover from Familiar Tales." loading="lazy" decoding="async"></a></div><figcaption><h3>Pick a book</h3><p>Pick up a chapter you started or open a short tale for tonight.</p></figcaption></figure>
 <figure class="screen-card"><div class="device"><a class="screen-open" href="shots/137/rain.webp" data-preview="Rain at the window" data-preview-note="NightShelf · iPhone 1.9.42" aria-label="Enlarge Rain at the window screenshot"><img src="shots/137/rain-sm.webp" width="480" height="1043" alt="Rain playing at 35% with Fade out selected. Thunderstorm, Fireplace and Wind are also available." loading="lazy" decoding="async"></a></div><figcaption><h3>Rain at the window</h3><p>Adjust the rain without changing the volume of the story. Let them fade together or keep the rain playing.</p></figcaption></figure>
@@ -361,6 +366,6 @@
 
 <section class="closing section" id="get"><div class="container"><span class="closing-moon" aria-hidden="true">☾</span><p class="eyebrow">The day can end here</p><h2>A good story.<br>A softer goodnight.</h2><p>Choose a story for tonight on your iPhone with iOS 26.2 or later.</p><a class="button primary" href="https://apps.apple.com/app/id6792761643">Get Nightshelf for iPhone <span aria-hidden="true">↗</span></a></div></section>
 </main>
-<footer class="site-footer"><div class="container"><div class="footer-top"><a class="brand" href="#top"><img class="wordmark" src="Nightshelf.svg" width="470" height="110" alt="Nightshelf"></a><p>Made for quiet evenings<br>and soft goodnights.</p><nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="#faq">Questions</a><a href="https://www.instagram.com/nightshelfapp/" rel="me noreferrer" aria-label="Instagram for Nightshelf">Instagram</a><a href="https://www.tiktok.com/@nightshelfapp" rel="me noreferrer" aria-label="TikTok for Nightshelf">TikTok</a></nav></div><div class="credits">Field recordings: rain by chromakei, fireplace by BonnyOrbit, thunder by TRP and bastipictures, wind by barkenov, ocean by jackmichaelking, stream by Tom_Kaszuba, night crickets by OwlStorm, forest leaves by bone666138 — shared on <a href="https://freesound.org/" target="_blank" rel="noopener">Freesound</a> under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> and edited into Nightshelf's soundscapes. Moonlit Piano, Evening Strings, Starlit Harp and Bamboo Flute were created for Nightshelf with Lyria 3 Pro through Runway, then edited and mastered as quiet instrumental loops. The brown, pink and white noise and the fan are generated by the app itself.</div><div class="copyright"><span>© 2026 <a href="https://hypersage.ai/">HyperSage AI Labs LLC</a></span><span>Good stories. Goodnight.</span></div></div></footer>
+<footer class="site-footer"><div class="container"><div class="footer-top"><a class="brand" href="#top"><img class="app-mark" src="app-icon-192.png?v=5fb0c91ad044" width="38" height="38" alt=""><img class="wordmark" src="Nightshelf.svg" width="470" height="110" alt="Nightshelf"></a><p>Made for quiet evenings<br>and soft goodnights.</p><nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="#faq">Questions</a><a href="https://www.instagram.com/nightshelfapp/" rel="me noreferrer" aria-label="Instagram for Nightshelf">Instagram</a><a href="https://www.tiktok.com/@nightshelfapp" rel="me noreferrer" aria-label="TikTok for Nightshelf">TikTok</a></nav></div><div class="credits">Field recordings: rain by chromakei, fireplace by BonnyOrbit, thunder by TRP and bastipictures, wind by barkenov, ocean by jackmichaelking, stream by Tom_Kaszuba, night crickets by OwlStorm, forest leaves by bone666138 — shared on <a href="https://freesound.org/" target="_blank" rel="noopener">Freesound</a> under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> and edited into Nightshelf's soundscapes. Moonlit Piano, Evening Strings, Starlit Harp and Bamboo Flute were created for Nightshelf with Lyria 3 Pro through Runway, then edited and mastered as quiet instrumental loops. The brown, pink and white noise and the fan are generated by the app itself.</div><div class="copyright"><span>© 2026 <a href="https://hypersage.ai/">HyperSage AI Labs LLC</a></span><span>Good stories. Goodnight.</span></div></div></footer>
 <script src="nightshelf.js?v=20261229zoom" defer></script>
 </body></html>

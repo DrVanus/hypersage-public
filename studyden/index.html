@@ -428,8 +428,8 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
  *,*:before,*:after{animation:none!important;transition:none!important}
 }
 </style>
-<link rel="stylesheet" href="/assets/preview.css?v=20261230map">
-<script defer src="/assets/preview.js?v=20261230map"></script>
+<link rel="stylesheet" href="/assets/preview.css?v=92cc6a67644a">
+<script defer src="/assets/preview.js?v=33404f6fa849"></script>
 </head>
 <body id="top">
 <a href="#content" class="jump">Skip to content</a>
@@ -468,7 +468,7 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
    <p class="lede">Turn lecture notes into flashcards, quizzes and audio lessons. Miss a question? Quill takes you back to the line in your notes that explains it.</p>
    <div class="hero-actions row">
     <a href="#session" class="btn">Try a study session <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
-    <a href="#tour-today" data-show="today" class="link">See the app <svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a>
+    <a href="#tour-today" data-show="today" class="link" id="tour-preview">Screenshots <svg class="icon" aria-hidden="true"><use href="#chev"/></svg></a>
    </div>
   </div>
   <div class="perch">
@@ -663,13 +663,18 @@ footer .fine{opacity:.8;border-top:1px solid #ffffff33;margin-top:20px;padding-t
   switcher.onchange = () => selectScreen(switcher.value)
   $('.choose-page').hidden=false
   let position
-  document.addEventListener('DOMContentLoaded', () => window.studioScreens?.({
-    targets:'#screen',
-    items:() => stops.map(({dataset:{page}}, i) => ({
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!window.studioScreens) return
+    const tour = stops.map(({dataset:{page}}, i) => ({
       url:'shots/' + page + '.webp?v=20261227a', title:shortNames[i], alt:captions[page]
-    })),
-    selected:() => position
-  }))
+    }))
+    const note = 'iPhone preview · Sample study week'
+    window.studioScreens({targets:'#screen', items:() => tour, selected:() => position, note})
+    // The top link opens on Today. Browsing leaves the in-page exercise untouched.
+    const today = stops.findIndex(el => el.dataset.page === 'today')
+    const album = [tour[today], ...tour.filter((item, i) => i !== today)]
+    window.studioScreens({targets:'#tour-preview', items:() => album, note})
+  })
   function show(name) {
     position = stops.findIndex(el => el.dataset.page === name)
     stops.forEach((el, i) => el.setAttribute('aria-pressed', i === position))

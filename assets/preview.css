@@ -95,3 +95,24 @@ dialog.preview-box[open] { display: grid; grid-template-rows: auto minmax(0,1fr)
 .preview-box:has(.preview-stage.is-large) .preview-note {
   overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #acdfff;
 }
+
+/* A compact selector inside the catalog viewer, separate from the zoom surface. */
+.preview-box[open]:has(.preview-strip:not([hidden])) {
+  grid-template-rows: auto minmax(0,1fr) auto auto;
+}
+.preview-box .preview-strip:not([hidden]) {
+  display: flex; justify-content: center; gap: clamp(5px, 1.5vw, 12px);
+  padding: 9px 4px 3px; background: #0a0d13;
+}
+.preview-box .preview-strip button {
+  width: clamp(46px, 14vw, 64px); height: clamp(54px, 9dvh, 86px); padding: 3px;
+  background: #171e29; border: 2px solid transparent; border-radius: 10px;
+}
+.preview-box .preview-strip button[aria-current=true] { border-color: #76e0dc; background: #203637; }
+.preview-box .preview-strip img { width: 100%; height: 100%; object-fit: contain; border-radius: 5px; }
+@media (max-height: 490px) and (min-width: 540px) {
+  .preview-box[open]:has(.preview-strip:not([hidden])) { grid-template-rows: auto minmax(0,1fr) auto; }
+  .preview-box .preview-strip { grid-area: 3/1/4/3; }
+  .preview-box .preview-strip:not([hidden]) { padding: 4px; }
+  .preview-box .preview-strip button { height: 44px; }
+}

@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Alder’s owl beside a moonlit lake. Your recovery, in your words.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Alder Recovery Journal for iPhone">
-<meta name="twitter:description" content="A journal for sober days, a craving log and optional AI replies. For adults 18 and older.">
+<meta name="twitter:description" content="Preview Alder for iPhone. A journal for sober days, a craving log and optional AI replies. For adults 18 and older.">
 <meta name="twitter:image" content="https://hypersage.ai/alder/og-image.png?v=27122a981a66">
 <link rel="preload" href="art/lakeside.webp" as="image">
 <link rel="preload" href="fonts/Fraunces-Roman.var.woff2" as="font" type="font/woff2" crossorigin>
@@ -169,7 +169,7 @@ body:has(dialog[open]){overflow:hidden}
  h1{font-size:clamp(2.67rem,12vw,4.15rem)}
  .eyebrow{font-size:.68rem;margin-bottom:1rem}.lede{font-size:1.045rem;line-height:1.48;margin:1.2rem auto 1.42rem;max-width:22em;color:#fffaf0}
  .buttons{justify-content:center;gap:1rem}.action,.subaction{font-size:.92rem;min-height:48px;text-shadow:none}.action{padding:.8rem 1.13rem}
- .tiny{margin-top:1rem;font-size:.81rem;color:#f3f4ec}.tour{width:min(70vw,280px)}.controls{padding-top:1rem}.round{background:#0a2424cc}
+ .tiny{margin-top:1rem;font-size:.81rem;color:#f3f4ec}.tour{width:min(70vw,280px);display:flex;flex-direction:column}.tour .controls{order:-1;padding:4px;margin-bottom:12px;border-radius:32px;background:#081c1ee6}.round{background:#0a2424cc}
  .paper{padding:24px 18px 24px 24px}.paperhead strong{font-size:1.2rem}.paperhead,.datebar{font-size:.8rem}.days{gap:2px}.days button{font-size:.72rem}.days b{font-size:.96rem}.datebar{flex-wrap:wrap}#note{font-size:1.32rem}
  .gallery{grid-template-columns:1fr;gap:20px}.gallery img{width:min(78%,285px)}.gallery .crop{aspect-ratio:auto;height:clamp(225px,66vw,304px)}.gallery p{min-height:auto;font-size:1rem}h3{font-size:1.75rem}
  .gallery a{padding:26px}.gallery .crop{margin-bottom:-26px}
@@ -303,7 +303,7 @@ dialog.preview-box[open] { display: grid; grid-template-rows: auto minmax(0,1fr)
           <a class="action" href="#how">Try a sample week <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
           <a class="subaction" href="#privacy-spotlight"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg> Privacy &amp; AI</a>
         </div>
-        <p class="tiny">Free journal and craving log &nbsp;·&nbsp; Optional AI replies</p>
+        <p class="tiny">iPhone preview with fictional entries</p>
       </div>
       <figure class="tour" aria-label="Alder preview with fictional entries">
         <a href="shots/29/today.webp" class="phone" data-view aria-label="Enlarge Today">
@@ -432,9 +432,9 @@ dialog.preview-box[open] { display: grid; grid-template-rows: auto minmax(0,1fr)
   const $ = s => document.querySelector(s);
   const screens = [
     ["today", "Today", "Alder shows a 23-day stretch, a saved check-in and a shortcut to the craving log."],
-    ["input", "Craving log", "Alex rates an urge three out of five and notes that it started while washing up after dinner."],
-    ["plan", "Support", "A saved plan to walk after dinner and buttons to call or text Sam."],
     ["wave", "Urge surfing", "A breathing circle with 15 minutes and 37 seconds left on the optional timer."],
+    ["plan", "Support", "A saved plan to walk after dinner and buttons to call or text Sam."],
+    ["input", "Craving log", "Alex rates an urge three out of five and notes that it started while washing up after dinner."],
     ["craving", "Past cravings", "The log shows a walk, the urge rating before and after, and Alex’s note that it’s too soon to tell if it helped."],
     ["checkin", "Check-in", "Choosing a craving level of four reveals a shortcut to a saved plan in Support."],
     ["diary", "Journal", "Alex’s check-in journal shows six days with ratings and a note about the walk home."],
@@ -456,8 +456,14 @@ dialog.preview-box[open] { display: grid; grid-template-rows: auto minmax(0,1fr)
   };
   document.querySelectorAll('[data-slide]').forEach(button => button.onclick = () => slide(button.dataset.slide));
   $('.tour .controls').hidden = false;
+  $('.tour').addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    slide(event.key === 'ArrowLeft' ? -1 : 1);
+  });
   document.addEventListener('DOMContentLoaded', () => window.studioScreens?.({
-    targets:'[data-view]',
+    targets:'[data-view]', note:'iPhone preview · Fictional entries',
     items:() => screens.map(([,title,alt], i) => ({url:photo(i),title,alt})),
     selected:link => screens.findIndex((_,i) => photo(i) === link.getAttribute('href'))
   }));
