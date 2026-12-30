@@ -226,6 +226,18 @@ main{container:burrow / inline-size}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Gemburrow", "applicationCategory": "Game", "operatingSystem": "iOS, Web", "downloadUrl": "https://apps.apple.com/app/id6811351944", "description": "Dig through a jar of gems with just seven satchel slots. Fill orders, uncover a Heartstone and grow Flint’s hoard on iPhone or in your browser.", "url": "https://hypersage.ai/gemburrow/", "author": {"@type": "Organization", "name": "HyperSage AI Labs LLC"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where can I play?", "acceptedAnswer": {"@type": "Answer", "text": "Play in your browser using touch, a mouse or a keyboard. You can also get the iPhone app. The app and browser save your progress separately."}}, {"@type": "Question", "name": "Should I keep a great gem or split it?", "acceptedAnswer": {"@type": "Answer", "text": "Splitting costs one swing and puts three loose gems into the seven-slot satchel. Keeping the gem whole costs two swings and saves it for Flint. You get no loose gems. Complete the commission to record the gem in your field journal."}}, {"@type": "Question", "name": "How do I dig out a Heartstone?", "acceptedAnswer": {"@type": "Answer", "text": "Clear the gems and rocks resting on top of it. Once you can reach it, it takes three swings to pry it loose. In Free Dig, you can sell it for coins or give it to Flint."}}, {"@type": "Question", "name": "How do I open the Daily Dig?", "acceptedAnswer": {"@type": "Answer", "text": "Finish the digging lesson in Career or Free Dig. On iPhone you can play offline. Players on the same board start with the same jar and swing budget. Starting with version 1.2, the iPhone app uses a separate Linked Daily board and League. Earlier versions and the browser game use Classic."}}, {"@type": "Question", "name": "Who can see my Daily scores?", "acceptedAnswer": {"@type": "Answer", "text": "On iPhone from version 1.1.1, choose Scores → Daily → Online scores → Turn on to share new results for this session. Turn off or restart to stop sharing. The browser game and iPhone versions before 1.1.1 post automatically. Posted scores, generated names and run details stay public beyond the 14-day League. Read about sharing and deletion."}}, {"@type": "Question", "name": "Does the excavation have a timer?", "acceptedAnswer": {"@type": "Answer", "text": "No. Excavations use a fixed swing budget, and the great-gem choice has no countdown. Rush orders and rare-gem choices have their own visible timers."}}, {"@type": "Question", "name": "Where is my progress saved?", "acceptedAnswer": {"@type": "Answer", "text": "Excavation records and other progress stay in the browser or app where you played. Clearing site data or deleting the app removes that local save. Excavation results stay on that device. Previously posted Daily scores remain on the leaderboard until you request removal."}}, {"@type": "Question", "name": "Does the browser version vibrate?", "acceptedAnswer": {"@type": "Answer", "text": "Chrome on supported Android devices can provide optional vibration. Turn Haptics off in Settings if you prefer. Safari on iPhone does not support browser vibration, so that switch is hidden there. The iPhone app has its own haptics setting."}}, {"@type": "Question", "name": "How were the art and music made?", "acceptedAnswer": {"@type": "Answer", "text": "The gems, rocks, mole and dragon use AI-generated artwork curated for the game. The four soundtrack recordings were generated with AI and prepared for the game, with separate music and sound volume controls."}}]}</script>
+<style>
+  .hero [data-product-film] {
+    display: inline-flex; align-items: center; gap: 9px; max-width: 100%; min-height: 44px; margin-top: 12px;
+    font-size: .92rem; font-weight: 650; line-height: 1.4; text-decoration: none; color: var(--lantern);
+  }
+  .hero [data-product-film] svg { flex: none; }
+  .hero [data-product-film] small { color: var(--muted-fg); font-size: .81rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .hero [data-product-film]:is(:hover,:focus-visible) span { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 600px) { .hero [data-product-film] { margin-top: 6px; font-size: .88rem; } }
+  @media (max-width: 719px) { .hero .container { row-gap: 12px; } }
+</style>
+<script src="/assets/films.js?v=20261230a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -251,6 +263,10 @@ main{container:burrow / inline-size}
           <a class="btn-primary" href="https://apps.apple.com/app/id6811351944">Download for iPhone <span aria-hidden="true">↗</span></a>
           <a class="btn-ghost" href="play/"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M2 1 15 8 2 15Z"/></svg> Play in your browser</a>
         </div>
+        <a data-product-film href="films/play-1230.mp4" data-poster="films/play-1230.webp" data-title="Gemburrow · The last order" data-note="Browser demo · Scripted taps" data-description="A player cracks stones and collects gems to fill the last orders of a perfect shift.">
+          <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 6.9 17 12l-7.5 5.1Z" fill="currentColor"/></svg>
+          <span>Watch a perfect dig</span><small>0:18</small>
+        </a>
       </div>
       <div>
         <div class="hero-scene">

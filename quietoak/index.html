@@ -823,6 +823,19 @@
   <link rel="stylesheet" href="woodland.css?v=bb2f1cef17d1">
 <link rel="stylesheet" href="/assets/preview.css?v=20261230map">
 <script defer src="/assets/preview.js?v=20261230map"></script>
+  <style>
+    .hero [data-product-film] {
+      display: inline-flex; align-items: center; gap: .55rem; max-width: 100%; min-height: 44px;
+      margin-top: 8px; color: var(--primary-dark); border-radius: 24px; text-decoration: none;
+      font-size: .92rem; line-height: 1.35; font-weight: 650;
+    }
+    .hero [data-product-film] svg { flex: none; }
+    .hero [data-product-film] small { font-size: .8rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .hero [data-product-film]:hover span { text-decoration: underline; text-underline-offset: .2em; }
+    .hero [data-product-film]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .hero [data-product-film] + .hero-note { margin-top: 4px; }
+  </style>
+  <script src="/assets/films.js?v=20261230a" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -870,6 +883,13 @@
             </a>
             <a href="#screens" class="btn-outline">See the app</a>
           </div>
+          <a data-product-film href="films/breathe-1230.mp4" data-poster="films/breathe-1230.webp"
+             data-title="Quietoak · Paced breathing" data-note="iPhone simulator · Silent demo"
+             data-description="Willow guides one inhale and one exhale as the breathing circle expands and contracts."
+             aria-label="Play video, Breathe with Willow, 16 seconds">
+            <svg aria-hidden="true" width="27" height="27" viewBox="0 0 28 28" fill="currentColor"><circle cx="14" cy="14" r="13" fill-opacity=".09" stroke="currentColor"/><path d="M11 8.5 20 14l-9 5.5Z"/></svg>
+            <span>Breathe with Willow</span><small aria-hidden="true">0:16</small>
+          </a>
           <p class="hero-note">Available on iPhone for adults 18+<br>Free skills, diary &amp; crisis kit · Self-help only</p>
         </div>
         <div class="hero-image"><span class="hero-preview-label">Willow · AI companion</span>

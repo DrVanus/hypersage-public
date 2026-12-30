@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#081c1e">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self' file:; img-src 'self' file:; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self' file:; img-src 'self' file:; script-src 'self' 'unsafe-inline'; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Alder Recovery Journal for iPhone · Sober days and craving log</title>
 <meta name="description" content="Track sober days, log a craving and look back at what helped. Preview Alder for iPhone, a free recovery journal for adults with optional AI replies.">
 <link rel="canonical" href="https://hypersage.ai/alder/">
@@ -281,6 +281,28 @@ dialog.preview-box[open] { display: grid; grid-template-rows: auto minmax(0,1fr)
   overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #acdfff;
 }
 </style>
+  <style>
+    .hero [data-product-film] {
+      display: inline-flex; align-items: center; gap: .55rem; max-width: 100%; min-height: 44px;
+      margin-top: 8px; color: var(--gold); border-radius: 24px; text-decoration: none;
+      font-size: .92rem; line-height: 1.35; font-weight: 650;
+    }
+    .hero [data-product-film] svg { flex: none; }
+    .hero [data-product-film] small { font-size: .8rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .hero [data-product-film]:hover span { text-decoration: underline; text-underline-offset: .2em; }
+    .hero [data-product-film]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .hero [data-product-film] + .tiny { margin-top: 0; }
+    @media (max-width: 680px) {
+      .hero [data-product-film] { color: #fff3d8; text-shadow: none; background: #081c1ecf; padding-inline: 10px 15px; }
+      .hero [data-product-film] + .tiny { margin-top: 5px; color: #fff; text-shadow: 0 1px 4px #071d1e, 0 1px 12px #071d1e; }
+      .hero .wrap { gap: 1.6rem; }
+    }
+    @media (max-width: 355px) {
+      .hero .action, .hero .subaction { font-size: .8rem; gap: .35rem; }
+      .hero .action { padding-inline: .8rem; }
+    }
+  </style>
+  <script src="/assets/films.js?v=20261230a" defer></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to content</a>
@@ -303,6 +325,13 @@ dialog.preview-box[open] { display: grid; grid-template-rows: auto minmax(0,1fr)
           <a class="action" href="#how">Try a sample week <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
           <a class="subaction" href="#privacy-spotlight"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg> Privacy &amp; AI</a>
         </div>
+        <a data-product-film href="films/wave-1230.mp4" data-poster="films/wave-1230.webp"
+           data-title="Alder · Urge surfing" data-note="App preview · Fictional entries · 18+"
+           data-description="A sample support plan leads to the first few seconds of a 20-minute urge surfing exercise."
+           aria-label="Play video, Watch urge surfing, 15 seconds">
+          <svg aria-hidden="true" width="27" height="27" viewBox="0 0 28 28" fill="currentColor"><circle cx="14" cy="14" r="13" fill-opacity=".09" stroke="currentColor"/><path d="M11 8.5 20 14l-9 5.5Z"/></svg>
+          <span>Watch urge surfing</span><small aria-hidden="true">0:15</small>
+        </a>
         <p class="tiny">iPhone preview with fictional entries</p>
       </div>
       <figure class="tour" aria-label="Alder preview with fictional entries">

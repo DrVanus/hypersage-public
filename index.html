@@ -1631,6 +1631,7 @@
       color: #fff4dc; height: 100%; font-variant-numeric: tabular-nums;
       background: linear-gradient(90deg,#170e1df2,#1e0e15b8), url('hexhunter/media/17/bridge-sm.webp') center / cover;
     }
+    .hunt-preview a[data-ratio] { background: linear-gradient(95deg,#0d0f1bed,#100f1b99),var(--film-still) center/cover; }
     .hunt-preview svg { color: #ffca77; }
     #product-nightshelf .hunt-preview a { background: linear-gradient(90deg,#161522ed,#0b07119e),url("nightshelf/shots/137/living-1-sm.webp") 50% 56% / cover; }
     #product-wingmate .hunt-preview a { background: linear-gradient(90deg,#15172df2,#251728c9),url("wingmate/assets/keyboard163/replies-poster.webp") center / cover; }
@@ -1650,6 +1651,10 @@
     #hunt-player video { display: block; margin: 0 auto; width: 100%; height: min(68vh, 728px); height: min(96dvh - 146px, 208vw, 810px); min-height: 145px; object-fit: contain; background: black; }
     #hunt-player:has(video[src$="living-covers.mp4"]) { width: min(96vw, 600px, max(315px, 64dvh - 94px)); }
     #hunt-player video[src$="living-covers.mp4"] { height: auto; aspect-ratio: 2/3; max-height: calc(96dvh - 140px); }
+    #hunt-player[data-shape] {width:min(96vw,1200px)}
+    #hunt-player[data-shape="book"] {width:min(96vw,720px, max(315px, 77dvh - 128px))}
+    #hunt-player[data-shape] video {height:auto;aspect-ratio:var(--movie-ratio);max-height:calc(96dvh - 148px)}
+    @media(max-height:500px){#hunt-player header,#hunt-player .film-notes{padding-block:1px}#hunt-player video,#hunt-player[data-shape] video{max-height:calc(96dvh - 96px);min-height:0}}
     #hunt-player .film-notes { color: #c9bed6; font-size: .78rem; line-height: 1.4; }
     #hunt-player a { color: #ffda9f; text-decoration: underline; text-underline-offset: 4px; }
 
@@ -1955,6 +1960,7 @@
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="6" y="3" width="15" height="15" rx="3"/><circle cx="11" cy="8" r="1.2"/><path d="m6 16 5-4 3 2 3-4 4 5M3 7v11a3 3 0 0 0 3 3h11"/></svg>
               Screenshots
             </a>
+            <div class="hunt-preview"><a style="--film-still:url('assets/showcase/film-strips/saffra.webp')" href="saffra/films/pasta-1230.mp4" data-studio-film data-poster="saffra/films/pasta-1230.webp" data-title="Saffra · Aglio e olio" data-note="Cooking Mode · Screenshot tour" data-description="Make spaghetti with olive oil, garlic, chili flakes and parsley in four steps." data-ratio="0.8" title="Watch Saffra · Aglio e olio, 18 seconds" aria-label="Watch Saffra · Aglio e olio, 18 seconds"><svg aria-hidden="true" width="15" height="17" viewBox="0 0 15 17" fill="currentColor"><path d="M2 1v15l12-7.5Z"/></svg><span>0:18</span></a></div>
           </div>
           <div class="foot">
             <a class="app-store" aria-label="Download on the App Store: Saffra (opens in a new tab)" href="https://apps.apple.com/app/id6792760857" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
@@ -1982,6 +1988,7 @@
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="6" y="3" width="15" height="15" rx="3"/><circle cx="11" cy="8" r="1.2"/><path d="m6 16 5-4 3 2 3-4 4 5M3 7v11a3 3 0 0 0 3 3h11"/></svg>
               Screenshots
             </a>
+            <div class="hunt-preview"><a style="--film-still:url('assets/showcase/film-strips/storyvault.webp')" href="storyvault/films/wonderland-1230.mp4" data-studio-film data-poster="storyvault/films/wonderland-1230.webp" data-title="StoryVault · Alice in Wonderland" data-note="Home animation · StoryVault 1.3.11" data-description="A pocket watch rises from the pages of Alice’s Adventures in Wonderland." data-ratio="1.7647" title="Watch StoryVault · Alice in Wonderland, 18 seconds" aria-label="Watch StoryVault · Alice in Wonderland, 18 seconds"><svg aria-hidden="true" width="15" height="17" viewBox="0 0 15 17" fill="currentColor"><path d="M2 1v15l12-7.5Z"/></svg><span>0:18</span></a></div>
           </div>
           <div class="foot">
             <a class="app-store" aria-label="Download on the App Store: StoryVault (opens in a new tab)" href="https://apps.apple.com/app/id6792759454" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
@@ -2008,6 +2015,7 @@
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="6" y="3" width="15" height="15" rx="3"/><circle cx="11" cy="8" r="1.2"/><path d="m6 16 5-4 3 2 3-4 4 5M3 7v11a3 3 0 0 0 3 3h11"/></svg>
               Screenshots
             </a>
+            <div class="hunt-preview"><a style="--film-still:url('assets/showcase/film-strips/rowan.webp')" href="rowan/films/visit-1230.mp4" data-studio-film data-poster="rowan/films/visit-1230.webp" data-title="Rowan · A visit brief" data-note="Fictional diary entry · App demo" data-description="Log a headache and pin the entry to a visit brief." data-ratio="0.4607" title="Watch Rowan · A visit brief, 18 seconds" aria-label="Watch Rowan · A visit brief, 18 seconds"><svg aria-hidden="true" width="15" height="17" viewBox="0 0 15 17" fill="currentColor"><path d="M2 1v15l12-7.5Z"/></svg><span>0:18</span></a></div>
           </div>
           <div class="foot">
             <a class="app-store" aria-label="Download on the App Store: Rowan (opens in a new tab)" href="https://apps.apple.com/app/id6797693737" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
@@ -2035,6 +2043,7 @@
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="6" y="3" width="15" height="15" rx="3"/><circle cx="11" cy="8" r="1.2"/><path d="m6 16 5-4 3 2 3-4 4 5M3 7v11a3 3 0 0 0 3 3h11"/></svg>
               Screenshots
             </a>
+            <div class="hunt-preview"><a style="--film-still:url('assets/showcase/film-strips/cryptosage.webp')" href="assets/showcase/cryptosage/market-1230.mp4" data-studio-film data-poster="assets/showcase/cryptosage/market-1230.webp" data-title="CryptoSage AI · The 24-hour heat map" data-note="iPhone simulator · Historical prices" data-description="From a Bitcoin and Ether watchlist to sentiment and the 24-hour heat map." data-ratio="0.4597" title="Watch CryptoSage AI · The 24-hour heat map, 12 seconds" aria-label="Watch CryptoSage AI · The 24-hour heat map, 12 seconds"><svg aria-hidden="true" width="15" height="17" viewBox="0 0 15 17" fill="currentColor"><path d="M2 1v15l12-7.5Z"/></svg><span>0:12</span></a></div>
           </div>
           <div class="foot">
             <a class="app-store" aria-label="Download on the App Store: CryptoSage AI (opens in a new tab)" href="https://apps.apple.com/app/id6792761331" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
@@ -2088,6 +2097,7 @@
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="6" y="3" width="15" height="15" rx="3"/><circle cx="11" cy="8" r="1.2"/><path d="m6 16 5-4 3 2 3-4 4 5M3 7v11a3 3 0 0 0 3 3h11"/></svg>
               Screenshots
             </a>
+            <div class="hunt-preview"><a style="--film-still:url('assets/showcase/film-strips/gemburrow.webp')" href="gemburrow/films/play-1230.mp4" data-studio-film data-poster="gemburrow/films/play-1230.webp" data-title="Gemburrow · The last order" data-note="Browser demo · Scripted inputs" data-description="Dig through the jar and finish the last of ten orders." data-ratio="0.4621" title="Watch Gemburrow · The last order, 18 seconds" aria-label="Watch Gemburrow · The last order, 18 seconds"><svg aria-hidden="true" width="15" height="17" viewBox="0 0 15 17" fill="currentColor"><path d="M2 1v15l12-7.5Z"/></svg><span>0:18</span></a></div>
           </div>
           <div class="foot dual-platform">
             <a class="link download-ios" href="https://apps.apple.com/app/id6811351944" aria-label="Download Gemburrow for iPhone">iPhone <span aria-hidden="true">↗</span></a>
@@ -2116,6 +2126,7 @@
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="6" y="3" width="15" height="15" rx="3"/><circle cx="11" cy="8" r="1.2"/><path d="m6 16 5-4 3 2 3-4 4 5M3 7v11a3 3 0 0 0 3 3h11"/></svg>
               Screenshots
             </a>
+            <div class="hunt-preview"><a style="--film-still:url('assets/showcase/film-strips/waddleton.webp')" href="waddleton/films/play-1230.mp4" data-studio-film data-poster="waddleton/films/play-1230.webp" data-title="Waddleton · Bonkberg and Ice Fishing" data-note="Gameplay demo · Staged Bonkberg opponents" data-description="Play Bonkberg with staged opponents, then cast a line through the ice." data-ratio="0.4621" title="Watch Waddleton · Bonkberg and Ice Fishing, 19 seconds" aria-label="Watch Waddleton · Bonkberg and Ice Fishing, 19 seconds"><svg aria-hidden="true" width="15" height="17" viewBox="0 0 15 17" fill="currentColor"><path d="M2 1v15l12-7.5Z"/></svg><span>0:19</span></a></div>
           </div>
           <div class="foot">
             <a class="btn-store" aria-label="Play free: Waddleton (opens in a new tab)" href="https://waddleton.pages.dev/" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"><path d="M5 3 17 10 5 17Z"/></svg>Play free</a>
@@ -2143,6 +2154,7 @@
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="6" y="3" width="15" height="15" rx="3"/><circle cx="11" cy="8" r="1.2"/><path d="m6 16 5-4 3 2 3-4 4 5M3 7v11a3 3 0 0 0 3 3h11"/></svg>
               Screenshots
             </a>
+            <div class="hunt-preview"><a style="--film-still:url('assets/showcase/film-strips/hoardling.webp')" href="hoardling/films/play-1230.mp4" data-studio-film data-poster="hoardling/films/play-1230.webp" data-title="Hoardling · Defend the third wave" data-note="Two-player browser demo · Scripted inputs" data-description="Protect the hoard in a private two-player demo at the game’s 2× speed." data-ratio="0.4614" title="Watch Hoardling · Defend the third wave, 18 seconds" aria-label="Watch Hoardling · Defend the third wave, 18 seconds"><svg aria-hidden="true" width="15" height="17" viewBox="0 0 15 17" fill="currentColor"><path d="M2 1v15l12-7.5Z"/></svg><span>0:18</span></a></div>
           </div>
           <div class="foot">
             <a class="btn-store" aria-label="Play free: Hoardling (opens in a new tab)" href="hoardling/play/?v=d639f8d39b" target="_blank" rel="noopener"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"><path d="M5 3 17 10 5 17Z"/></svg>Play free</a>
@@ -2169,6 +2181,7 @@
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="6" y="3" width="15" height="15" rx="3"/><circle cx="11" cy="8" r="1.2"/><path d="m6 16 5-4 3 2 3-4 4 5M3 7v11a3 3 0 0 0 3 3h11"/></svg>
               Screenshots
             </a>
+            <div class="hunt-preview"><a style="--film-still:url('assets/showcase/film-strips/fleet.webp')" href="fleet-app/films/workspace-1230.mp4" data-studio-film data-poster="fleet-app/films/workspace-1230.webp" data-title="Fleet · The demo workspace" data-note="Fleet for Mac · Sample data" data-description="Switch to seven days, then check Apps, Reports and Activity in the offline sample dashboard." data-ratio="1.4222" title="Watch Fleet · The demo workspace, 16 seconds" aria-label="Watch Fleet · The demo workspace, 16 seconds"><svg aria-hidden="true" width="15" height="17" viewBox="0 0 15 17" fill="currentColor"><path d="M2 1v15l12-7.5Z"/></svg><span>0:16</span></a></div>
           </div>
           <div class="foot">
             <a class="btn-store" aria-label="Free for Mac, download Fleet" href="fleet-app/#download"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"><path d="M9 3h2v8.2l3.3-3.3 1.4 1.4L10 15 4.3 9.3l1.4-1.4L9 11.2V3zM4 16.4h12v1.8H4z"/></svg>Free for Mac</a>
@@ -2195,6 +2208,7 @@
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="6" y="3" width="15" height="15" rx="3"/><circle cx="11" cy="8" r="1.2"/><path d="m6 16 5-4 3 2 3-4 4 5M3 7v11a3 3 0 0 0 3 3h11"/></svg>
               Screenshots
             </a>
+            <div class="hunt-preview"><a style="--film-still:url('assets/showcase/film-strips/loam.webp')" href="loam/films/tidy-1230.mp4" data-studio-film data-poster="loam/films/tidy-1230.webp" data-title="Loam · The Review desk" data-note="Sample notes · Local suggestions" data-description="Review suggested edits to sample notes, then open the kitchen project." data-ratio="0.4607" title="Watch Loam · The Review desk, 13 seconds" aria-label="Watch Loam · The Review desk, 13 seconds"><svg aria-hidden="true" width="15" height="17" viewBox="0 0 15 17" fill="currentColor"><path d="M2 1v15l12-7.5Z"/></svg><span>0:13</span></a></div>
           </div>
           <div class="foot">
             <a class="app-store" aria-label="Download on the App Store: Loam (opens in a new tab)" href="https://apps.apple.com/app/id6811351868" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
@@ -2221,6 +2235,7 @@
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="6" y="3" width="15" height="15" rx="3"/><circle cx="11" cy="8" r="1.2"/><path d="m6 16 5-4 3 2 3-4 4 5M3 7v11a3 3 0 0 0 3 3h11"/></svg>
               Screenshots
             </a>
+            <div class="hunt-preview"><a style="--film-still:url('assets/showcase/film-strips/quietoak.webp')" href="quietoak/films/breathe-1230.mp4" data-studio-film data-poster="quietoak/films/breathe-1230.webp" data-title="Quietoak · Paced breathing" data-note="iPhone simulator · Practice excerpt" data-description="Follow Willow through one inhale and one exhale." data-ratio="0.4598" title="Watch Quietoak · Paced breathing, 16 seconds" aria-label="Watch Quietoak · Paced breathing, 16 seconds"><svg aria-hidden="true" width="15" height="17" viewBox="0 0 15 17" fill="currentColor"><path d="M2 1v15l12-7.5Z"/></svg><span>0:16</span></a></div>
           </div>
           <div class="foot">
             <a class="app-store" aria-label="Download on the App Store: Quietoak (opens in a new tab)" href="https://apps.apple.com/app/id6792797107" target="_blank" rel="noopener"><img src="badges/download-on-the-app-store.svg" alt="Download on the App Store" width="132" height="44" loading="lazy"></a>
@@ -2247,6 +2262,7 @@
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="6" y="3" width="15" height="15" rx="3"/><circle cx="11" cy="8" r="1.2"/><path d="m6 16 5-4 3 2 3-4 4 5M3 7v11a3 3 0 0 0 3 3h11"/></svg>
               Screenshots
             </a>
+            <div class="hunt-preview"><a style="--film-still:url('assets/showcase/film-strips/studyden.webp')" href="studyden/films/lesson-1230.mp4" data-studio-film data-poster="studyden/films/lesson-1230.webp" data-title="StudyDen · How memory works" data-note="App preview · Sample lesson" data-description="Turn a short psychology note into four study cards and reveal a flashcard answer." data-ratio="0.4605" title="Watch StudyDen · How memory works, 14 seconds" aria-label="Watch StudyDen · How memory works, 14 seconds"><svg aria-hidden="true" width="15" height="17" viewBox="0 0 15 17" fill="currentColor"><path d="M2 1v15l12-7.5Z"/></svg><span>0:14</span></a></div>
           </div>
           <div class="foot">
             <a class="link" aria-label="Learn more about StudyDen" href="studyden/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
@@ -2272,6 +2288,7 @@
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="6" y="3" width="15" height="15" rx="3"/><circle cx="11" cy="8" r="1.2"/><path d="m6 16 5-4 3 2 3-4 4 5M3 7v11a3 3 0 0 0 3 3h11"/></svg>
               Screenshots
             </a>
+            <div class="hunt-preview"><a style="--film-still:url('assets/showcase/film-strips/holohound.webp')" href="holohound/films/market-1230.mp4" data-studio-film data-poster="holohound/films/market-1230.webp" data-title="Holohound · Explore the market" data-note="iPhone preview · Simulator" data-description="Browse two card markets and start a store stock check with Hound." data-ratio="0.46" title="Watch Holohound · Explore the market, 15 seconds" aria-label="Watch Holohound · Explore the market, 15 seconds"><svg aria-hidden="true" width="15" height="17" viewBox="0 0 15 17" fill="currentColor"><path d="M2 1v15l12-7.5Z"/></svg><span>0:15</span></a></div>
           </div>
           <div class="foot">
             <a class="btn-store" href="holohound/deals/" aria-label="Find deals on Pokémon and Magic cards with Holohound"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 3h9l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.4"/></svg>Find deals</a>
@@ -2298,6 +2315,7 @@
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="6" y="3" width="15" height="15" rx="3"/><circle cx="11" cy="8" r="1.2"/><path d="m6 16 5-4 3 2 3-4 4 5M3 7v11a3 3 0 0 0 3 3h11"/></svg>
               Screenshots
             </a>
+            <div class="hunt-preview"><a style="--film-still:url('assets/showcase/film-strips/alder.webp')" href="alder/films/wave-1230.mp4" data-studio-film data-poster="alder/films/wave-1230.webp" data-title="Alder · Urge surfing" data-note="App preview · Fictional entries · 18+" data-description="Open a support plan and begin an urge-surfing exercise." data-ratio="0.4607" title="Watch Alder · Urge surfing, 15 seconds" aria-label="Watch Alder · Urge surfing, 15 seconds"><svg aria-hidden="true" width="15" height="17" viewBox="0 0 15 17" fill="currentColor"><path d="M2 1v15l12-7.5Z"/></svg><span>0:15</span></a></div>
           </div>
           <div class="foot">
             <a class="link" aria-label="Learn more about Alder" href="alder/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
@@ -2323,6 +2341,7 @@
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="6" y="3" width="15" height="15" rx="3"/><circle cx="11" cy="8" r="1.2"/><path d="m6 16 5-4 3 2 3-4 4 5M3 7v11a3 3 0 0 0 3 3h11"/></svg>
               Screenshots
             </a>
+            <div class="hunt-preview"><a style="--film-still:url('assets/showcase/film-strips/mythkin.webp')" href="mythkin/films/casebook-1230.mp4" data-studio-film data-poster="mythkin/films/casebook-1230.webp" data-title="Mythkin · The Silent Bell" data-note="Casebook preview · Ages 18+" data-description="Read the witness accounts and rebuild the timeline of a mystery in Athena’s library." data-ratio="0.5179" title="Watch Mythkin · The Silent Bell, 17 seconds" aria-label="Watch Mythkin · The Silent Bell, 17 seconds"><svg aria-hidden="true" width="15" height="17" viewBox="0 0 15 17" fill="currentColor"><path d="M2 1v15l12-7.5Z"/></svg><span>0:17</span></a></div>
           </div>
           <div class="foot">
             <a class="link" aria-label="Learn more about Mythkin" href="mythkin/">Learn more <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
@@ -3461,6 +3480,11 @@
           event.preventDefault();
           opener = link;
           document.querySelectorAll('audio').forEach(function (audio) { audio.pause(); });
+          var ratio = Number(link.dataset.ratio);
+          if (ratio > .65) {
+            dialog.dataset.shape = ratio > 1 ? 'wide' : 'book';
+            dialog.style.setProperty('--movie-ratio',ratio);
+          } else dialog.removeAttribute('data-shape');
           title.textContent = link.dataset.title || defaults.title;
           note.textContent = link.dataset.note || defaults.note;
           openFile.href = link.href;

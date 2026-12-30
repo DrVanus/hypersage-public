@@ -835,6 +835,20 @@
 .screens-row .screen-fig { --tilt:0deg !important; }
 .screens-row a img { border-radius:11% / 5%; }
 </style>
+  <style>
+    .hero [data-product-film] {
+      display: inline-flex; align-items: center; gap: .55rem; max-width: 100%; min-height: 44px;
+      margin-top: 8px; color: var(--tint-ink); border-radius: 24px; text-decoration: none;
+      font-size: .92rem; line-height: 1.35; font-weight: 650;
+    }
+    .hero [data-product-film] svg { flex: none; }
+    .hero [data-product-film] small { font-size: .8rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .hero [data-product-film]:hover span { text-decoration: underline; text-underline-offset: .2em; }
+    .hero [data-product-film]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .hero .hero-buttons { margin-bottom: 0; }
+    @media (max-width: 360px) { .hero-buttons > a { flex-basis: 7.5rem; } }
+  </style>
+  <script src="/assets/films.js?v=20261230a" defer></script>
 </head>
 <body>
 
@@ -884,8 +898,15 @@
               <span>App Store</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <a href="#screens" class="btn-outline">Watch the demo</a>
+            <a href="#screens" class="btn-outline">See four fixes</a>
           </div>
+          <a data-product-film href="films/tidy-1230.mp4" data-poster="films/tidy-1230.webp"
+             data-title="Loam · The Review desk" data-note="Sample notes · Local suggestions"
+             data-description="The Review desk shows spelling corrections. After approving the suggestions, the writer opens the updated kitchen renovation note."
+             aria-label="Play video, Watch Loam tidy notes, 13 seconds">
+            <svg aria-hidden="true" width="27" height="27" viewBox="0 0 28 28" fill="currentColor"><circle cx="14" cy="14" r="13" fill-opacity=".09" stroke="currentColor"/><path d="M11 8.5 20 14l-9 5.5Z"/></svg>
+            <span>Watch Loam tidy notes</span><small aria-hidden="true">0:13</small>
+          </a>
           <p class="hero-note">Basic edits happen on your iPhone. Turn on optional AI chat to ask about your notes. Tap a source to read the original.</p>
         </div>
         <div class="hero-image">
