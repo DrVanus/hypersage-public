@@ -1704,6 +1704,84 @@
       .hero .lede { margin-bottom: 16px; }
     }
   </style>
+  <style id="social-styles">
+    /* Public profile directory. The links work without filters or scripts. */
+    #social {
+      border-block: 1px solid var(--line); scroll-margin-top: max(76px,5rem);
+      background: radial-gradient(ellipse 56% 50% at 12% 0%, #2dd4bf09, transparent),
+                  radial-gradient(ellipse 54% 42% at 82% 6%, #a78bfa0d, transparent);
+      padding: clamp(44px, 6vw, 80px) 0;
+      overflow-wrap: anywhere;
+    }
+    #social [hidden] { display: none !important; }
+    #social .social-lead { display: flex; flex-flow: row wrap; gap: 14px 32px; align-items: end; justify-content: space-between; }
+    #social h2 { font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.12; letter-spacing: -.045em; font-weight: 600; margin-top: 10px; }
+    #social .social-lead p { color: var(--muted); max-width: 32em; line-height: 1.55; }
+    #social .social-studio { margin: 28px 0 40px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+    #social .social-studio a {
+      display: flex; gap: 13px; align-items: center; min-height: 78px; padding: 16px 20px;
+      border-radius: 16px; border: 1px solid var(--line-strong); background: linear-gradient(112deg, #141f2c, var(--panel)); line-height: 1.35;
+    }
+    #social .social-studio a:hover { border-color: var(--brand-a); }
+    #social .social-studio a::after { margin-left: auto; content: "↗"; color: var(--brand-a); font-size: 1.15rem; }
+    #social .social-studio strong, #social .social-title { display: block; font-weight: 600; font-size: 1.03rem; letter-spacing: -.02em; }
+    #social small { display: block; margin-top: 4px; font-size: .86rem; color: var(--muted); line-height: 1.45; }
+    #social .social-picker { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px 22px; margin-bottom: 10px; }
+    #social h3 { font-size: 1.25rem; font-weight: 600; }
+    #social .social-filter { position: relative; max-width: 100%; }
+    #social .social-filter::after { content: ""; position: absolute; right: 16px; top: calc(50% - 5px); width: 7px; height: 7px; border: solid var(--brand-a); border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }
+    #social select {
+      -webkit-appearance: none; appearance: none; width: 100%;
+      border: 1px solid var(--line-strong); color: var(--fg); background: var(--panel); border-radius: 10px;
+      min-height: 44px; max-width: 100%; font: inherit; font-size: 1rem; padding: 7px 44px 7px 14px; cursor: pointer;
+    }
+    #social .social-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: clamp(24px,4vw,58px); list-style: none; }
+    #social li {
+      container: profile / inline-size;
+      display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--line-strong); padding: 16px 0; gap: 6px 12px;
+    }
+    #social .social-product { display: flex; gap: 14px; align-items: center; min-height: 48px; line-height: 1.25; }
+    #social .social-product img { width: 48px; height: 48px; border-radius: 23%; box-shadow: 0 4px 12px #0003; }
+    #social .social-accounts { display: flex; flex-wrap: wrap; column-gap: 18px; align-items: center; }
+    #social .social-accounts a, #social .social-all, .catalog-social {
+      display: inline-flex; align-items: center; min-height: 44px; gap: 5px; color: var(--brand-a);
+      font-size: .9rem; font-weight: 550; line-height: 1.4; border-radius: 6px;
+    }
+    #social .social-accounts a { color: var(--fg); }
+    #social .social-accounts a span { color: var(--brand-a); }
+    #social .social-accounts a:hover, #social a:hover .social-title, #social .social-all:hover, .catalog-social:hover {
+      color: var(--brand-a); text-decoration: underline; text-underline-offset: .25em;
+    }
+    #social .social-all { margin-top: 14px; }
+    #social :focus-visible, .catalog-social:focus-visible { outline: 3px solid var(--brand-a); outline-offset: 3px; }
+    @container profile (max-width: 31rem) {
+      #social .social-accounts { flex-basis: 100%; padding-left: 62px; }
+    }
+    @container profile (max-width: 20.5rem) {
+      #social .social-accounts { padding-left: 0; }
+    }
+    @media (max-width: 51rem) { #social .social-grid { grid-template-columns: minmax(0,1fr); } }
+    @media (max-width: 48rem) {
+      #social .social-studio { grid-template-columns: minmax(0,1fr); gap: 8px; margin: 20px 0 30px; }
+      #social .social-studio a { min-height: 54px; padding: 10px 14px; border-radius: 12px; }
+      #social .social-studio a > span { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; }
+      #social .social-studio small { margin: 0; }
+    }
+    @media (max-width: 25rem) {
+      #social .social-picker { align-items: stretch; flex-direction: column; }
+      #social .social-product { gap: 12px; }
+      #social .social-accounts { gap: 0 13px; }
+    }
+    @media (max-height: 35rem) { .mobile-links { max-height: 72vh; overflow-y: auto; } }
+    @media (forced-colors: active) {
+      #social .social-studio a, #social li { border-color: CanvasText; }
+      #social a, #social a span, .catalog-social { color: LinkText; }
+    }
+    /* Allow space for the Social link before switching to the compact menu. */
+    @container site-nav (max-width: 60rem) { nav .links { gap: 16px; } }
+    @container site-nav (max-width: 55rem) { nav .links { display: none; } .mobile-menu { display: block; } }
+  </style>
   <link rel="stylesheet" href="assets/voice-sampler.css?v=20261214plus">
   <script>
     /* Enable reveal only when motion is welcome and the API exists — otherwise
@@ -1734,6 +1812,7 @@
         <a href="#ai">AI features</a>
         <a href="#voices">Voices</a>
         <a href="#about">Studio</a>
+        <a href="#social">Social</a>
         <a href="support.html">Support</a>
         <a href="#contact" class="btn btn-ghost">Get in touch</a>
       </div>
@@ -1744,6 +1823,7 @@
           <a href="#ai">AI features</a>
           <a href="#voices">Voices</a>
           <a href="#about">Studio</a>
+          <a href="#social">Social</a>
           <a href="support.html">Support</a>
           <a href="#contact">Get in touch</a>
         </div>
@@ -1873,6 +1953,7 @@
         <h2>Everything we make.</h2>
         
         <p>Find an app or game, then open its screenshots to see how it works.</p>
+        <a class="catalog-social" href="#social">Find our social profiles <span aria-hidden="true">↓</span></a>
       </div>
 
       <div class="product-filters" hidden role="group" aria-label="Filter products">
@@ -2694,6 +2775,94 @@
     </div>
   </section>
 
+  <section class="block" id="social" aria-labelledby="social-heading">
+    <div class="container">
+      <div class="social-lead">
+        <div><span class="eyebrow">HyperSage AI Labs</span><h2 id="social-heading">Find us on social.</h2></div>
+        <p>Follow the studio for new releases, gameplay and app tips, or pick a favorite below.</p>
+      </div>
+      <nav class="social-studio" aria-label="Studio profiles">
+        <a href="https://www.youtube.com/@HyperSageAI" aria-label="HyperSage AI Labs on YouTube · @HyperSageAI" title="@HyperSageAI" rel="noreferrer" data-platform="YouTube"><span><strong>YouTube</strong><small>@HyperSageAI</small></span></a>
+        <a href="https://www.tiktok.com/@hypersageailabs" aria-label="HyperSage AI Labs on TikTok · @hypersageailabs" title="@hypersageailabs" rel="noreferrer" data-platform="TikTok"><span><strong>TikTok</strong><small>@hypersageailabs</small></span></a>
+        <a href="https://x.com/HyperSageAILabs" aria-label="HyperSage AI Labs on X · @HyperSageAILabs" title="@HyperSageAILabs" rel="noreferrer" data-platform="X"><span><strong>X</strong><small>@HyperSageAILabs</small></span></a>
+      </nav>
+      <div class="social-picker">
+        <h3 id="social-products">Apps &amp; games</h3>
+        <div class="social-filter" hidden><select id="social-platform" aria-label="Filter app and game profiles by platform">
+          <option value="">All platforms</option>
+          <option>Instagram</option><option>TikTok</option><option>X</option><option>YouTube</option>
+        </select></div>
+      </div>
+      <ul class="social-grid" aria-labelledby="social-products" role="list">
+        <li>
+          <a class="social-product" href="https://hypersage.ai/nightshelf/" aria-label="Explore Nightshelf"><img src="icons/nightshelf.webp?v=dcd07f12c82b" alt="" width="48" height="48" loading="lazy"><span><span class="social-title">Nightshelf</span><small>Books and bedtime stories</small></span></a>
+          <div class="social-accounts"><a href="https://www.instagram.com/nightshelfapp/" aria-label="Nightshelf on Instagram · @nightshelfapp" title="@nightshelfapp" rel="noreferrer" data-platform="Instagram">Instagram <span aria-hidden="true">↗</span></a><a href="https://www.tiktok.com/@nightshelfapp" aria-label="Nightshelf on TikTok · @nightshelfapp" title="@nightshelfapp" rel="noreferrer" data-platform="TikTok">TikTok <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li>
+          <a class="social-product" href="https://hypersage.ai/hexhunter/" aria-label="Explore Hexhunter"><img src="icons/hexhunter.webp" alt="" width="48" height="48" loading="lazy"><span><span class="social-title">Hexhunter</span><small>Horde survival</small></span></a>
+          <div class="social-accounts"><a href="https://www.instagram.com/hexhuntergame/" aria-label="Hexhunter on Instagram · @hexhuntergame" title="@hexhuntergame" rel="noreferrer" data-platform="Instagram">Instagram <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li>
+          <a class="social-product" href="https://hypersage.ai/wingmate/" aria-label="Explore Wingmate"><img src="icons/wingmate.webp?v=20261213wm" alt="" width="48" height="48" loading="lazy"><span><span class="social-title">Wingmate</span><small>Dating and conversation</small></span></a>
+          <div class="social-accounts"><a href="https://www.instagram.com/wingmatedatingcoach/" aria-label="Wingmate on Instagram · @wingmatedatingcoach" title="@wingmatedatingcoach" rel="noreferrer" data-platform="Instagram">Instagram <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li>
+          <a class="social-product" href="https://hypersage.ai/gemburrow/" aria-label="Explore Gemburrow"><img src="icons/gemburrow.webp?v=20261227a" alt="" width="48" height="48" loading="lazy"><span><span class="social-title">Gemburrow</span><small>Gem puzzles</small></span></a>
+          <div class="social-accounts"><a href="https://www.instagram.com/gemburrow/" aria-label="Gemburrow on Instagram · @gemburrow" title="@gemburrow" rel="noreferrer" data-platform="Instagram">Instagram <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li>
+          <a class="social-product" href="https://hypersage.ai/saffra/" aria-label="Explore Saffra"><img src="icons/saffra.webp?v=20261211c" alt="" width="48" height="48" loading="lazy"><span><span class="social-title">Saffra</span><small>Recipes and meal ideas</small></span></a>
+          <div class="social-accounts"><a href="https://www.instagram.com/chefsaffra/" aria-label="Saffra on Instagram · @chefsaffra" title="@chefsaffra" rel="noreferrer" data-platform="Instagram">Instagram <span aria-hidden="true">↗</span></a><a href="https://x.com/ChefSaffra" aria-label="Saffra on X · @ChefSaffra" title="@ChefSaffra" rel="noreferrer" data-platform="X">X <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li>
+          <a class="social-product" href="https://hypersage.ai/waddleton/" aria-label="Explore Waddleton"><img src="icons/waddleton.webp" alt="" width="48" height="48" loading="lazy"><span><span class="social-title">Waddleton</span><small>A social world for penguins</small></span></a>
+          <div class="social-accounts"><a href="https://www.instagram.com/playwaddleton/" aria-label="Waddleton on Instagram · @playwaddleton" title="@playwaddleton" rel="noreferrer" data-platform="Instagram">Instagram <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li>
+          <a class="social-product" href="https://hypersage.ai/loam/" aria-label="Explore Loam"><img src="icons/loam.webp" alt="" width="48" height="48" loading="lazy"><span><span class="social-title">Loam</span><small>Notes and ideas</small></span></a>
+          <div class="social-accounts"><a href="https://www.instagram.com/loamnotesapp/" aria-label="Loam on Instagram · @loamnotesapp" title="@loamnotesapp" rel="noreferrer" data-platform="Instagram">Instagram <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li>
+          <a class="social-product" href="https://hypersage.ai/quietoak/" aria-label="Explore Quietoak"><img src="icons/quietoak.webp?v=6e628148d13e" alt="" width="48" height="48" loading="lazy"><span><span class="social-title">Quietoak</span><small>Mood diary and daily skills</small></span></a>
+          <div class="social-accounts"><a href="https://www.instagram.com/quietoakapp/" aria-label="Quietoak on Instagram · @quietoakapp" title="@quietoakapp" rel="noreferrer" data-platform="Instagram">Instagram <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li>
+          <a class="social-product" href="https://hypersage.ai/rowan/" aria-label="Explore Rowan"><img src="icons/rowan.webp" alt="" width="48" height="48" loading="lazy"><span><span class="social-title">Rowan</span><small>Symptom and visit diary</small></span></a>
+          <div class="social-accounts"><a href="https://www.instagram.com/rowanvisitapp/" aria-label="Rowan on Instagram · @rowanvisitapp" title="@rowanvisitapp" rel="noreferrer" data-platform="Instagram">Instagram <span aria-hidden="true">↗</span></a></div>
+        </li>
+        <li>
+          <a class="social-product" href="https://cryptosageai.io/" aria-label="Explore CryptoSage AI"><img src="icons/cryptosage.webp" alt="" width="48" height="48" loading="lazy"><span><span class="social-title">CryptoSage AI</span><small>Crypto portfolio tracking</small></span></a>
+          <div class="social-accounts"><a href="https://www.instagram.com/cryptosageai/" aria-label="CryptoSage AI on Instagram · @cryptosageai" title="@cryptosageai" rel="noreferrer" data-platform="Instagram">Instagram <span aria-hidden="true">↗</span></a><a href="https://www.youtube.com/channel/UCsMZiB2QT9Drp-TgMawomSA" aria-label="CryptoSage AI on YouTube · @CryptoSageAl" title="@CryptoSageAl" rel="noreferrer" data-platform="YouTube">YouTube <span aria-hidden="true">↗</span></a><a href="https://x.com/CryptoSageAI" aria-label="CryptoSage AI on X · @CryptoSageAI" title="@CryptoSageAI" rel="noreferrer" data-platform="X">X <span aria-hidden="true">↗</span></a></div>
+        </li>
+      </ul>
+      <span id="social-result" class="sr-only" role="status"></span>
+      <a class="social-all" href="#products">Explore all products <span aria-hidden="true">↑</span></a>
+    </div>
+  </section>
+  <script>
+    (function () {
+      var picker = document.getElementById('social-platform');
+      var rows = document.querySelectorAll('#social .social-grid li');
+      function updateProfiles() {
+        var count = 0;
+        rows.forEach(function (row) {
+          var show = false;
+          row.querySelectorAll('[data-platform]').forEach(function (link) {
+            link.hidden = !!picker.value && picker.value !== link.dataset.platform;
+            if (!link.hidden) show = true;
+          });
+          row.hidden = !show;
+          if (show) count++;
+        });
+        document.getElementById('social-result').textContent = count + (count === 1 ? ' product' : ' products') +
+          (picker.value ? ' on ' + picker.value : ' across all platforms');
+      }
+      picker.addEventListener('change', updateProfiles);
+      picker.parentElement.hidden = false;
+      updateProfiles();
+    }());
+  </script>
+
   <section class="cta" id="contact">
     <div class="container">
       <span class="eyebrow">Contact</span>
@@ -2734,6 +2903,7 @@
         <div class="f-col">
           <h3>Explore</h3>
           <a href="#products">Products</a>
+          <a href="#social">Social profiles</a>
           <a href="#ai">AI features</a>
           <a href="#voices">Voices</a>
           <a href="#about">Studio</a>
