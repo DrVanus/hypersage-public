@@ -42,7 +42,7 @@
 <main id="main" tabindex="-1">
   <div class="container">
     <h1>Privacy Policy</h1>
-    <p class="last-updated">Last updated: December 28, 2026</p>
+    <p class="last-updated">Last updated: January 1, 2027</p>
 
     <div class="draft-note">
       This policy covers the Saffra iOS app, and the email addresses collected by the early-access list this website ran until 26 August 2026. The website's own pages are covered by the <a href="https://hypersage.ai/privacy.html">HyperSage AI Labs website policy</a>. We will flag material changes here and in-app before they take effect.
@@ -61,16 +61,19 @@
     </ul>
 
     <h2 id="ai-choices">Your permission for AI features</h2>
-    <p><strong>In Saffra 1.5</strong>, you can choose <strong>Continue without AI</strong> or <strong>Allow AI data sharing</strong>. Before allowing sharing, choose whether to include either of these optional features. Both switches start off.</p>
+    <p>During setup in Saffra 1.5.1, choose <strong>Continue without AI</strong> or <strong>Allow AI data sharing</strong>. You can save allergies and food preferences to your account either way. Saving them does not authorize AI sharing. If you allow AI cooking help, OpenAI can receive relevant preferences when you use an AI feature.</p>
+    <p>Both voice options start off. You can type questions without enabling either.</p>
     <ul>
-      <li><strong>Speech recognition</strong> allows Apple to process microphone audio for dictation and cooking commands. During cooking, HyperSage also sends recorded questions and unclear commands to OpenAI for transcription.</li>
+      <li><strong>Voice input</strong> allows Apple to process microphone audio for dictation and cooking commands. During cooking, HyperSage also sends recorded questions and unclear commands to OpenAI for transcription.</li>
       <li><strong>Premium narration</strong> allows HyperSage to send text to ElevenLabs or OpenAI for speech. This can include private recipe steps. For eligible public recipes, Saffra may prepare the next step’s audio before you hear it.</li>
     </ul>
-    <p><strong>Changing your mind.</strong> Open <strong>Me → Settings → Privacy &amp; Data → Review AI data sharing</strong>. The review shows your saved choices. In 1.5, select the voice options you want to keep before tapping <strong>Allow AI data sharing</strong>. Choose <strong>Cancel</strong> to leave your settings unchanged. <strong>Withdraw AI permission</strong> turns off all AI sharing, blocks new requests and cancels active connections. It cannot recall data already received by a provider or undo processing already underway. Deleting a chat or account is a separate action.</p>
-    <p><strong>On this device.</strong> Saffra 1.5 asks you to review an earlier approval again. The app checks your saved choice against a protected local record excluded from backup. Restoring preferences alone can’t enable sharing. Signing out resets the choice. A subscription, a safety acknowledgement and iPhone microphone access do not authorize AI sharing.</p>
+    <p><strong>Changing one option.</strong> Open <strong>Me → Settings → Privacy &amp; Data → Review AI data sharing</strong>. When AI is on, turn on the option you want or tap <strong>Allowed · Turn off</strong> beside a choice you want to remove. Tap <strong>Save changes</strong>. The other choice stays as you set it. Tap <strong>Cancel</strong> to leave both unchanged. The chat microphone can ask for voice input separately. In 1.5.1, turning on <strong>Premium narration</strong> under <strong>Me → Settings → Voice</strong> can open a separate request for narration permission.</p>
+    <p><strong>Stopping AI sharing.</strong> Choose <strong>Turn off AI sharing</strong> on the review screen or <strong>Withdraw AI permission</strong> in Privacy &amp; Data. This blocks new AI requests and cancels active connections. It cannot recall data already received by a provider or undo processing underway. Deleting a chat or account is a separate action.</p>
+    <p><strong>On this device.</strong> Starting a new chat or reopening Saffra does not reset your choice. Version 1.5.1 keeps a valid choice from 1.5.0. Saffra checks an approval against a protected record excluded from backup. If that record is missing or no longer matches, sharing stays off until you decide again. Signing out resets the choice. A subscription, a safety acknowledgement and iPhone microphone access do not authorize AI sharing.</p>
     <p><strong>Without AI sharing</strong>, you can browse recipes, get daily picks, manage pantry and shopping lists, save recipes manually and use timers. In versions 1.4 and 1.5, keyword searches run on your iPhone when sharing is off. Account features, including history, can still sync with HyperSage. The sample kitchen uses example replies.</p>
     <p><strong>With AI sharing</strong>, OpenAI can process requests for chat, recipe adaptations and imports, scans, search by meaning and meal plans. Some requests happen automatically. After an exchange, OpenAI may use earlier messages to title or summarize the chat. Refreshing search results can send your submitted recipe search words again. Generating a recipe image can send a recipe description.</p>
     <h3>Earlier versions</h3>
+    <p>Version 1.5.0 introduced separate voice choices and asked people who had allowed sharing before 1.5 to review the new options. In 1.5.0 only, the microphone option is called <strong>Speech recognition</strong>. When reviewing an approval in that version, reselect the voice options you want to keep before tapping <strong>Allow AI data sharing</strong>.</p>
     <p>Saffra 1.4.2 uses one AI sharing choice covering text, speech and premium narration. You can turn off Premium voice separately in Settings → Voice. Saffra first added an AI sharing choice in version 1.3.2. The dedicated voice update required a new approval naming ElevenLabs. Versions before 1.3.2 could send information when you used AI features without a separate choice. To avoid those transfers on those versions, avoid chat, imports, photo analysis and voice features.</p>
 
     <h2>What we collect</h2>
@@ -90,7 +93,7 @@
 
     <h3>Profile</h3>
     <ul>
-      <li><strong>Kitchen equipment, dietary restrictions, allergies, likes, dislikes, skill level, cuisine preferences, household size, budget, time constraints, cooking style notes, preferred voice, unit system</strong> — collected during onboarding so the chef can tailor its suggestions. You can edit or clear any of these in Profile / Me.</li>
+      <li>Your cooking profile can include equipment, dietary restrictions, allergies, likes, dislikes, skill level, cuisine preferences, household size, budget, time constraints, cooking style notes, preferred voice and units. You can review allergies under <strong>Me → Food preferences</strong>. Saffra keeps a protected copy of your cooking profile on your iPhone so saved restrictions remain available while reconnecting. Signing out clears that copy.</li>
     </ul>
 
     <h3>Pantry</h3>
@@ -129,16 +132,16 @@
 
     <h3>Voice</h3>
     <ul>
-      <li><strong>Listening.</strong> While the microphone is listening for dictation or cooking commands, Apple’s Speech framework may send audio to Apple’s servers. That recognition stream does not pass through HyperSage. Chat dictation uses the Apple transcript. Sending the message shares the resulting text with OpenAI.</li>
-      <li><strong>Cooking questions.</strong> In Cooking Mode, Saffra also sends a recorded clip through HyperSage to OpenAI’s Whisper for each spoken question and when Apple returns no usable command. A clearly recognized navigation command like “next” or “back” skips this second transcription. Our transcription service discards the raw recording after the request. Apple and OpenAI have their own retention terms.</li>
-      <li><strong>Reading aloud.</strong> With the required permission and Premium voice on, HyperSage sends selected text and speech settings to ElevenLabs or OpenAI under our provider account. The text can contain personal details you put in a recipe or chat. We do not separately include your name, email address, Apple ID or Saffra account ID. The provider can prepare the next step in advance for eligible public recipes. Private and adapted recipes skip this advance preparation.</li>
-      <li><strong>Device playback.</strong> Turn off <strong>Premium voice</strong> in <strong>Me → Settings → Voice</strong>, or leave <strong>Premium narration</strong> off in Saffra 1.5, to use the built-in iOS voice. In 1.5, declining premium narration blocks both cloud narration providers.</li>
+      <li><strong>Listening.</strong> With voice input enabled, Apple’s Speech framework may send audio to Apple for dictation or cooking commands. That recognition stream does not pass through HyperSage. In 1.5.1, chat dictation uses Apple’s transcript to fill an editable draft. It does not make a separate recording for OpenAI. When you send the message, HyperSage shares the text with OpenAI.</li>
+      <li><strong>Cooking questions.</strong> In Cooking Mode, Saffra also sends a recorded clip through HyperSage to OpenAI for transcription when you ask a question aloud or Apple returns no usable command. A clearly recognized navigation command like “next” or “back” skips this second transcription. Our transcription service discards the raw recording after the request. Apple and OpenAI have their own retention terms.</li>
+      <li><strong>Reading aloud.</strong> With the required permission and premium narration on, HyperSage sends selected text and speech settings to ElevenLabs or OpenAI under our provider account. The text can contain personal details you put in a recipe or chat. We do not separately include your name, email address, Apple ID or Saffra account ID. The provider can prepare the next step in advance for eligible public recipes. Private and adapted recipes skip this advance preparation.</li>
+      <li><strong>Device playback.</strong> Turn off <strong>Premium narration</strong> in <strong>Me → Settings → Voice</strong> (<strong>Premium voice</strong> in 1.5.0), or leave <strong>Premium narration</strong> off in Saffra 1.5, to use the built-in iOS voice. In 1.5, declining premium narration blocks both cloud narration providers.</li>
     </ul>
 
     <h3>Usage</h3>
     <ul>
       
-      <li>Per-user counters of chat messages, recipe adaptations, photo scans, voice characters, and Whisper seconds, used to enforce lifetime, monthly and daily limits and for aggregate cost monitoring. Not shared externally.</li>
+      <li>Per-user counters of chat messages, recipe adaptations, photo scans, narration characters and estimated seconds of audio sent for transcription, used to enforce lifetime, monthly and daily limits and for aggregate cost monitoring. Not shared externally.</li>
     </ul>
 
     <h3>Grocery lists in Apple Reminders</h3>
@@ -166,9 +169,9 @@
       <li><strong>Google Sign-In.</strong> If you choose Google, its sign-in service may use your account ID and estimate your general location from your IP address to help prevent fraud. This does not require iPhone location access. Google’s privacy disclosure for its sign-in software also lists phone number, device identifiers, usage and other data for sign-in or analytics. Saffra does not ask for a phone number to sign in. See <a href="https://developers.google.com/identity/sign-in/ios/app-privacy" target="_blank" rel="noopener">Google’s sign-in disclosure</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>.</li>
       
       <li><strong>OpenAI</strong> — with your AI permission, depending on the feature: (1) chef messages, selected chat photos, recent conversation history or summaries, cooking profile, pantry, equipment, current recipe/step and tool results; (2) recipe adaptation/import instructions, URL or page text and reviewed text from cookbook pages, recipe descriptions for generated images, and recipe search words for embeddings; (3) receipt text and selected ingredient photos; (4) meal-planning choices and relevant pantry/profile/recipe information; (5) recorded cooking questions for transcription and, when OpenAI voice is in use, text requested for premium voice; and (6) selected community photos/captions for automated safety review if community sharing becomes available. Context can include allergies, dietary and nutrition preferences or other personal details you entered. Conversation titling and summarization can process earlier conversation text. OpenAI provides AI replies, embeddings, images and transcription; premium narration may use OpenAI or ElevenLabs as described above. See <a href="https://openai.com/policies/business-terms/" target="_blank" rel="noopener">OpenAI's business terms</a> and <a href="https://platform.openai.com/docs/guides/your-data" target="_blank" rel="noopener">API data controls</a>.</li>
-      <li><strong>ElevenLabs</strong> — generates Saffra's premium spoken voice from selected narration text, including text prepared before playback, when you have given the required permission and Premium voice is on. In 1.5 you must also select Premium narration. This text can include private recipes. Processing takes place through HyperSage's account under the applicable <a href="https://elevenlabs.io/terms-of-use" target="_blank" rel="noopener">ElevenLabs terms</a> and <a href="https://elevenlabs.io/dpa" target="_blank" rel="noopener">Data Processing Addendum</a>. See also the <a href="https://elevenlabs.io/privacy-policy" target="_blank" rel="noopener">ElevenLabs privacy policy</a>.</li>
-      <li><strong>USDA FoodData Central</strong> — ingredient names are sent to look up nutrition information. No personal data.</li>
-      <li><strong>Open Food Facts</strong> — barcode lookups send just the barcode number. No personal data.</li>
+      <li><strong>ElevenLabs</strong> — generates Saffra's premium spoken voice from selected narration text, including text prepared before playback, when you have given the required permission and enabled cloud playback. In 1.5.1, both the AI sharing option and the playback switch in <strong>Me → Settings → Voice</strong> are called <strong>Premium narration</strong>. In 1.5.0, the playback switch was called <strong>Premium voice</strong>. This text can include private recipes. Processing takes place through HyperSage's account under the applicable <a href="https://elevenlabs.io/terms-of-use" target="_blank" rel="noopener">ElevenLabs terms</a> and <a href="https://elevenlabs.io/dpa" target="_blank" rel="noopener">Data Processing Addendum</a>. See also the <a href="https://elevenlabs.io/privacy-policy" target="_blank" rel="noopener">ElevenLabs privacy policy</a>.</li>
+      <li><strong>USDA FoodData Central</strong> — ingredient names are sent to look up nutrition information.</li>
+      <li><strong>Open Food Facts</strong> — we send the barcode number to look up the product.</li>
       <li><strong>Google Firebase</strong> — holds the email addresses from the closed early-access waitlist until the launch notification is sent.</li>
       <li><strong>Fly.io, Cloudflare R2, Upstash Redis</strong> — hosting infrastructure.</li>
     </ul>
@@ -181,6 +184,7 @@
     <h2>How long we keep it</h2>
     <ul>
       <li><strong>Account + profile + pantry</strong> — until you delete your account.</li>
+      <li><strong>Lifetime usage limits</strong> — we count uses of chat, recipe adaptation and voice sessions under an internal account ID. These counts have no automatic expiration and may remain after account deletion. The counters do not contain your messages, recipes or audio.</li>
       <li><strong>Conversations</strong> — we keep messages or summaries until you delete the conversation or your account. In longer chats, older messages may be summarized automatically. After a successful summary, our service deletes the messages it replaced.</li>
       <li><strong>TTS audio cache</strong> — in the updated voice service, we cache narration only when it exactly matches a verified, publicly curated recipe step, so that audio may be reused across users. Other narration is streamed without shared-cache reads or writes. Earlier versions could cache other narration; this update does not delete those existing cache records.</li>
       <li><strong>Voice audio sent for transcription</strong> — our request handler does not persist the raw recording; third-party retention follows the applicable provider terms.</li>
