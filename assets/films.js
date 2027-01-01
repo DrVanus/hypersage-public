@@ -13,110 +13,120 @@
       [10.3, 'The reader', 'Follow Clara as the sleep timer counts down.']
     ]],
     'coffee-date.mp4': ['wingmate', '#ffca73', [
-      [0, 'The message', 'Emma’s up for coffee. How do you pick a day?'],
-      [2.7, 'Marcus’s advice', 'Offer this weekend or next week.'],
-      [6.6, 'Try a reply', 'Practice asking what day works for her.'],
-      [9.6, 'Be specific', '“I’m in. Saturday at 11?”'],
-      [12, 'Keep it playful', 'She picks the café. You pick the pastries.']
+      [0, 'The invitation', 'Emma said yes to coffee. When works?'],
+      [2.24, 'Marcus’s advice', 'Offer this weekend or next week.'],
+      [4.5, 'Practice chat', 'Start warm. “What day works for you?”'],
+      [7.6, 'Playful', 'She picks the café. You pick the pastries.'],
+      [9.64, 'Make a plan', '“I’m in. Saturday at 11?”']
     ]],
     'tones.mp4': ['wingmate', '#e1b8ff', [
       [0, 'The question', '“So… was that a date?”'],
-      [1.4, 'Reply ideas', 'Compare three replies in the keyboard.'],
-      [4.2, 'Draft', 'Choose “Yes. Want a second one?”'],
-      [6.7, 'Personal touch', 'Add “Friday?” before you send it.']
+      [1.4, 'Ava’s suggestions', 'Compare three tones in the keyboard.'],
+      [4.8, 'The draft', '“Yes. Want a second one?”'],
+      [6.7, 'Your edit', 'Add “Friday?” to suggest a day.']
     ]],
     'pasta-1230.mp4': ['saffra', '#ffc483', [
-      [0, 'Dinner', 'Pick aglio e olio for tonight.'],
-      [7.95, 'Cooking mode', 'Start with a pot of salted water.'],
-      [12.5, 'Garlic oil', 'While the pasta cooks, warm the garlic.'],
-      [16.85, 'Pasta', 'Toss the spaghetti in the pan.'],
-      [20.7, 'Finish', 'Stir in the chopped parsley.']
+      [0, 'Tonight’s pick', 'Open the aglio e olio recipe.'],
+      [4.53, 'Ingredients', 'Check the quantities for four servings.'],
+      [6.34, 'Cooking mode', 'Boil the spaghetti in salted water.'],
+      [9.4, 'Garlic oil', 'Warm the garlic and red pepper flakes.'],
+      [12.2, 'The sauce', 'Toss with a splash of pasta water.'],
+      [14.47, 'The finish', 'Stir in the parsley off the heat.']
     ]],
     'wonderland-1230.mp4': ['storyvault', '#e2bafe', [
       [0, 'Library', 'Open Pride and Prejudice.'],
-      [6.6, 'The reader', 'Turn the page to Chapter 2.'],
-      [10.3, 'Theme', 'Switch from sepia to dark mode.'],
-      [17.55, 'Adventure', 'Return to a saved Dracula adventure.'],
-      [21.1, 'The inn', 'Read how the landlord reacts to the Count’s name.'],
-      [24.4, 'Your choice', 'Go upstairs, write to Mina or follow the sound?']
+      [4.5, 'Reading', 'Turn the page to Chapter 2.'],
+      [8.1, 'Reader settings', 'Change the page from sepia to dark.'],
+      [12.2, 'Adventure', 'Return to a saved Dracula adventure.'],
+      [14.44, 'At the inn', 'Ask the landlord about Count Dracula.'],
+      [16.57, 'His answer', 'He won’t meet your eye. What is he afraid of?'],
+      [19.87, 'Your choice', 'Go upstairs, write to Mina or follow the sound?']
     ]],
     'headache.mp4': ['rowan', '#c6b2ff', [
-      [0, 'Quick log', 'Choose Headache in the symptom log.'],
-      [3.2, 'Severity', 'Record how it feels on a scale of 1 to 10.'],
-      [6.7, 'Highlight', 'Flag this entry for the next visit.'],
-      [12.85, 'Visit brief', 'The headache now appears under Highlights.']
+      [0, 'Quick log', 'Start a new entry for a headache.'],
+      [2.3, 'Severity', 'Choose Moderate, then set it to 4 out of 10.'],
+      [5.94, 'Highlight', 'Flag the headache for your next visit.'],
+      [7.8, 'Saved', 'The log keeps the date, time and severity.'],
+      [9.84, 'Today', 'Open your visit brief.'],
+      [11.64, 'Visit brief', 'Find the 4/10 headache under Highlights.']
     ]],
     'heat-map.mp4': ['cryptosage', '#81dfc2', [
-      [0, 'Sentiment', 'The sentiment gauge reads 44, in Fear.'],
-      [3.65, '24-hour map', 'Spot the green bar among the declines.']
+      [0, 'Sentiment', 'The gauge reads 44, in the Fear range.'],
+      [3.36, '24-hour map', 'BNB is green while ETH and XRP are red.']
     ]],
     'hunt.mp4': ['hexhunter', '#ffc37d', [
-      [0, 'Survival', 'Keep moving as the horde closes in.'],
+      [0, 'The Ossuary', 'Keep moving as the horde closes in.'],
+      [2.84, 'The bridge', 'Thorne holds the crossing over lava.'],
       [5.8, 'Crowd control', 'Cut a path through the swarm.'],
-      [11.8, 'Evolution', 'Watch Lyra evolve her weapon.'],
+      [8.64, 'The seals', 'Charge the third seal for a damage boost.'],
+      [11.8, 'Evolution', 'Watch Lyra level up in the Ashlands.'],
+      [14.74, 'Rat King', 'Evolve Plague Rats into the Rat King.'],
       [17.4, 'Loadout', 'Six weapons fire together.'],
       [19.9, 'Frost Lich', 'Dodge the Frost Lich’s attack.'],
-      [23.8, 'Ember Titan', 'Take on the Ember Titan.']
+      [23.8, 'Ember Titan', 'Stay on the bridge and finish the fight.']
     ]],
     'heartstone.mp4': ['gemburrow', '#8ce3ff', [
-      [0, 'The first pair', 'Two sapphires land in the bag.'],
-      [2.03, 'Chain ×8', 'Eight pairs pop for 720 points.'],
-      [5.2, 'Heartstone', 'Watch the blue heart drop as 40 gems pop.']
+      [0, 'First pair', 'Two sapphires drop into the bag.'],
+      [2.04, 'Chain ×8', 'Eight pairs pop for 720 points.'],
+      [5.2, 'Heartstone', 'The heart drops as three chains clear 40 gems.']
     ]],
     'ride-together.mp4': ['waddleton', '#93e8ff', [
       [0, 'Mountain Peak', 'Maple and Pip ride the gondola together.'],
-      [7.45, 'The shore', 'Pip invites Maple onto the boat.'],
-      [9.9, 'The iceberg', 'Wave under the northern lights.'],
+      [7, 'The shore', 'Pip invites Maple onto the boat.'],
+      [9.59, 'The iceberg', 'Wave under the northern lights.'],
       [14, 'Boat chat', 'Send a “Noot noot!” back.']
     ]],
     'twin-throats.mp4': ['hoardling', '#ffc780', [
       [0, 'Wave 19', 'Wick breathes fire on the left flank.'],
-      [4.2, 'Two entrances', 'The towers hold off raiders as Wick flies across.'],
-      [8.6, 'Dragon fire', 'A second blast hits the other side.'],
-      [13.6, 'The hoard', 'Can Wick keep all 60 coins?']
+      [2.6, 'Two entrances', 'The towers hold the line as Wick flies across.'],
+      [9, 'Dragon fire', 'A second blast hits the other side.'],
+      [13.6, 'The hoard', 'Can Wick protect all 60 coins?'],
+      [16.5, 'Wave cleared', 'All 60 coins are safe.']
     ]],
     'pine-orbit.mp4': ['fleet', '#75dec4', [
-      [0, '28 days', '852,348 first-time downloads in 28 days.'],
-      [2.87, 'Proceeds', 'Orbit Notes accounted for $992K of $1.48M in estimated proceeds.'],
-      [5.7, 'November 5', 'What drove the spike on November 5?'],
-      [8.12, 'Trail Journal', 'Trail Journal jumped from 7,163 to 40,703 downloads.'],
-      [11.17, 'Daily report', 'Together the apps hit 60,290 downloads that day.'],
-      [13.52, 'Devices', '33,283 Trail Journal downloads came from iPhones.'],
-      [16.5, 'Overview', 'Downloads rose 32% over the previous 28 days.']
+      [0, 'Pine & Orbit', '852,348 first-time downloads in 28 days, up 32%.'],
+      [2.65, 'Proceeds', 'Orbit Notes earned $992K of the estimated $1.48M.'],
+      [5.5, 'November 5', 'What drove the spike on November 5?'],
+      [7.9, 'Trail Journal', 'Trail Journal jumped from 7,163 to 40,703 downloads.'],
+      [11, 'Daily report', 'The two apps reached 60,290 downloads that day.'],
+      [13.3, 'Devices', '33,283 Trail Journal downloads came from iPhones.']
     ]],
     'picnic.mp4': ['loam', '#96e7b5', [
-      [0, 'Picnic note', 'Jot down what to pack, separated by commas.'],
-      [3.35, 'Review', 'Loam spots a list. Open the suggestion.'],
-      [7.7, 'Preview', 'Preview the same four items on separate lines.'],
-      [10.5, 'Approve', 'Approve the change to get a checklist.'],
-      [12.1, 'Pack', 'Tick off the blanket and sandwiches as you pack.']
+      [0, 'Beach picnic', 'Type a list in one line, separated by commas.'],
+      [3.27, 'Review', 'Loam spots four items in the note.'],
+      [5.4, 'Suggestion', 'Open the suggestion to split the line.'],
+      [7.57, 'Preview', 'Check all four items before changing the note.'],
+      [10.57, 'Approve', 'Approve once to turn the list into checkboxes.'],
+      [12.7, 'Pack', 'Check off the blanket and sandwiches.']
     ]],
     'breathe-1230.mp4': ['quietoak', '#88e1ca', [
-      [0, 'Breathe in', 'Follow the circle as it expands.'],
-      [7.1, 'Breathe out', 'Let the exhale last a little longer.']
+      [0, 'A hard day', 'Willow suggests a breathing exercise.'],
+      [4.04, 'Breathe in', 'Watch the circle expand around Willow.'],
+      [10.67, 'Breathe out', 'Follow the circle as it slowly contracts.']
     ]],
     'recall.mp4': ['studyden', '#ffd488', [
-      [0, 'First try', 'Is remembering a name storage or retrieval?'],
-      [4.7, 'Feedback', 'Retrieval brings a stored memory to mind.'],
-      [8.4, 'Try again', 'How about recalling a formula?'],
-      [11.4, 'Answer', 'That’s retrieval, too.']
+      [0, 'First try', 'Remembering a name. Storage or retrieval?'],
+      [4.7, 'Quill explains', 'Storage keeps the name. Retrieval brings it back.'],
+      [8.4, 'Try again', 'What about recalling a formula from memory?'],
+      [11.4, 'Answer', 'That’s retrieval. You remembered without looking.']
     ]],
     'stock-check.mp4': ['holohound', '#9ec5ff', [
-      [0, 'Market', 'Open Hound from the card market.'],
-      [3.2, 'Store stock', 'Start a stock check across two stores.'],
-      [6.9, 'Matches', 'Watch the first matches come in.'],
-      [11.3, 'Results', 'Hound compared 318 listings in this search.']
+      [0, 'Card market', 'Browse Pokémon and Magic cards.'],
+      [2.6, 'Store stock', 'Hound checks two stores.'],
+      [4.1, 'First match', 'Darkstone Comics has the first match.'],
+      [6, 'Four rounds', 'Follow the count as Hound compares listings.'],
+      [9.63, 'Results', 'Hound found 24 matches in 318 listings.']
     ]],
     'support-plan.mp4': ['alder', '#f8c477', [
-      [0, 'Support plan', 'Keep your plan and contacts together.'],
-      [2.7, 'Urge surfing', 'Open a guided 20-minute exercise.'],
-      [5.6, 'Check in', 'The optional scale lets you track the urge.']
+      [0, 'Support plan', 'Keep a plan and trusted contacts together.'],
+      [2.4, 'Urge surfing', 'Start a guided 20-minute exercise.'],
+      [4.94, 'Check in', 'The timer starts. Rate the urge if you want to.']
     ]],
     'silent-bell.mp4': ['mythkin', '#ffbd89', [
       [0, 'The mystery', 'The rope moved. Why didn’t the bell ring?'],
-      [3.8, 'Testimony', 'Compare the three witness accounts.'],
-      [7.2, 'Timeline', 'Put the clues in order, then check the timeline.'],
-      [12, 'Deduction', 'Which clue explains the silence?']
+      [3.9, 'Hint', 'Compare Circe’s wax with what Hermes saw.'],
+      [7.24, 'Timeline', 'Put the clues in order and check the timeline.'],
+      [11.34, 'Your deduction', 'Which clue explains the silence?']
     ]]
   };
 
@@ -288,6 +298,25 @@
   function revealScene() {
     const scene = nav.children[current];
     if (scene && nav.clientHeight && nav.scrollHeight > nav.clientHeight) scene.scrollIntoView({block:'nearest'});
+  }
+  // Keep the caption on the same frame as the action, even between timeupdate events.
+  if (video.requestVideoFrameCallback) {
+    let pending;
+    function follow() {
+      pending = undefined;
+      if (!dialog.open || video.paused || video.ended) return;
+      sync();
+      pending = video.requestVideoFrameCallback(follow);
+    }
+    video.addEventListener('playing', () => {
+      if (pending === undefined) follow();
+    });
+    function stopFollowing() {
+      if (pending !== undefined) video.cancelVideoFrameCallback(pending);
+      pending = undefined;
+    }
+    video.addEventListener('pause', stopFollowing);
+    dialog.addEventListener('close', stopFollowing);
   }
   // Rotating a paused phone can expose the scene list without a timeupdate.
   if (window.ResizeObserver) new ResizeObserver(revealScene).observe(nav);
