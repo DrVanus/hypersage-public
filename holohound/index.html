@@ -50,7 +50,7 @@ a.watch-tour small {font:500 .8rem/1.3 system-ui,sans-serif;font-variant-numeric
 a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, currentColor 18%, transparent)}
 @media(max-width:600px){a.watch-tour{margin-top:5px}}
 </style>
-<script src="/assets/films.js?v=be6e599fc804" defer></script>
+<script src="/assets/films.js?v=2c743ea75113" defer></script>
 </head>
 <body class="marketing">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -61,7 +61,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
     <div class="nav-links">
       <a href="#compare">Compare offers</a>
       <a href="#screens">App tour</a>
-      <a href="#pricing">Access</a>
+      <a href="#iphone">On iPhone</a>
       <a href="#faq">FAQ</a>
       <a href="support.html">Support</a>
     </div>
@@ -73,7 +73,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
         <a href="sell/">Sale calculator</a>
         <a href="#compare">Compare offers</a>
         <a href="#screens">App tour</a>
-        <a href="#pricing">Access</a>
+        <a href="#iphone">On iPhone</a>
         <a href="#faq">FAQ</a>
         <a href="support.html">Support</a>
         <a href="mailto:support@hypersage.ai?subject=Holohound">Contact</a>
@@ -218,7 +218,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
       <div class="screen-card">
         <a class="screen-open" data-preview="Ask Hound about your binder" data-preview-note="iPhone preview · Example collection" href="screenshots/hound.webp?v=20261213" data-title="Ask Hound about your binder" aria-label="Enlarge Hound’s suggested questions about your binder">
           <figure><span class="device"><img src="screenshots/hound.webp?v=20261213" width="880" height="1912" loading="lazy" alt="Hound offers a card search and suggests questions like “What am I missing in 151?” and “What’s my binder worth?”"></span>
-            <figcaption><span class="screen-number">06 / 06</span><h3>Ask Hound about your binder</h3><p>With access, ask what’s missing or get help reading an offer comparison.</p><span class="enlarge-hint" aria-hidden="true">View screen ↗</span></figcaption>
+            <figcaption><span class="screen-number">06 / 06</span><h3>Ask Hound about your binder</h3><p>See how Hound spots missing cards and explains an offer comparison.</p><span class="enlarge-hint" aria-hidden="true">View screen ↗</span></figcaption>
           </figure>
         </a>
       </div>
@@ -227,22 +227,22 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
   </div>
 </section>
 
-<section class="access" id="pricing">
-  <div class="container">
+<section class="access" id="iphone">
+  <div class="container" id="pricing">
     <div class="access-intro">
       <div class="section-eyebrow">iPhone preview</div>
-      <h2 class="title">What’s included?</h2>
+      <h2 class="title">Inside the iPhone app</h2>
       <p>Holohound is in development. It isn’t available on the App Store yet.</p>
       <a href="support.html">Visit support <span aria-hidden="true">↗</span></a>
     </div>
     <div class="access-list">
       <div>
-        <h3>Collection and Market <span>Free</span></h3>
+        <h3>Collection and Market <span>Five games</span></h3>
         <p>Scan supported Pokémon and Magic cards or search all five games. Track your binder, wishlist and sets. Compare offers, save a backup or export a CSV.</p>
       </div>
       <div>
         <h3>Ask Hound <span>Limited preview</span></h3>
-        <p>Hound can explain a trade or the numbers you share. It can make mistakes. New Hound invitations and subscriptions are currently closed.</p>
+        <p>Hound can explain a trade or the numbers you share. It can make mistakes. Hound is currently closed to new users.</p>
         <a href="screenshots/hound.webp?v=20261213" class="feature-preview" data-preview-ref>Preview Hound <span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -267,17 +267,17 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
       </details>
       <details class="faq">
         <summary>Can I sell cards from my binder?</summary>
-        <p>In the iPhone preview, open <strong>Binder → Sell</strong> to find duplicates, compare a cash offer with estimated eBay proceeds and copy a listing draft. Post from your seller account. <strong>Listed</strong> tracks your asking prices. <strong>Sold</strong> shows what you collected, expenses and profit on copies with a recorded purchase cost. You can also export your sales.</p>
-        <p>Try the <a href="sell/">free sale calculator</a> in your browser. Enter postage, supplies and what you paid to see your estimated profit and break-even price.</p>
+        <p>In the iPhone preview, open <strong>Binder → Sell</strong> to find duplicates, compare a cash offer with estimated eBay proceeds and copy a listing draft. Post from your seller account. <strong>Listed</strong> tracks your asking prices. <strong>Sold</strong> shows what you collected, expenses and profit on copies with a recorded card cost. You can also export your sales.</p>
+        <p>Try the <a href="sell/">sale calculator</a> in your browser. Enter postage, supplies and what you paid to see your estimated profit and break-even price.</p>
       </details>
       <details class="faq">
         <summary>Can I find the cheapest copy on eBay?</summary>
         <p>Holohound opens a search on eBay or another supported site. You choose the listings to check. Enter up to three offers and include quantity, shipping, tax and fees. Holohound can show the lowest complete cost per copy among the matching offers you entered in one currency. A cheaper offer may exist elsewhere.</p>
-        <p>The eBay option opens a search. Hound doesn’t fetch eBay inventory. Sold comparisons and graded prices are currently unavailable. Check the seller and the final total on the marketplace. Purchases happen there.</p>
+        <p>The eBay option opens a search. Hound doesn’t fetch eBay inventory. Sold comparisons and graded prices are currently unavailable. Check the seller and the final total on the marketplace. You complete the order on the seller’s site.</p>
       </details>
       <details class="faq">
         <summary>Which games can I scan and search?</summary>
-        <p>Search Pokémon, Magic, Yu-Gi-Oh!, Lorcana and Gundam. Free, unlimited scanning covers supported English Pokémon and Magic cards, plus Japanese Pokémon from Sun &amp; Moon onward.</p>
+        <p>Search Pokémon, Magic, Yu-Gi-Oh!, Lorcana and Gundam. The scanner recognizes supported English Pokémon and Magic cards, plus Japanese Pokémon from Sun &amp; Moon onward.</p>
       </details>
       <details class="faq">
         <summary>How current are prices?</summary>
@@ -289,8 +289,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
       </details>
       <details class="faq">
         <summary>Do I need an account?</summary>
-        <p>No. There's no sign-in anywhere in the app. Your collection lives on your device, and
-        CSV export is free if you want a copy of your own.</p>
+        <p>No. There's no sign-in anywhere in the app. Your collection lives on your device. Export a CSV to keep a separate copy.</p>
       </details>
       <details class="faq">
         <summary>What can Hound do?</summary>
@@ -298,7 +297,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
       </details>
       <details class="faq">
         <summary>What gets shared with Hound?</summary>
-        <p>Comparing offers works without AI. If you allow sharing and send a question, HyperSage and Anthropic process your message, attached photos, recent conversation and relevant card or collection details. A comparison can include seller labels and costs. A saved reply can repeat that information and be available on other devices using the subscription. <a href="privacy.html">Read the privacy policy</a>.</p>
+        <p>Comparing offers works without AI. If you allow sharing and send a question, HyperSage and Anthropic process your message, attached photos, recent conversation and relevant card or collection details. A comparison can include seller labels and costs. A saved reply can repeat that information and appear on other devices that share your Hound access. <a href="privacy.html">Read the privacy policy</a>.</p>
       </details>
       <details class="faq">
         <summary>Is this an official Pokémon (or Magic, Yu-Gi-Oh!, Lorcana, Gundam) app?</summary>
@@ -307,8 +306,8 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
         Coast, Konami, Disney, Ravensburger, Bandai or Sotsu/Sunrise — see the attribution below.</p>
       </details>
       <details class="faq">
-        <summary>How do I cancel or restore a subscription?</summary>
-        <p>On iPhone, manage renewals in Settings → your name → Subscriptions. To check an existing purchase, open Profile → See Holohound Pro → Restore Purchases. <a href="support.html#subscriptions">Get help with access and refunds</a>.</p>
+        <summary>Can I keep a copy of my collection?</summary>
+        <p>Yes. Save a backup of your binder or export your collection as a CSV. <a href="support.html">Visit Holohound support</a> for help.</p>
       </details>
     </div>
   </div>
@@ -340,7 +339,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
         <a href="sell/">Sale calculator</a>
         <a href="#compare">Compare offers</a>
         <a href="#screens">Screens</a>
-        <a href="#pricing">Access</a>
+        <a href="#iphone">On iPhone</a>
         <a href="#faq">FAQ</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>

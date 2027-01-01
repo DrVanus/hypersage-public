@@ -10,7 +10,7 @@
       [0, 'Home', 'See your place beneath the moving covers.'],
       [3.33, 'Continue', 'Find The Wind in the Willows in your list.'],
       [6, 'The cover', 'Look for the lantern reflected in the river.'],
-      [10.3, 'The reader', 'Read along with Clara and a 15-minute timer.']
+      [10.3, 'The reader', 'Follow Clara as the sleep timer counts down.']
     ]],
     'tones.mp4': ['wingmate', '#e1b8ff', [
       [0, 'The question', '“So… was that a date?”'],
@@ -119,7 +119,7 @@
   root.innerHTML = `
     <style>
       :host{display:contents;color-scheme:dark}*{box-sizing:border-box}
-      dialog{--accent:#fcd8aa;--panel:#14151e;--space:96dvh;--rail:min(42vw,352px);
+      dialog{--accent:#fcd8aa;--panel:#14151e;--space:96dvh;
         font:500 15px/1.36 system-ui,sans-serif;letter-spacing:normal;text-align:left;
         padding:0;margin:auto;max-width:96vw;max-height:96vh;max-height:var(--space);
         width:min(96vw,460px);color:#f8f8fb;border:1px solid #ffffff24;border-radius:20px;
@@ -154,16 +154,19 @@
       a{color:var(--accent);font-size:13px;padding:0 4px;gap:5px}
       nav{display:none}dialog.wide{width:min(96vw,1280px,calc((var(--space) - 212px) * var(--ratio) + 2px))}
       .wide .guide p{font-size:clamp(15px,2vw,19px)}
-      @media(min-width:720px) and (min-height:490px){
-        dialog.portrait[open]{display:grid;grid-template-columns:minmax(0,1fr) var(--rail);
+      /* In landscape, give the phone recording the full available height. */
+      @media(min-width:720px), (min-width:520px) and (orientation:landscape){
+        dialog.side[open]{display:grid;--rail:clamp(304px,42vw,352px);grid-template-columns:minmax(0,1fr) var(--rail);
           grid-template-rows:auto minmax(0,1fr) auto auto;width:min(96vw,calc(min(900px,var(--space) - 2px) * var(--ratio) + var(--rail)))}
-        .portrait .media{grid-area:1/1/5/2}
-        .portrait video{max-height:min(900px,var(--space) - 2px)}
-        .portrait header{padding:13px 18px}.portrait footer{padding:3px 14px}
-        .portrait header{border-bottom:1px solid #ffffff12}
-        .portrait footer{border-top:1px solid #ffffff12}
-        .portrait .guide{display:none}
-        .portrait nav{display:flex;flex-direction:column;padding:14px;gap:5px;overflow:auto;min-height:0;max-height:calc(var(--space) - 194px)}
+        .side .media{grid-area:1/1/5/2}
+        .side video{max-height:min(900px,var(--space) - 2px)}
+        .side header{padding:13px 18px}.side footer{padding:3px 14px}
+        .side header{border-bottom:1px solid #ffffff12}
+        .side footer{border-top:1px solid #ffffff12}
+        /* Keep scene changes available to screen readers alongside the visual list. */
+        .side .guide{display:contents}.side .guide button{display:none}
+        .side .guide p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+        .side nav{display:flex;flex-direction:column;padding:14px;gap:5px;overflow:auto;min-height:0;max-height:calc(var(--space) - 194px)}
         nav button:first-child{margin-top:auto}nav button:last-child{margin-bottom:auto}
         nav button{width:100%;padding:13px 12px;gap:14px;text-align:left;justify-content:flex-start;
           line-height:1.4;color:#bdc0cf;border:1px solid transparent}
@@ -172,6 +175,14 @@
         nav [aria-current]{background:color-mix(in srgb,var(--accent) 10%,var(--panel));
           border-color:color-mix(in srgb,var(--accent) 32%,var(--panel));color:white}
         nav [aria-current] time{color:var(--accent)}
+      }
+      @media(min-width:520px) and (orientation:landscape) and (max-height:540px){
+        dialog.portrait[open]{--rail:clamp(304px,50vw,400px)}
+        dialog.wide[open]{--rail:clamp(264px,35vw,320px)}
+        .side header,.side footer{padding:2px 10px;gap:7px}
+        .side nav{padding:6px 8px;gap:3px;max-height:calc(var(--space) - 144px);overscroll-behavior:contain}
+        .side nav button{padding:7px 9px;gap:10px;font-size:14px;line-height:1.3}
+        .side nav small{margin-bottom:1px}
       }
       @media(max-width:420px){
         dialog{--space:98dvh;max-width:98vw;border-radius:14px}
@@ -212,6 +223,12 @@
   const get = selector => root.querySelector(selector);
   const dialog = get('dialog'), video = get('video'), nav = get('nav');
   const [prev, next] = root.querySelectorAll('.guide button');
+  // A wide film also gains space beside the controls on short, wide screens.
+  const shortWide = matchMedia('(min-aspect-ratio: 8/5) and (max-height: 540px)');
+  function layout() {
+    dialog.classList.toggle('side', dialog.classList.contains('portrait') || shortWide.matches);
+  }
+  shortWide.addEventListener('change', layout);
   let opener, scroll, cues, current;
   // Keep the bottom of the app (especially the keyboard) readable even on pause.
   // Let the platform handle its own controls when taking the video full screen.
@@ -259,8 +276,14 @@
     for (const button of nav.children) button.removeAttribute('aria-current');
     const active = nav.children[index];
     active.setAttribute('aria-current', 'step');
-    if (nav.clientHeight && nav.scrollHeight > nav.clientHeight) active.scrollIntoView({block:'nearest'});
+    revealScene();
   }
+  function revealScene() {
+    const scene = nav.children[current];
+    if (scene && nav.clientHeight && nav.scrollHeight > nav.clientHeight) scene.scrollIntoView({block:'nearest'});
+  }
+  // Rotating a paused phone can expose the scene list without a timeupdate.
+  if (window.ResizeObserver) new ResizeObserver(revealScene).observe(nav);
   function seek(index) {
     if (!cues[index]) return;
     const resume = video.ended;
@@ -297,6 +320,7 @@
     dialog.style.setProperty('--ratio', ratio);
     dialog.style.setProperty('--accent', color);
     dialog.className = ratio > 1 ? 'wide' : 'portrait';
+    layout();
     cues = steps;
     current = -1;
     nav.replaceChildren();

@@ -8,13 +8,13 @@
   <meta name="apple-itunes-app" content="app-id=6792759454">
   <title>StoryVault — Branching AI adventures and 84 classics</title>
   
-  <meta name="description" content="Step inside Dracula’s castle or invent a world of your own. Type your move and AI writes the next scene. Read all 84 classics offline and try 10 adventure turns free.">
+  <meta name="description" content="Step inside Dracula’s castle or invent a world of your own. Type your move and AI writes the next scene. Read 84 classics offline or play out a different ending.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hypersage.ai/storyvault/">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="StoryVault — AI Adventures">
-  <meta property="og:description" content="Step inside Dracula’s castle or invent a world of your own. Type your move and AI writes the next scene. Read all 84 classics offline and try 10 adventure turns free.">
+  <meta property="og:description" content="Step inside Dracula’s castle or invent a world of your own. Type your move and AI writes the next scene. Read 84 classics offline or play out a different ending.">
   <meta property="og:url" content="https://hypersage.ai/storyvault/">
   <meta property="og:site_name" content="StoryVault">
   <meta property="og:image" content="https://hypersage.ai/storyvault/og-image.png?v=20261213a">
@@ -23,7 +23,7 @@
   <meta property="og:image:alt" content="StoryVault — branching tales, written with you, beside a glowing doorway in an enchanted library.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="StoryVault — AI Adventures">
-  <meta name="twitter:description" content="Step inside Dracula’s castle or invent a world of your own. Type your move and AI writes the next scene. Read all 84 classics offline and try 10 adventure turns free.">
+  <meta name="twitter:description" content="Step inside Dracula’s castle or invent a world of your own. Type your move and AI writes the next scene. Read 84 classics offline or play out a different ending.">
   <meta name="twitter:image" content="https://hypersage.ai/storyvault/og-image.png?v=20261213a">
   <meta name="twitter:image:alt" content="StoryVault — branching tales, written with you, beside a glowing doorway in an enchanted library.">
 
@@ -231,7 +231,7 @@
     }
     /* The mobile menu. Without it this rule hid all seven nav links below 860px
        and offered nothing to reveal them: a phone visitor got the wordmark and
-       "See plans" and no way to reach How it works, Pro, FAQ or Support from the
+       "See plans" and no way to reach How it works, Paths, FAQ or Support from the
        top of the page. Same <details>/<summary> disclosure the other nine
        subsites use, in this site's own tokens. */
     .mobile-menu { display: none; position: relative; }
@@ -817,7 +817,7 @@
       color: var(--accent-light);
     }
 
-    /* ===== PRO PLANS ===== */
+    /* ===== STORY PATHS ===== */
     .plans {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -846,35 +846,12 @@
         linear-gradient(160deg, rgba(235,211,164,.75), rgba(217,181,127,.25) 40%, rgba(107,63,160,.5)) border-box;
       box-shadow: 0 18px 56px rgba(107,63,160,0.28);
     }
-    .plan.featured::before {
-      content: 'Best Value';
-      position: absolute;
-      top: -13px; right: 22px;
-      padding: 5px 14px;
-      background: var(--gold-grad);
-      color: var(--primary-dark);
-      font-size: 0.72rem; font-weight: 800;
-      letter-spacing: 0.1em;
-      border-radius: 999px;
-      text-transform: uppercase;
-      box-shadow: 0 4px 16px rgba(217,181,127,0.35);
-    }
     .plan h3 {
       font-family: 'Playfair Display', Georgia, serif;
       font-weight: 600; font-size: 1.45rem;
       line-height: 1.3;
       margin-bottom: 2px;
       padding-bottom: 0.08em;
-    }
-    .plan .price {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-weight: 700; font-size: 2.6rem;
-      line-height: 1.3;
-      margin: 10px 0 2px;
-    }
-    .plan .period {
-      color: var(--muted-fg); font-size: 0.94rem;
-      margin-bottom: 26px;
     }
     .plan ul { list-style: none; }
     .plan li {
@@ -1117,8 +1094,7 @@
       color: var(--muted-fg);
       margin-top: 2px;
     }
-    /* Dashed qualifier chip: the thing above it is conditional, not the default
-       path (the Claude failover; scene art being Pro-only and metered). */
+    /* Mark optional processing and fallback providers. */
     .dp-chip {
       display: block;
       margin-top: 9px;
@@ -1402,7 +1378,7 @@
   "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "iOS",
   "softwareVersion": "1.3.11",
-  "description": "Step inside Dracula’s castle or invent a world of your own. Type your move and AI writes the next scene. Read all 84 classics offline and try 10 adventure turns free.",
+  "description": "Step inside Dracula’s castle or invent a world of your own. Type your move and AI writes the next scene. Read 84 classics offline or play out a different ending.",
   "url": "https://hypersage.ai/storyvault/",
   "author": {
     "@type": "Organization",
@@ -1437,7 +1413,7 @@
       "name": "Does the AI train on my stories?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nothing is sent to an AI provider until you allow AI sharing in the app. Story generation goes through our backend to Anthropic or OpenAI; OpenAI also provides scene art and the original cloud narrators. Optional ElevenLabs narrators require StoryVault Pro and separate permission before the passage and selected voice are sent to ElevenLabs. Anthropic and OpenAI exclude ordinary API content from model training by default, subject to the exceptions described in our privacy policy. ElevenLabs' applicable terms may allow it to use submitted content to improve its models. We never sell your input. The privacy policy explains each provider's data use and retention."
+        "text": "Nothing is sent to an AI provider until you allow AI sharing in the app. Story generation goes through our backend to Anthropic or OpenAI; OpenAI also provides scene art and the original cloud narrators. Optional ElevenLabs narrators require separate permission before the passage and selected voice are sent to ElevenLabs. Anthropic and OpenAI exclude ordinary API content from model training by default, subject to the exceptions described in our privacy policy. ElevenLabs' applicable terms may allow it to use submitted content to improve its models. We never sell your input. The privacy policy explains each provider's data use and retention."
       }
     },
     {
@@ -1450,10 +1426,10 @@
     },
     {
       "@type": "Question",
-      "name": "What happens if I cancel Pro?",
+      "name": "Where are my adventures saved?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You keep access through the end of the current period. Your saved adventures and your library stay on your device, and all 84 classics remain free to read. The 10 free AI Adventure turns are a one-time welcome for new readers, so if you have already used them, new AI turns need an active subscription."
+        "text": "StoryVault keeps saved adventures and reading progress on your device. You can reopen a classic offline. Writing the next turn of an AI Adventure requires an internet connection and available turns."
       }
     },
     {
@@ -1498,7 +1474,7 @@ a.watch-tour small {font:500 .8rem/1.3 system-ui,sans-serif;font-variant-numeric
 a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, currentColor 18%, transparent)}
 @media(max-width:600px){a.watch-tour{margin-top:5px}}
 </style>
-<script src="/assets/films.js?v=be6e599fc804" defer></script>
+<script src="/assets/films.js?v=2c743ea75113" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1514,7 +1490,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
         <a href="#worlds">Explore worlds</a>
         <a href="#features">Features</a>
         <a href="#screens">Screens</a>
-        <a href="#plans">Pro</a>
+        <a href="#plans">Paths</a>
         <a href="#faq">FAQ</a>
         <a href="support.html">Support</a>
       </div>
@@ -1526,7 +1502,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
           <a href="#worlds">Explore worlds</a>
           <a href="#features">Features</a>
           <a href="#screens">Screens</a>
-          <a href="#plans">Pro</a>
+          <a href="#plans">Paths</a>
           <a href="#faq">FAQ</a>
           <a href="support.html">Support</a>
         </div>
@@ -1551,9 +1527,9 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
           </div>
           <a href="films/wonderland-1230.mp4?v=native35" data-product-film data-poster="films/wonderland-1230.webp?v=native35" data-title="StoryVault · Read and play" data-note="iPhone simulator · Sample adventure" data-description="Open Pride and Prejudice, turn to chapter two and switch from sepia to dark mode. Then revisit a saved Dracula adventure and see three choices." data-ratio="0.4601" class="watch-tour"><span aria-hidden="true"><svg aria-hidden="true" width="15" height="17" viewBox="0 0 15 17" fill="currentColor"><path d="M2 1v15l12-7.5Z"/></svg></span>Watch StoryVault in action <small>0:28</small></a>
           <div class="hero-trust">
-            <span>84 free classics</span>
+            <span>84 classics offline</span>
             <span>No account needed</span>
-            <span>10 free AI turns</span>
+            <span>Custom adventures</span>
           </div>
         </div>
         <div class="hero-image">
@@ -1565,7 +1541,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
             <div class="device device-hero">
               <div class="hero-carousel" data-frames id="book-gallery" role="group" aria-roledescription="carousel" aria-label="StoryVault app screenshots">
                 <img data-caption="Home · Light mode" data-current src="/assets/showcase/dec30/story-home-sm.webp" data-full="screenshots/home.jpg?v=20261212a" width="430" height="934" fetchpriority="high" alt="StoryVault home in light mode — Continue Reading Alice's Adventures in Wonderland, Write a Story and AI Adventure buttons, and Most Popular classics">
-                <img data-caption="Dracula · Scene art with Pro" aria-hidden="true" data-allow-duplicate="true" src="screenshots/release135-adventure.webp?v=20261212a" width="900" height="1955" alt="An illustrated Dracula adventure in StoryVault Pro, with the castle scene, story passage, Listen control, three choices and a field for your own response." loading="lazy">
+                <img data-caption="Dracula · Illustrated scene" aria-hidden="true" data-allow-duplicate="true" src="screenshots/release135-adventure.webp?v=20261212a" width="900" height="1955" alt="An illustrated Dracula adventure in StoryVault, with the castle scene, story passage, Listen control, three choices and a field for your own response." loading="lazy">
                 <img data-caption="Write your own story" aria-hidden="true" data-allow-duplicate="true" src="screenshots/write-story.jpg?v=20261212a" width="720" height="1564" alt="Write Your Own Story composer in light mode — quick-start flavors and Help build my brief" loading="lazy">
                 <img data-caption="Explore original worlds" aria-hidden="true" data-allow-duplicate="true" src="screenshots/release135-worlds.webp?v=20261212a" width="900" height="1955" alt="StoryVault Original Worlds catalog with painted covers for Beowulf at Heorot, The Scribes of the Veiled Mere, The Same Day at Vialdi and Veilkeep Manor." loading="lazy">
                 <img data-caption="Your personal vault" aria-hidden="true" data-allow-duplicate="true" src="screenshots/library.jpg?v=20261212a" width="720" height="1564" alt="Your Vault library in light mode — the Prismshard Heist adventure beside Alice, Dracula, and Frankenstein" loading="lazy">
@@ -1601,8 +1577,8 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
         <span class="stat-label">Unique runs</span>
       </div>
       <div class="stat">
-        <span class="stat-value grad">Free</span>
-        <span class="stat-label">To start reading</span>
+        <span class="stat-value grad">4</span>
+        <span class="stat-label">Illustration styles</span>
       </div>
     </div>
   </div>
@@ -1624,9 +1600,9 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
         <div class="reveal">
           <div class="device-stage">
             <div class="device">
-              <img data-allow-duplicate="true" src="screenshots/release135-adventure.webp?v=20261212a" width="900" height="1955" alt="An illustrated Dracula adventure in StoryVault Pro, with the castle scene, story passage, Listen control, three choices and a field for your own response." loading="lazy">
+              <img data-allow-duplicate="true" src="screenshots/release135-adventure.webp?v=20261212a" width="900" height="1955" alt="An illustrated Dracula adventure in StoryVault, with the castle scene, story passage, Listen control, three choices and a field for your own response." loading="lazy">
             </div>
-            <p class="turn-player-caption">Dracula in StoryVault Pro · Illustrated scene</p>
+            <p class="turn-player-caption">Dracula · Illustrated scene</p>
           </div>
         </div>
         <div class="turn-panel reveal">
@@ -1726,7 +1702,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
         <div class="feature-card">
           <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5l6 6-9 9c-1.3 1.3-3.2 1.6-4.4.4-1.2-1.2-.9-3.1.4-4.4z"/><path d="M11 7l6 6"/><path d="M7 15.5c-1.6.4-2.5 1.6-3 3.5 1.9-.5 3.1-1.4 3.5-3"/></svg></div>
           <h3>See your story take shape</h3>
-          <p>Every book and new adventure gets its own cover. With Pro, you can watch scenes unfold in four styles, from Ink &amp; Watercolor to Cinematic Noir.</p>
+          <p>Every book and new adventure gets its own cover. Optional scene art comes in four styles, from Ink &amp; Watercolor to Cinematic Noir.</p>
         </div>
         <div class="feature-card">
           <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="4.5" height="15" rx="1"/><rect x="9.5" y="4.5" width="4.5" height="15" rx="1"/><path d="M15.4 5.6l3.8 1 .9 13.4-4.2-1.1z" transform="rotate(-6 17 12)"/></svg></div>
@@ -1835,7 +1811,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
         <div class="screen-card">
           <div class="device-stage">
             <div class="device">
-              <img src="screenshots/release135-narrators.webp?v=20261212a" width="900" height="1955" alt="StoryVault narrator picker with Storyteller selected, Adventurer and Mystery Pro voices, and the original narrator Ember below." loading="lazy">
+              <img src="screenshots/release135-narrators.webp?v=20261212a" width="900" height="1955" alt="StoryVault narrator picker with Storyteller selected, Adventurer and Mystery voices, and the original narrator Ember below." loading="lazy">
             </div>
           </div>
           <div class="screen-label">
@@ -1874,8 +1850,8 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
   <section class="section-block tight">
     <div class="container">
       <div class="section-eyebrow center">The library</div>
-      <h2 style="text-align:center;" class="reveal"><em class="grad">Eighty-four</em> classics, free forever</h2>
-      <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Public domain, readable offline, and yours to keep.</p>
+      <h2 style="text-align:center;" class="reveal"><em class="grad">Eighty-four</em> classics to explore</h2>
+      <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Pick up a public-domain book where you left off, even when you’re offline.</p>
       <div class="library-tape reveal">
         <div class="library-chip"><em>Dracula</em> · Bram Stoker</div>
         <div class="library-chip"><em>Frankenstein</em> · Mary Shelley</div>
@@ -1897,36 +1873,24 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
 
   <section class="section-block" id="plans" style="background: linear-gradient(180deg, rgba(23,16,48,0.0), rgba(23,16,48,0.5) 18%, rgba(23,16,48,0.5) 82%, rgba(23,16,48,0.0));">
     <div class="container">
-      <div class="section-eyebrow center">StoryVault Pro</div>
-      <h2 style="text-align:center;" class="reveal">Free to read. <em class="grad">Pro to keep playing.</em></h2>
-      
-      <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Read all 84 classics for free. Try 10 turns in AI Adventure, then continue with 3,000 turns a month on Pro.</p>
-
+      <div class="section-eyebrow center">Two paths</div>
+      <h2 style="text-align:center;" class="reveal">Choose a world. <em class="grad">Make the first move.</em></h2>
+      <p class="lede reveal" style="text-align:center; margin-left:auto; margin-right:auto;">Start with a story you know or invent one from scratch. AI Adventure needs a connection, permission to share with AI and available turns.</p>
       <div class="plans reveal-stagger">
         <div class="plan">
-          <h3>Monthly</h3>
-          <div class="price grad">$9.99</div>
-          <div class="period">per month, cancel anytime</div>
+          <h3>Step into a classic</h3>
           <ul>
-            <li>3,000 AI Adventure turns a month</li>
-            <li>Unlimited custom premises</li>
-            <li>Unlimited saved adventures</li>
-            
-            <li>About 80 minutes a day with the original cloud voices, plus a separate, smaller allowance for optional ElevenLabs voices</li>
-            <li>AI-painted scene art as you play</li>
-            
-            <li>All four illustration styles: Painterly Classic, Ink &amp; Watercolor, Cinematic Noir, Modern Illustrated</li>
+            <li>Read the opening of <em>Dracula</em> in the library.</li>
+            <li>Start its adventure and meet the count at the castle door.</li>
+            <li>Choose a reply or write your own. What if you refuse to go inside?</li>
           </ul>
         </div>
-        
         <div class="plan featured">
-          <h3>Annual</h3>
-          <div class="price grad">$59.99</div>
-          <div class="period">per year — save 50% vs. monthly</div>
+          <h3>Build your own world</h3>
           <ul>
-            <li>Everything in Monthly</li>
-            <li>7-day free trial</li>
-            <li>Renews yearly, cancel anytime</li>
+            <li>Start with a title, a cast and a place. Try a lighthouse with two keepers.</li>
+            <li>Give them a problem. The lamp has gone out, but a ship is heading for the rocks.</li>
+            <li>Review the outline, then decide what the keepers do first.</li>
           </ul>
         </div>
       </div>
@@ -1950,7 +1914,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
         <details class="faq">
           <summary>Does the AI train on my stories?</summary>
           
-          <p>Nothing is sent to an AI provider until you allow AI sharing in the app. Story generation goes through our backend to Anthropic or OpenAI; OpenAI also provides scene art and the original cloud narrators. Optional ElevenLabs narrators require StoryVault Pro and separate permission before the passage and selected voice are sent to ElevenLabs. Anthropic and OpenAI exclude ordinary API content from model training by default, subject to the exceptions described in our privacy policy. ElevenLabs' applicable terms may allow it to use submitted content to improve its models. We never sell your input. The privacy policy explains each provider's data use and retention.</p>
+          <p>Nothing is sent to an AI provider until you allow AI sharing in the app. Story generation goes through our backend to Anthropic or OpenAI; OpenAI also provides scene art and the original cloud narrators. Optional ElevenLabs narrators require separate permission before the passage and selected voice are sent to ElevenLabs. Anthropic and OpenAI exclude ordinary API content from model training by default, subject to the exceptions described in our privacy policy. ElevenLabs' applicable terms may allow it to use submitted content to improve its models. We never sell your input. The privacy policy explains each provider's data use and retention.</p>
           
           <figure class="datapath" aria-hidden="true">
             <div class="dp-flow">
@@ -1976,8 +1940,8 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
                 </div>
                 <div class="dp-node">
                   <b>OpenAI / optional ElevenLabs</b>
-                  <i>OpenAI: scene art and original narration. ElevenLabs: Pro narration with separate permission</i>
-                  <span class="dp-chip">ElevenLabs and scene art with Pro</span>
+                  <i>OpenAI creates scene art and reads aloud. ElevenLabs voices need separate permission.</i>
+                  <span class="dp-chip">Optional voices and scene art</span>
                 </div>
               </div>
             </div>
@@ -1993,8 +1957,8 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
           <p>Yes. All 84 classics read fully offline. AI Adventure needs a connection, since every turn is written live.</p>
         </details>
         <details class="faq">
-          <summary>What happens if I cancel Pro?</summary>
-          <p>You keep access through the end of the current period. Your saved adventures and your library stay on your device, and all 84 classics remain free to read. The 10 free AI Adventure turns are a one-time welcome for new readers, so if you have already used them, new AI turns need an active subscription.</p>
+          <summary>Where are my adventures saved?</summary>
+          <p>StoryVault keeps saved adventures and reading progress on your device. You can reopen a classic offline. Writing the next turn of an AI Adventure requires an internet connection and available turns.</p>
         </details>
         <details class="faq">
           <summary>How is this different from AI Dungeon?</summary>
@@ -2017,7 +1981,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
   <section class="cta-strip">
     <div class="ornament" aria-hidden="true">✦</div>
     <h2 class="reveal">The page is <em class="grad">open.</em></h2>
-    <p class="reveal">Open one of 84 free classics, then try your first 10 turns in AI Adventure.</p>
+    <p class="reveal">Open a favorite classic and decide what you would do at the turning point.</p>
     <a href="https://apps.apple.com/app/id6792759454" class="btn-warm" target="_blank" rel="noopener" aria-label="Download StoryVault: AI Adventures on the App Store">
       <span>Download on the App Store</span>
       <span aria-hidden="true">↗</span>
@@ -2035,7 +1999,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
       </div>
       <div class="links">
         <a href="#how">How it works</a>
-        <a href="#plans">Pro</a>
+        <a href="#plans">Paths</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
         <a href="support.html">Support</a>

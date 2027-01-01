@@ -38,7 +38,7 @@ function playbackIcon(mode) {
 function sampleLabel(mode, item) {
  const active = mode === "playing" || mode === "loading";
  const action = active ? "Pause " : mode === "error" ? "Retry " : "Play ";
- return action + (item.quiz ? "Quill’s quiz · StudyDen Plus voice preview for adults" : item.name + " sample");
+ return action + (item.quiz ? "Quill’s quiz · StudyDen voice preview for adults" : item.name + " sample");
 }
 function setIcon(button, icon) {
  // Replacing an unchanged SVG can stall WebKit during a showcase transition.

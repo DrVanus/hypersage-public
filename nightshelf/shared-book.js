@@ -23,11 +23,10 @@
   document.getElementById('shared-book-description').textContent = original
     ? book.blurb + ' ' + book.disclosure
     : book.blurb;
-  var access = book.freeTier ? 'Free on Nightshelf' : 'Included with Nightshelf Pro';
-  document.getElementById('shared-book-edition').textContent = versioned
-    ? 'Requires Nightshelf ' + book.minimumVersion + ' or later. ' + access
-    : access;
+  var edition = document.getElementById('shared-book-edition');
+  edition.hidden = !versioned;
   if (versioned) {
+    edition.textContent = 'Requires Nightshelf ' + book.minimumVersion + ' or later.';
     document.getElementById('shared-book-help').textContent =
       'Already have Nightshelf ' + book.minimumVersion + ' or later? Open this story on your iPhone. ' +
       'Otherwise, keep this link and update when that version becomes available.';

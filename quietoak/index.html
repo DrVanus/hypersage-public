@@ -578,15 +578,7 @@
     @media (max-width: 700px) { .plans { grid-template-columns: 1fr; } }
     .plan { padding: 32px 28px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); position: relative; display: flex; flex-direction: column; }
     .plan.featured { border-color: var(--primary); background: linear-gradient(180deg, rgba(157,191,168,0.10), var(--card)); }
-    .plan.featured::before {
-      content: 'Best value'; position: absolute; top: -12px; right: 20px;
-      padding: 4px 12px; background: var(--primary); color: #fff;
-      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em;
-      border-radius: 999px; text-transform: uppercase;
-    }
     .plan h3 { font-weight: 800; font-size: 1.35rem; margin-bottom: 4px; }
-    .plan .price { font-weight: 800; font-size: 2.2rem; color: var(--primary); margin: 12px 0 2px; }
-    .plan .period { color: var(--muted-fg); font-size: 0.92rem; margin-bottom: 22px; }
     .plan ul { list-style: none; margin-bottom: 6px; }
     .plan li { padding: 8px 0 8px 26px; font-size: 0.95rem; position: relative; color: var(--fg); }
     .plan li::before { content: ''; position: absolute; left: 0; top: calc(8px + 0.62em); transform: translateY(-50%); width: 7px; height: 7px; border-radius: 50%; background: var(--sage-deep); }
@@ -715,7 +707,6 @@
     .motion-controls button { font: inherit; font-size: .875rem; font-weight: 700; color: var(--primary-dark); border: 1px solid var(--border-strong); border-radius: 99px; padding: 10px 16px; background: var(--surface); cursor: pointer; }
     .motion-controls button:disabled { opacity: .7; cursor: default; }
     .comp-hear { min-width: 130px; min-height: 44px; }
-    .price-region { color: var(--muted-fg); font-size: .875rem; margin: -12px 0 16px; }
     @media(max-width:880px) { .hero-companions.presence { width: 190px; height: 190px; left: -10px; } }
     /* On a phone the device is centred and a 190px fawn sat on its conversation rows and tab bar;
        smaller and tucked into the corner, it peeks at the phone the way it does on desktop. */
@@ -773,7 +764,7 @@
       "name": "Can I talk out loud, or switch companions?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. With chat and voice transcription enabled, tap Send in voice mode to send your recording to OpenAI through our service. The transcript goes into chat automatically. Swipe down from the top or tap Close to leave voice mode. You can type instead, listen with your device’s voice or, with Plus and permission, use ElevenLabs. Switch between all six companions for free. Each has its own conversations and memories."
+        "text": "Yes. With chat and voice transcription enabled, tap Send in voice mode to send your recording to OpenAI through our service. The transcript goes into chat automatically. Swipe down from the top or tap Close to leave voice mode. You can type instead, listen with your device’s voice or, with separate permission, use optional ElevenLabs voices. Switch between all six companions at any time. Each has its own conversations and memories."
       }
     },
     {
@@ -781,7 +772,7 @@
       "name": "What if I'm in crisis?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Get help now is available on every main tab and throughout onboarding, with help controls in voice mode and guided practice. The Crisis Survival Kit is free. Bundled resources and grounding work offline; calls, texts and websites require service. If you're in immediate danger, call your local emergency number. Quietoak is not an emergency service."
+        "text": "Get help now is available on every main tab and throughout onboarding, with help controls in voice mode and guided practice. You can use the Crisis Survival Kit without sending a chat message. Bundled resources and grounding work offline; calls, texts and websites require service. If you're in immediate danger, call your local emergency number. Quietoak is not an emergency service."
       }
     },
     {
@@ -794,10 +785,10 @@
     },
     {
       "@type": "Question",
-      "name": "What's free, and what's Plus?",
+      "name": "Can I switch companions without losing my place?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Free includes the educational skills library, diary and trends, written chains and practice plans, all six companions, saved conversations, the crisis kit, and 10 companion messages a day. A message with an accepted photo uses three daily messages. Quietoak Plus ($9.99/month or $59.99/year in the US) includes 100 messages and 30 chain reflections a day instead of 3, premium spoken replies, and personal PDF export. Local prices and subscription terms appear in the app. The on-device voice and the Crisis Survival Kit remain free; the kit has no message allowance."
+        "text": "Yes. Each companion has separate conversations and memories. You can also choose a different voice to guide an exercise in Skills."
       }
     },
     {
@@ -835,7 +826,7 @@
     .hero [data-product-film]:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
     .hero [data-product-film] + .hero-note { margin-top: 4px; }
   </style>
-  <script src="/assets/films.js?v=be6e599fc804" defer></script>
+  <script src="/assets/films.js?v=2c743ea75113" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -850,7 +841,7 @@
         <a href="#how">How it works</a>
         <a href="#companions">Companions</a>
                 <a href="#screens">Inside the app</a>
-        <a href="#pricing">Pricing</a>
+        <a href="#practice">Practice</a>
         <a href="#faq">FAQ</a>
         <a href="support.html">Support</a>
       </div>
@@ -860,7 +851,7 @@
           <a href="#how">How it works</a>
           <a href="#companions">Companions</a>
                     <a href="#screens">Inside the app</a>
-          <a href="#pricing">Pricing</a>
+          <a href="#practice">Practice</a>
           <a href="#faq">FAQ</a>
           <a href="support.html">Support</a>
         </div>
@@ -890,7 +881,7 @@
             <svg aria-hidden="true" width="27" height="27" viewBox="0 0 28 28" fill="currentColor"><circle cx="14" cy="14" r="13" fill-opacity=".09" stroke="currentColor"/><path d="M11 8.5 20 14l-9 5.5Z"/></svg>
             <span>Breathe with Willow</span><small aria-hidden="true">0:16</small>
           </a>
-          <p class="hero-note">Available on iPhone for adults 18+<br>Free skills, diary &amp; crisis kit · Self-help only</p>
+          <p class="hero-note">Available on iPhone for adults 18+<br>Skills, diary &amp; crisis kit · Self-help only</p>
         </div>
         <div class="hero-image"><span class="hero-preview-label">Willow · AI companion</span>
           <div class="hero-app screen-frame"><a data-preview-ref href="screenshots/plus-20261222/01-chat.webp" target="_blank" rel="noopener" aria-label="Enlarge a sample chat with Willow"><img src="screenshots/plus-20261222/01-chat-720.webp" srcset="screenshots/plus-20261222/01-chat-720.webp 720w, screenshots/plus-20261222/01-chat.webp 1206w" sizes="(max-width: 600px) 230px, 260px" width="720" height="1565" fetchpriority="high" data-allow-duplicate="true" alt="After a hard day, Willow, Quietoak’s AI companion, suggests a one-minute breathing exercise."></a></div>
@@ -913,7 +904,7 @@
   </section>
 
   <section class="section-block woodland-gallery" id="screens" aria-labelledby="screens-title"><div class="container">
-    <div class="section-heading"><div><div class="section-eyebrow">Inside Quietoak</div><h2 id="screens-title">One day<br><em>in Quietoak.</em></h2></div><div><p class="lede">Meet Willow, try a one-minute practice and check in with your mood. These iPhone screens show a sample chat in Quietoak Plus and six examples from Quietoak 1.0.4. All entries are fictional.</p><div class="gallery-controls" hidden><button type="button" id="gallery-prev" aria-label="Show previous app screens" aria-controls="screen-gallery">←</button><button type="button" id="gallery-next" aria-label="Show next app screens" aria-controls="screen-gallery">→</button></div></div></div>
+    <div class="section-heading"><div><div class="section-eyebrow">Inside Quietoak</div><h2 id="screens-title">One day<br><em>in Quietoak.</em></h2></div><div><p class="lede">Meet Willow, try a one-minute practice and check in with your mood. These iPhone screens show a sample conversation and six examples from Quietoak 1.0.4. All entries are fictional.</p><div class="gallery-controls" hidden><button type="button" id="gallery-prev" aria-label="Show previous app screens" aria-controls="screen-gallery">←</button><button type="button" id="gallery-next" aria-label="Show next app screens" aria-controls="screen-gallery">→</button></div></div></div>
     <div class="screen-gallery" id="screen-gallery" role="region" tabindex="0" aria-label="App screenshot gallery. Scroll horizontally to explore seven screens.">
       <figure class="gallery-card">
         <a class="screen-frame" href="screenshots/plus-20261222/01-chat.webp" data-preview="Talk to Willow" data-preview-note="Tell Willow about a hard day and try the breathing exercise in the chat." aria-label="Enlarge the sample chat with Willow"><img src="screenshots/plus-20261222/01-chat-720.webp" srcset="screenshots/plus-20261222/01-chat-720.webp 720w, screenshots/plus-20261222/01-chat.webp 1206w" sizes="240px" width="720" height="1565" loading="lazy" decoding="async" data-allow-duplicate="true" alt="After a hard day, Willow, Quietoak’s AI companion, suggests a one-minute breathing exercise."></a>
@@ -998,7 +989,7 @@
         </div>
       </div>
       
-      <p class="comp-hear-note">All six voices are included in guided exercises. Your iPhone can read chat replies aloud for free. Plus adds premium voices from ElevenLabs with your permission.</p>
+      <p class="comp-hear-note">Choose any of the six voices for guided exercises. Your iPhone can read chat replies aloud. Optional ElevenLabs voices require separate permission.</p>
       <p id="audio-status" class="audio-status" role="status"></p>
 
       <p class="companion-footnote">Switch whenever you like. Each companion keeps a separate conversation history.</p>
@@ -1013,7 +1004,7 @@
         <p class="lede">Put the phone down and follow along. Your companion guides you through STOP, Gentle Grounding, paced breathing, and a body scan, one cue at a time.</p>
         <ul class="listening-notes">
           <li><span aria-hidden="true">01</span><div><strong>Six voices. Your choice.</strong><p>Recorded practices use each companion’s own voice; other cues can use on-device speech.</p></div></li>
-          <li><span aria-hidden="true">02</span><div><strong>No subscription needed.</strong><p>Guided audio is included on the free plan.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><strong>Follow at your pace.</strong><p>Read the instructions or listen to one cue at a time.</p></div></li>
           <li><span aria-hidden="true">03</span><div><strong>Ready when you need it.</strong><p>Bundled recordings are stored in the app, so you can listen without a signal.</p></div></li>
         </ul>
       </div>
@@ -1071,8 +1062,8 @@
         </div>
         <div class="feature-card">
           <div class="icon-box"><img src="icons/feat-crisis.png?v=20260810w" width="192" height="192" loading="lazy" alt=""></div>
-          <h3>Crisis kit, always free</h3>
-          <p>Regional resources and grounding tools, without a subscription. The directory works offline; placing calls, sending texts and opening websites require service.</p>
+          <h3>Crisis Survival Kit</h3>
+          <p>Find regional resources and grounding tools in one place. The directory works offline; placing calls, sending texts and opening websites require service.</p>
         </div>
         <div class="feature-card">
           <div class="icon-box"><img src="icons/feat-privacy.png?v=20260810w" width="192" height="192" loading="lazy" alt=""></div>
@@ -1091,51 +1082,36 @@
       <div class="crisis-band">
         <div class="glyph" aria-hidden="true"><img src="icons/feat-crisis.png?v=20260810w" width="192" height="192" loading="lazy" alt=""></div>
         <div>
-          <h3>Crisis resources stay free.</h3>
+          <h3>Where to find crisis resources</h3>
           <p>Open Get help now from any main tab or during onboarding. The kit includes <strong>988</strong> (call or text, US), <strong>741741</strong> (text HOME), and regional resources. Bundled resources and grounding work offline; calls, texts and websites require service. Chat may offer resources when it detects danger, but detection can miss things. Quietoak is not an emergency service; if you are in immediate danger, call your local emergency number.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section-block" id="pricing" style="background: rgba(255,255,255,0.45);">
-    <div class="container">
-      <div class="section-eyebrow" style="text-align:center;">Pricing</div>
-      <h2 style="text-align:center;"><span class="sentence">Start for free.</span> <em class="sentence">Plus when you want more.</em></h2>
-      <p class="lede" style="text-align:center; margin-left:auto; margin-right:auto;">Start with the diary, skills and all six companions. On the free plan, tap See Plus in chat or voice mode to compare your options.</p>
+  <section class="section-block" id="practice" style="background: rgba(255,255,255,0.45);">
+    <div class="container" id="pricing">
+      <div class="section-eyebrow" style="text-align:center;">Practice</div>
+      <h2 style="text-align:center;"><span class="sentence">Look back at today.</span> <em class="sentence">Plan for next time.</em></h2>
+      <p class="lede" style="text-align:center; margin-left:auto; margin-right:auto;">Think of a conversation that was hard to finish. Trace what happened, then pick one thing you’d like to try if it happens again.</p>
       <div class="plans">
         <div class="plan">
-          <h3>Free</h3>
-          <div class="price">$0</div>
-          <div class="period">Everyday essentials</div>
+          <h3>What happened?</h3>
           <ul>
-            
-            <li>Eighteen educational skills across four topic groups</li>
-            <li>Daily mood diary and charts</li>
-            <li>All six companions</li>
-            <li>Saved conversations and companion memory</li>
-            <li>10 companion messages a day</li>
-            <li>3 AI chain reflections a day</li>
-            <li>Read aloud using your device’s voice</li>
-            <li>Crisis resources and grounding tools, available offline</li>
+            <li>Open Today and record how you felt.</li>
+            <li>Write down what came first and what you did next.</li>
+            <li>Check your diary for a skill you tried on a similar day.</li>
           </ul>
+          <p class="plan-note">Your diary and practice records live on your device.</p>
         </div>
         <div class="plan featured">
-          <h3>Quietoak Plus</h3>
-          <div class="price">$9.99<span style="font-size:1rem; color:var(--muted-fg); font-weight:600;">/mo</span></div>
-          <div class="period">or $59.99/year · cancel anytime</div><p class="price-region">US pricing. Local prices are shown in the app before purchase.</p>
+          <h3>What could you try?</h3>
           <ul>
-            <li>Everything in Free</li>
-            
-            <li>100 companion messages a day</li>
-            
-            <li>30 chain-analysis reflections a day, up from 3</li>
-            <li>Premium spoken replies from ElevenLabs, with permission and separate voice limits</li>
-            <li>A personal PDF of diary cards, reflections, plans and recorded attempts</li>
+            <li>Choose a short guide from the skills library.</li>
+            <li>Try paced breathing with a familiar voice.</li>
+            <li>Make a practice plan and record how it went.</li>
           </ul>
-          <p class="plan-fine">A message with an accepted photo uses three daily messages on either plan. The app shows when your allowance resets.</p>
-          <p class="plan-note">The Crisis Survival Kit stays free, without a message allowance. Calls, texts and websites need service.</p>
-          <p class="plan-fine">In the iPhone app, Plus is an auto-renewing subscription. If you subscribe, it's billed to your Apple ID and renews unless cancelled at least 24&nbsp;hours before the period ends; manage or cancel anytime in iOS&nbsp;Settings. <a href="terms.html">See terms</a>.</p>
+          <p class="plan-fine">You decide whether to use AI chat and reflections. <a href="terms.html">See terms</a>.</p>
         </div>
       </div>
     </div>
@@ -1156,19 +1132,19 @@
         </details>
         <details class="faq">
           <summary>Can I talk out loud, or switch companions?</summary>
-          <p>Yes. With chat and voice transcription enabled, tap Send in voice mode to send your recording to OpenAI through our service. The transcript goes into chat automatically. Swipe down from the top or tap Close to leave voice mode. You can type instead, listen with your device’s voice or, with Plus and permission, use ElevenLabs. Switch between all six companions for free. Each has its own conversations and memories.</p>
+          <p>Yes. With chat and voice transcription enabled, tap Send in voice mode to send your recording to OpenAI through our service. The transcript goes into chat automatically. Swipe down from the top or tap Close to leave voice mode. You can type instead, listen with your device’s voice or, with separate permission, use optional ElevenLabs voices. Switch between all six companions at any time. Each has its own conversations and memories.</p>
         </details>
         <details class="faq">
           <summary>What if I'm in crisis?</summary>
-          <p>Get help now is available on every main tab and throughout onboarding, with help controls in voice mode and guided practice. The Crisis Survival Kit is free. Bundled resources and grounding work offline; calls, texts and websites require service. If you're in immediate danger, call your local emergency number. Quietoak is not an emergency service.</p>
+          <p>Get help now is available on every main tab and throughout onboarding, with help controls in voice mode and guided practice. You can use the Crisis Survival Kit without sending a chat message. Bundled resources and grounding work offline; calls, texts and websites require service. If you're in immediate danger, call your local emergency number. Quietoak is not an emergency service.</p>
         </details>
         <details class="faq">
           <summary>Is my data private?</summary>
           <p>Your diary and practice records live on your device. There’s no login. Check the provider named for chat under Me → AI data sharing. With your permission, Quietoak versions 1.0.2 through 1.0.4 use only OpenAI for chat, photos, AI safety checks and requested reflections. Version 1.0 and version 1.0.1 (build 35) use Anthropic with OpenAI as a text backup. Build 35 requires a separate choice for that backup. Chat can include recent messages, profile details, saved notes, chain summaries and up to seven logged diary days with urge and risk ratings and short note excerpts. Our service saves conversations and memories under a random installation ID. You can change sharing choices or request deletion in Me. See our <a href="privacy.html">privacy policy</a>.</p>
         </details>
         <details class="faq">
-          <summary>What's free, and what's Plus?</summary>
-          <p>Free includes the educational skills library, diary and trends, written chains and practice plans, all six companions, saved conversations, the crisis kit, and 10 companion messages a day. A message with an accepted photo uses three daily messages. Quietoak Plus ($9.99/month or $59.99/year in the US) includes 100 messages and 30 chain reflections a day instead of 3, premium spoken replies, and personal PDF export. Local prices and subscription terms appear in the app. The on-device voice and the Crisis Survival Kit remain free; the kit has no message allowance.</p>
+          <summary>Can I switch companions without losing my place?</summary>
+          <p>Yes. Each companion has separate conversations and memories. You can also choose a different voice to guide an exercise in Skills.</p>
         </details>
         <details class="faq">
           <summary>Who is Quietoak for?</summary>

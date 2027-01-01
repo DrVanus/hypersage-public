@@ -16,14 +16,14 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#17100e">
   <title>Hoardling: Play Dragon Defense in your browser</title>
-  <meta name="description" content="Help Wick catch fleeing thieves in Hoardling. Play solo or challenge a friend to eight waves in a live room. Play free in your browser or preview the iPhone edition.">
+  <meta name="description" content="Help Wick catch fleeing thieves in Hoardling. Play solo or challenge a friend to eight waves in a live room. Play in your browser or preview the iPhone edition.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://hypersage.ai/hoardling/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hoardling">
   <meta property="og:title" content="Hoardling: Guard the hoard. Catch the thieves.">
-  <meta property="og:description" content="Help Wick catch fleeing thieves in Hoardling. Play solo or challenge a friend to eight waves in a live room. Play free in your browser or preview the iPhone edition.">
+  <meta property="og:description" content="Help Wick catch fleeing thieves in Hoardling. Play solo or challenge a friend to eight waves in a live room. Play in your browser or preview the iPhone edition.">
   <meta property="og:url" content="https://hypersage.ai/hoardling/">
   <meta property="og:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213b">
   <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
   <meta property="og:image:alt" content="Hoardling: Wick, a young red dragon in brass goggles holding a wrench, beside the line Guard the hoard. Catch the thieves.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hoardling: Guard the hoard. Catch the thieves.">
-  <meta name="twitter:description" content="Help Wick catch fleeing thieves in Hoardling. Play solo or challenge a friend to eight waves in a live room. Play free in your browser or preview the iPhone edition.">
+  <meta name="twitter:description" content="Help Wick catch fleeing thieves in Hoardling. Play solo or challenge a friend to eight waves in a live room. Play in your browser or preview the iPhone edition.">
   <meta name="twitter:image" content="https://hypersage.ai/hoardling/og-image.png?v=20261213b">
   <meta name="twitter:image:alt" content="Hoardling: Wick, a young red dragon in brass goggles holding a wrench, beside the line Guard the hoard. Catch the thieves.">
 
@@ -151,7 +151,7 @@
     }
     nav.site .links a.nav-play:hover { color: #fff; }
 
-    /* THE HEADER ALWAYS OFFERS PLAY. Below 53.75em the links fold into the menu, and "Play free" went with them,
+    /* THE HEADER ALWAYS OFFERS PLAY. Below 53.75em the links fold into the menu, and "Play now" went with them,
        so a 320-wide phone or a phone on its side showed no Play control on the first screen. The header is sticky,
        so this also stays in reach the whole way down the page. */
     nav.site .nav-play-m {
@@ -508,7 +508,7 @@
       .mobile-menu { display: block; }
       nav.site .nav-play-m { display: inline-flex; }
     }
-    @media (max-width: 400px) { nav.site .nav-play-m .free { display: none; } }
+    @media (max-width: 400px) { nav.site .nav-play-m .compact-extra { display: none; } }
     @media (max-width: 344px) { nav.site .container { padding-left: 16px; padding-right: 16px; gap: 10px; } }
     @media (max-width: 760px) {
       .hero { padding: 28px 0 40px; }
@@ -576,7 +576,7 @@
       nav.site .nav-play-m { display: inline-flex; }
     }
     @container game-nav (max-width: 22rem) {
-      nav.site .nav-play-m .free { display: none; }
+      nav.site .nav-play-m .compact-extra { display: none; }
       nav.site .nav-play-m { font-size: min(.95rem, 5.7cqi); padding-inline: 14px; }
       nav.site .brand { font-size: min(1.3rem, 7.3cqi); }
     }
@@ -635,8 +635,7 @@
       "SinglePlayer",
       "MultiPlayer"
     ],
-    "isAccessibleForFree": true,
-    "description": "Play tower defense free in your browser. Catch thieves to win back stolen gold, or challenge a friend to the same eight waves.",
+    "description": "Defend Wick’s hoard in your browser. Catch thieves to win back stolen gold, or challenge a friend to the same eight waves.",
     "image": "https://hypersage.ai/hoardling/og-image.png?v=20261213b"
   }
   </script>
@@ -651,15 +650,15 @@
         "name": "Where can I play Hoardling?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "You can play free in your browser on a phone or computer. Choose Friends for multiplayer. The iPhone screenshots show a preview."
+          "text": "You can play in your browser on a phone or computer. Choose Friends for multiplayer. The iPhone screenshots show a preview."
         }
       },
       {
         "@type": "Question",
-        "name": "Does it cost anything?",
+        "name": "Where should I put Wick?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The browser game is free to play. There are no ads, subscriptions or in-app purchases."
+          "text": "Tap the floor to move Wick near a machine and help it fire faster. To put him in charge of a specific machine, tap it and send him aboard."
         }
       },
       {
@@ -691,7 +690,7 @@
         "name": "What are the controls?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Tap a machine in the bar, then tap open ground to build. Drag a machine to preview its range and price. Release to build or slide back to cancel. Tap a built machine to upgrade it or send Wick aboard. Tap the floor to move Wick. On a keyboard, Space calls the next wave, B breathes, 1 to 8 pick a machine, the arrow keys or WASD move Wick or aim a placement, Enter builds, Esc cancels placement, P pauses, H opens the field guide and M toggles sound."
+          "text": "Tap a machine in the bar, then tap open ground to build. Drag a machine to preview its range and see how much gold you need. Release to build or slide back to cancel. Tap a built machine to upgrade it or send Wick aboard. Tap the floor to move Wick. On a keyboard, Space calls the next wave, B breathes, 1 to 8 pick a machine, the arrow keys or WASD move Wick or aim a placement, Enter builds, Esc cancels placement, P pauses, H opens the field guide and M toggles sound."
         }
       },
       {
@@ -716,7 +715,7 @@
   @media (max-width: 600px) { .hero [data-product-film] { margin-top: 6px; font-size: .88rem; } }
   @media (max-width: 600px) { .hero .container { row-gap: 12px; } }
 </style>
-<script src="/assets/films.js?v=be6e599fc804" defer></script>
+<script src="/assets/films.js?v=2c743ea75113" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -735,13 +734,13 @@
         <a href="#modes">Modes</a>
         <a href="#screens">Screens</a>
         <a href="#faq">FAQ</a>
-        <a class="nav-play" href="play/?v=d639f8d39b">Play free</a>
+        <a class="nav-play" href="play/?v=d639f8d39b">Play now</a>
       </div>
-      <a class="nav-play-m" href="play/?v=d639f8d39b">Play<span class="free">free</span></a>
+      <a class="nav-play-m" href="play/?v=d639f8d39b">Play <span class="compact-extra">now</span></a>
       <details class="mobile-menu">
         <summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></summary>
         <div class="mobile-links">
-          <a href="play/?v=d639f8d39b">Play free</a>
+          <a href="play/?v=d639f8d39b">Play now</a>
           <a href="#iphone">Friends</a>
           <a href="#play">How it plays</a>
           <a href="#machines">Machines</a>
@@ -771,7 +770,7 @@
         <p class="lede">Build a line of crossbows and traps to protect Wick’s gold. If a thief gets through, <strong>catch them on the way out to win it back.</strong></p>
         <div class="hero-cta">
           <a class="btn-primary" href="play/?v=d639f8d39b">
-            <span>Play free in browser</span>
+            <span>Play in browser</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a class="btn-ghost" href="#screens">Screenshots</a>
@@ -798,7 +797,7 @@
           <div class="section-eyebrow">Play with friends</div>
           <h2 id="iphone-title">Two keeps. Eight waves.<br>One friend to beat.</h2>
           <p class="section-lede">Open <b>Friends</b> in your browser. Defend separate keeps against the same eight waves. Clear more waves to win. If you tie, every coin matters.</p>
-          <p class="edition-price plate"><strong>Play free on the web</strong>
+          <p class="edition-price plate"><strong>Invite a friend</strong>
             <a href="play/?v=d639f8d39b">Start a game in your browser</a>. Choose Live match to play now or send a score challenge for later.</p>
           <ul class="match-options">
             <li><b>Live match.</b> Share a six-character room code and watch your friend’s progress as you play. The iPhone preview also supports Game Center invitations.</li>
@@ -874,7 +873,7 @@
           <article class="card plate reveal">
             <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c3-1 5-3 6-6"/><path d="M9 14c2-5 6-8 12-9"/><circle cx="17" cy="17" r="3.2"/><path d="M17 12.3v1.5M17 20.2v1.5M12.3 17h1.5M20.2 17h1.5"/></svg></div>
             <h3>Build beside the road</h3>
-            <p>There are no fixed tower slots. Set a machine on clear floor beside the road, wherever the fight needs it. Round stone pads take 20% off the price.</p>
+            <p>There are no fixed tower slots. Set a machine on clear floor beside the road, wherever the fight needs it. Build on a round stone pad to use 20% less gold.</p>
           </article>
           <article class="card plate reveal">
             <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
@@ -917,7 +916,7 @@
             <p>Defend four keeps, from The Long Sleep to The Twin Throats. Each ends with the Hoard King. The more treasure you save, the more stars you earn.</p>
             <ul>
               <li>Three stars if five coins or fewer escape</li>
-              <li>Spend stars in the Forge and reset upgrades for free</li>
+              <li>Use stars in the Forge and reset upgrades to try a new approach</li>
               <li>Six trials remix a keep you've already won</li>
               <li>A checkpoint saves at the start of every wave</li>
             </ul>
@@ -970,7 +969,7 @@
           </figure>
           <figure class="screen-card">
             <div class="screen-frame"><a href="/assets/showcase/screens/hoardling-upgrade.webp" data-preview="Upgrade a tower" data-preview-note="Browser gameplay · Workshop" aria-label="Enlarge Upgrade a tower">
-              <img src="/assets/showcase/screens/hoardling-upgrade-sm.webp" width="456" height="987" loading="lazy" decoding="async" alt="The Kobold Crossbow’s range appears with the price and effect of its next upgrade.">
+              <img src="/assets/showcase/screens/hoardling-upgrade-sm.webp" width="456" height="987" loading="lazy" decoding="async" alt="The Kobold Crossbow’s range appears with the gold needed for its next upgrade and the damage it will deal.">
             </a></div>
             <figcaption><div class="screen-kind">Workshop</div><div class="screen-name">Upgrade a tower</div></figcaption>
           </figure>
@@ -1170,9 +1169,9 @@
         <div class="section-eyebrow">Two ways to play</div>
         <h2>Choose your cavern.</h2>
         <div class="honest">
-          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>Free in your browser</h3><p>Play solo or with friends on a phone or computer. Daily Siege also has an optional public leaderboard. <a href="play/?v=d639f8d39b">Play in browser</a>.</p></div></div>
+          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>Browser game</h3><p>Play solo or with friends on a phone or computer. Daily Siege also has an optional public leaderboard. <a href="play/?v=d639f8d39b">Play in browser</a>.</p></div></div>
           <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>iPhone preview</h3><p>Play solo without an internet connection and use Game Center for optional invitations. <a href="#iphone">Explore the iPhone preview</a>.</p></div></div>
-          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>Earn every unlock</h3><p>Hoard Marks come from playing. Neither version has ads, subscriptions or in-app purchases.</p></div></div>
+          <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>Earn every unlock</h3><p>Earn Hoard Marks as you defend the keeps. Spend them on new scales for Wick or a new road through the cavern.</p></div></div>
           <div class="plate reveal"><span class="tick" aria-hidden="true">✓</span><div><h3>Separate saves</h3><p>No Hoardling account required. Each browser and the iPhone app keep their own progress on your device.</p></div></div>
         </div>
       </div>
@@ -1185,11 +1184,11 @@
         <div class="faq-list">
           <details class="faq">
             <summary>Where can I play Hoardling?</summary>
-            <p>You can <a href="play/?v=d639f8d39b">play free in your browser</a> on a phone or computer. Choose Friends for multiplayer. The <a href="#iphone">iPhone screenshots</a> show a preview.</p>
+            <p>You can <a href="play/?v=d639f8d39b">play in your browser</a> on a phone or computer. Choose Friends for multiplayer. The <a href="#iphone">iPhone screenshots</a> show a preview.</p>
           </details>
           <details class="faq">
-            <summary>Does it cost anything?</summary>
-            <p>The browser game is free to play. There are no ads, subscriptions or in-app purchases.</p>
+            <summary>Where should I put Wick?</summary>
+            <p>Tap the floor to move Wick near a machine and help it fire faster. To put him in charge of a specific machine, tap it and send him aboard.</p>
           </details>
           <details class="faq">
             <summary>Can I play with a friend?</summary>
@@ -1205,7 +1204,7 @@
           </details>
           <details class="faq">
             <summary>What are the controls?</summary>
-            <p>Tap a machine in the bar, then tap open ground to build. Drag a machine to preview its range and price. Release to build or slide back to cancel. Tap a built machine to upgrade it or send Wick aboard. Tap the floor to move Wick. On a keyboard, Space calls the next wave, B breathes, 1 to 8 pick a machine, the arrow keys or WASD move Wick or aim a placement, Enter builds, Esc cancels placement, P pauses, H opens the field guide and M toggles sound.</p>
+            <p>Tap a machine in the bar, then tap open ground to build. Drag a machine to preview its range and see how much gold you need. Release to build or slide back to cancel. Tap a built machine to upgrade it or send Wick aboard. Tap the floor to move Wick. On a keyboard, Space calls the next wave, B breathes, 1 to 8 pick a machine, the arrow keys or WASD move Wick or aim a placement, Enter builds, Esc cancels placement, P pauses, H opens the field guide and M toggles sound.</p>
           </details>
           <details class="faq">
             <summary>How was the art made?</summary>
@@ -1231,10 +1230,10 @@
   <section class="cta-strip" id="start" aria-labelledby="start-title">
     <img class="cta-wick" src="img/wick-ember.webp" width="648" height="720" alt="" loading="lazy">
     <h2 id="start-title">The raiders are already on the road.</h2>
-    <p>Hoardling is free in your browser. Questions, bugs, or a complaint about the Hoard King? A real person reads <a href="mailto:support@hypersage.ai?subject=Hoardling">support@hypersage.ai</a>.</p>
+    <p>Questions, bugs, or a complaint about the Hoard King? A real person reads <a href="mailto:support@hypersage.ai?subject=Hoardling">support@hypersage.ai</a>.</p>
     <div class="row">
       <a class="btn-primary" href="play/?v=d639f8d39b">
-        <span>Play free in browser</span>
+        <span>Play in browser</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <a class="btn-ghost" href="support.html">Get support</a>

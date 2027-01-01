@@ -238,25 +238,6 @@
     .scroll-top:hover { background: rgba(224,130,48,0.25); }
     .scroll-top svg { width: 18px; height: 18px; color: var(--primary); stroke: currentColor; fill: none; stroke-width: 2.5; }
 
-    /* Pricing toggle */
-    .pricing-toggle {
-      max-width: 100%; flex-wrap: wrap;
-      display: inline-flex; gap: 4px; justify-content: center; margin-top: 20px;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 4px;
-    }
-    .pricing-toggle-wrap { text-align: center; margin-top: 20px; }
-    .toggle-btn {
-      padding: 8px 20px; border-radius: 8px; border: none;
-      background: transparent; color: var(--muted-fg);
-      font-size: 0.85rem; font-weight: 600; font-family: inherit;
-      cursor: pointer; transition: all 0.2s;
-    }
-    .toggle-btn { min-height: 44px; }
-    .toggle-btn.active { background: var(--action); color: var(--bg); }
-    .toggle-btn.active .toggle-save { color: inherit; opacity: 1; }
-    .toggle-save { font-size: 0.7rem; color: #F5C088; font-weight: 600; opacity: 0.85; }
-
     .skip-link {
       position: fixed; top: 8px; left: 8px; z-index: 101;
       padding: 10px 16px; background: var(--card); border-radius: 8px;
@@ -624,10 +605,7 @@
     .step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
     .step p { font-size: 0.85rem; color: var(--muted-fg); max-width: 240px; margin: 0 auto; line-height: 1.55; }
 
-    /* Pricing */
-    /* TWO cards since 2026-08-19 — the Lifetime tier was removed because no
-       non-consumable exists in StoreKit. Was repeat(3, 1fr); leaving it at 3
-       stranded an empty column to the right of Pro. */
+    /* Planning and cooking examples */
     .pricing-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 40px;
       align-items: stretch; max-width: 760px; margin-left: auto; margin-right: auto;
@@ -639,10 +617,6 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       transition: all 0.3s ease;
-      /* Flex column so the bullet list can grow to fill remaining vertical
-         space and the CTA button pins to the bottom. Without this, cards
-         with fewer bullets (Lifetime) sit their button mid-card while the
-         taller Pro card's button anchors lower — visually misaligned. */
       display: flex; flex-direction: column;
     }
     .price-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
@@ -653,31 +627,16 @@
       transform: scale(1.02);
     }
     .price-card.featured:hover { transform: scale(1.02) translateY(-4px); box-shadow: 0 0 60px rgba(224,130,48,0.15), 0 12px 40px rgba(0,0,0,0.3); }
-    .price-badge {
-      width: max-content; max-width: 94%; text-align: center;
-      position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
-      padding: 4px 14px; background: var(--action);
-      color: var(--bg); font-size: 0.65rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.1em; border-radius: 20px;
-    }
     .price-card h3 { font-size: 1.15rem; font-weight: 700; }
-    .price-card .price-sub { font-size: 0.8rem; color: var(--muted-fg); margin-top: 4px; }
-    .price-amount { font-size: min(2.5rem, 16vw); font-weight: 800; margin: 20px 0 2px; letter-spacing: -0.02em; }
-    .price-period { font-size: 0.8rem; color: var(--muted-fg); }
     .price-features {
       list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 10px;
-      flex: 1;  /* Pushes the CTA button to the bottom across all 3 cards. */
+      flex: 1;  /* Align the download links. */
     }
     .price-features li {
       font-size: 0.82rem; color: var(--muted-fg);
       display: flex; align-items: flex-start; gap: 8px;
     }
     .price-features li::before { content: '\2713'; color: var(--primary); font-weight: 700; flex-shrink: 0; }
-    /* The two lines Free does NOT include are the ones a buyer reads hardest.
-       The strike-through and the ✕ carry "not included"; the ink stays at a
-       readable 4.5:1 instead of fading the limit out of the card. */
-    .price-features li.off { color: rgba(154,142,128,0.85); text-decoration: line-through; }
-    .price-features li.off::before { content: '\2715'; color: rgba(154,142,128,0.75); }
     .price-card .btn-warm, .price-card .btn-outline { width: 100%; justify-content: center; margin-top: 24px; }
     @media (max-width: 340px) { .price-card .btn-warm, .price-card .btn-outline { text-align: center; padding-left: 12px; padding-right: 12px; font-size: .9rem; } }
 
@@ -696,7 +655,7 @@
     .faq-item.open .faq-icon { transform: rotate(45deg); }
     /* Size answers to their text so larger type never clips a paragraph. */
     .js .faq-item:not(.open) .faq-a { display: none; }
-    html:not(.js) :is(.faq-icon, .pricing-toggle-wrap, .nav-toggle) { display: none; }
+    html:not(.js) :is(.faq-icon, .nav-toggle) { display: none; }
     html:not(.js) .faq-q { cursor: auto; }
     .faq-a p { padding: 0 0 20px; font-size: 0.88rem; color: var(--muted-fg); line-height: 1.65; }
 
@@ -976,7 +935,6 @@
       .stat-item { border-right: none; padding: 22px 12px; }
     }
     @media (forced-colors: active) {
-      .toggle-btn.active { outline: 2px solid Highlight; }
     }
 
     /* Sibling-product strip. Carries .footer-col so the heading, link size,
@@ -1070,7 +1028,7 @@
       "name": "Do I have to use voice?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. You can use text chat or turn on voice for a session. The “Hey Saffra” wake phrase works only in Cooking Mode. Set timers by voice and follow them on the Lock Screen and, on supported iPhones, in the Dynamic Island. A free account includes one hands-free cooking session. Pro lets you keep cooking hands-free. If you switch off Premium voice or reach its daily allowance, the iOS voice reads the steps instead."
+        "text": "No. You can use text chat or turn on voice for a session. The “Hey Saffra” wake phrase works only in Cooking Mode. Set timers by voice and follow them on the Lock Screen and, on supported iPhones, in the Dynamic Island. When online narration is off or unavailable, your iPhone can read the steps aloud."
       }
     },
     {
@@ -1083,10 +1041,10 @@
     },
     {
       "@type": "Question",
-      "name": "What’s included for free?",
+      "name": "Can I explore a kitchen before signing in?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Try a sample kitchen before signing in. A free Apple or Google sign-in gives you access to the recipe library, saved recipes, pantry, grocery list and meal planner. You get 10 chef messages in total, one recipe adaptation, one voice cooking session and the same allergen flags as Pro. Each month you can scan five barcodes and take three fridge photos. Pro lifts the starter limits on chat, voice cooking and recipe adaptations, and the monthly limits on barcode and fridge scans. It adds receipt scanning, weekly meal planning by Saffra and recipe imports from supported websites, cookbook photos or pasted text. Chat and the premium voice have daily limits."
+        "text": "Yes. Open “Try Saffra” to explore a sample kitchen and browse recipes. Sign in with Apple or Google to add your own ingredients, save recipes and plan meals."
       }
     },
     {
@@ -1110,7 +1068,7 @@
       "name": "What about my data?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Try a sample kitchen without signing in. In your own kitchen, you can search by title or ingredient and manage lists with AI sharing off. If you allow sharing, our server sends OpenAI the content needed for the feature, such as chef messages, pantry details, selected photos or reviewed cookbook text. In 1.5, speech recognition and premium narration are separate choices that start off. Apple may process microphone audio. OpenAI also transcribes cooking questions and unclear commands. Premium narration sends text to ElevenLabs or OpenAI. Turn off AI sharing in Me → Settings → Privacy & Data. Read the full Privacy Policy."
+        "text": "Try a sample kitchen without signing in. In your own kitchen, you can search by title or ingredient and manage lists with AI sharing off. If you allow sharing, our server sends OpenAI the content needed for the feature, such as chef messages, pantry details, selected photos or reviewed cookbook text. In 1.5, speech recognition and online narration are separate choices that start off. Apple may process microphone audio. OpenAI also transcribes cooking questions and unclear commands. Online narration sends text to ElevenLabs or OpenAI. Turn off AI sharing in Me → Settings → Privacy & Data. Read the full Privacy Policy."
       }
     }
   ]
@@ -1131,7 +1089,7 @@ a.watch-tour small {font:500 .8rem/1.3 system-ui,sans-serif;font-variant-numeric
 a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, currentColor 18%, transparent)}
 @media(max-width:600px){a.watch-tour{margin-top:5px}}
 </style>
-<script src="/assets/films.js?v=be6e599fc804" defer></script>
+<script src="/assets/films.js?v=2c743ea75113" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -1151,7 +1109,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
       <a href="#intelligence">The AI</a>
       <a href="#cooking-mode">Cooking Mode</a>
       <a href="#features">Features</a>
-      <a href="#pricing">Pricing</a>
+      <a href="#dinner">Dinner</a>
       <a href="#faq">FAQ</a>
       <a href="https://apps.apple.com/app/id6792760857" class="nav-cta" target="_blank" rel="noopener">Download</a>
     </div>
@@ -1242,7 +1200,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
         </div>
         <div class="concept-feature">
           <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M16 4l4 4M3 12a9 9 0 0 1 9-9"/></svg></div>
-          <div><h3>Adapted for you</h3><p>She rewrites recipes for your pantry, equipment, allergies, and skill level. A beginner and a pro get different versions of the same dish.</p></div>
+          <div><h3>Adapted for you</h3><p>She rewrites recipes for your pantry, equipment, allergies, and skill level. A new cook gets more detail about each technique.</p></div>
         </div>
         <div class="concept-feature">
           <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
@@ -1413,7 +1371,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
         <div class="icon-box green"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg></div>
         
         <h3>A voice for a busy kitchen</h3>
-        <p>Say “Hey Saffra” in Cooking Mode to ask for the next step or set a timer. Pro includes a daily allowance of premium narration. You can also listen with the iOS voice.</p>
+        <p>Say “Hey Saffra” in Cooking Mode to ask for the next step or set a timer. Listen to the steps in your iPhone’s voice or choose optional online narration.</p>
       </div>
     </div>
 
@@ -1604,7 +1562,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
           </li>
           <li>
             <div class="icon-box green"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 12h10M7 17h6"/></svg></div>
-            <div><h3>Scan a receipt</h3><p>With Pro, snap a grocery receipt and the lines become clean pantry items. The photo stays on your phone.</p></div>
+            <div><h3>Scan a receipt</h3><p>Scan a grocery receipt to turn each line into a pantry item. The photo stays on your phone.</p></div>
           </li>
           <li>
             <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 5v14M8 5v14M12 5v14M17 5v14M21 5v14"/></svg></div>
@@ -1730,7 +1688,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
       <div class="feature-card anim anim-d4">
         <div class="icon-box"><svg viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg></div>
         <h3>Your own recipes, too</h3>
-        <p>Type in a family favorite or write one with Saffra in chat. With Pro, import from a supported website, a cookbook photo or pasted text. Review the text before you send it.</p>
+        <p>Type in a family favorite or write one with Saffra in chat. The optional import tool can read a supported website, a cookbook photo or pasted text. Review the text before you send it.</p>
       </div>
       <div class="feature-card anim anim-d1">
         <div class="icon-box green"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 12h10M7 17h6"/></svg></div>
@@ -1745,7 +1703,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
       <div class="feature-card anim anim-d3">
         <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg></div>
         <h3>Instructions at your level</h3>
-        <p>Tell her your level once. Beginners get every technique explained with sensory cues. Pros get terse, technique-first direction.</p>
+        <p>Tell her your level once. Beginners get every technique explained with sensory cues. Experienced cooks get shorter directions.</p>
       </div>
       <div class="feature-card anim anim-d4">
         <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 3h6"/></svg></div>
@@ -1775,50 +1733,31 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
 
 <div class="section-divider"></div>
 
-<section id="pricing">
-  <div class="container">
+<section id="dinner">
+  <div class="container" id="pricing">
     <div style="text-align:center" class="anim">
-      <span class="section-label">Pricing</span>
-      <h2 class="section-title">Simple <span class="gradient-text-warm">pricing.</span></h2>
-      <p class="section-desc" style="margin:14px auto 0">Prices shown in US dollars. The App Store shows your local price and any eligible trial before you subscribe.</p>
-      <div class="pricing-toggle-wrap">
-        <div class="pricing-toggle" role="group" aria-label="Billing period">
-          <button class="toggle-btn" id="toggleMonthly" aria-pressed="false" onclick="setPricing('monthly')">Monthly</button>
-          <button class="toggle-btn active" id="toggleYearly" aria-pressed="true" onclick="setPricing('yearly')">Yearly <span class="toggle-save">Save 50%</span></button>
-        </div>
-      </div>
+      <span class="section-label">Dinner tonight</span>
+      <h2 class="section-title">From the fridge <span class="gradient-text-warm">to the table.</span></h2>
+      <p class="section-desc" style="margin:14px auto 0">Chicken thighs and a few vegetables left in the fridge? Tell Saffra when you want dinner on the table and see what fits.</p>
     </div>
     <div class="pricing-grid">
       <div class="price-card anim">
-        <h3>Free</h3><p class="price-sub">Try the chef</p>
-        <div class="price-amount gradient-text-warm">$0</div><div class="price-period">forever</div>
+        <h3>Choose a recipe</h3>
         <ul class="price-features">
-          <li>Try a sample kitchen first — no account needed</li>
-          <li>Free account (Apple or Google) for your own pantry, plans &amp; chat</li>
-          <li>10 messages with Saffra in total</li>
-          <li>Recipe library, search &amp; your own recipes</li>
-          <li>1 recipe adaptation &amp; 1 voice cooking session</li>
-          <li>Pantry, grocery list &amp; meal planner</li>
-          <li>5 barcode &amp; 3 fridge-photo scans a month</li>
-          <li>Allergen flags &amp; the same safety rules as Pro</li>
-          <li class="off">Chat past 10 messages</li>
-          <li class="off">Receipt scanning &amp; recipe import</li>
+          <li>List what you have or take a fridge photo.</li>
+          <li>Tell Saffra how much time you have.</li>
+          <li>Compare hands-on time with total cooking time.</li>
+          <li>Adjust the servings and add missing ingredients to your grocery list.</li>
         </ul>
         <a href="https://apps.apple.com/app/id6792760857" class="btn-outline" target="_blank" rel="noopener">Download on the App Store</a>
       </div>
       <div class="price-card featured anim">
-        <div class="price-badge" id="proTrialBadge">7-Day Free Trial</div>
-        <h3>Pro</h3><p class="price-sub">For everyday cooks</p>
-        <div class="price-amount gradient-text-warm">$29.99</div><div class="price-period">/year</div>
+        <h3>Follow along at the stove</h3>
         <ul class="price-features">
-          <li>More chef messages, subject to daily limits</li>
-          <li>Hands-free cooking with a daily premium voice allowance</li>
-          <li>Adapt more recipes to your kitchen</li>
-          <li>Import from links, cookbook photos or pasted text</li>
-          <li>Receipt scanning and no monthly cap on barcode or fridge scans</li>
-          <li>Saffra fills your week's meal plan</li>
-          <li>Voice timers in the Dynamic Island</li>
-          <li id="proTrialLine">7-day trial for eligible new subscribers</li>
+          <li>Open Cooking Mode and listen to the first step.</li>
+          <li>Ask about a technique or a missing ingredient.</li>
+          <li>Say “Hey Saffra, next step” when you’re ready.</li>
+          <li>Set a timer by voice and follow it on your Lock Screen.</li>
         </ul>
         <a href="https://apps.apple.com/app/id6792760857" class="btn-warm" target="_blank" rel="noopener">Download on the App Store</a>
       </div>
@@ -1847,18 +1786,17 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
 
       <div class="faq-item"><button class="faq-q">How does she know what's in my pantry?<span class="faq-icon">+</span></button><div class="faq-a"><p>You tell her, and it's quick. Snap a grocery receipt and your phone reads the lines, then a lightweight AI model turns them into clean items (the photo never leaves your phone). Scan a barcode and she looks it up in Open Food Facts, so the item lands in your pantry pre-tagged with category, expiration, and allergen flags. Photograph a shelf and she names what she sees. That photo does go to our server, where a vision model reads it before you confirm the list, and it isn't stored. Or just type things in. As you cook, she tracks what's used and what's running low, and anything going off gets pitched for tonight's dinner instead of the trash.</p></div></div>
 
-      <div class="faq-item"><button class="faq-q">Do I have to use voice?<span class="faq-icon">+</span></button><div class="faq-a"><p>No. You can use text chat or turn on voice for a session. The “Hey Saffra” wake phrase works only in Cooking Mode. Set timers by voice and follow them on the Lock Screen and, on supported iPhones, in the Dynamic Island. A free account includes one hands-free cooking session. Pro lets you keep cooking hands-free. If you switch off Premium voice or reach its daily allowance, the iOS voice reads the steps instead.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Do I have to use voice?<span class="faq-icon">+</span></button><div class="faq-a"><p>No. You can use text chat or turn on voice for a session. The “Hey Saffra” wake phrase works only in Cooking Mode. Set timers by voice and follow them on the Lock Screen and, on supported iPhones, in the Dynamic Island. When online narration is off or unavailable, your iPhone can read the steps aloud.</p></div></div>
 
       <div class="faq-item"><button class="faq-q">What about allergies and food safety?<span class="faq-icon">+</span></button><div class="faq-a"><p>Allergies you declare are <strong>hard rules</strong>. Saffra either names a substitution or declines the recipe and offers an alternative. For serious allergies (peanut, tree nut, shellfish, sesame, and gluten for celiac users), it also flags cross-contamination risks in shared oils, fryers, and cutting boards. Adapted recipes carry a persistent allergen notice, and recipes include target internal temperatures where appropriate. Saffra is an AI, so always verify allergens and cooking temperatures yourself, and don't treat it as medical or dietary advice.</p></div></div>
 
-      <div class="faq-item"><button class="faq-q">What’s included for free?<span class="faq-icon">+</span></button><div class="faq-a"><p>Try a sample kitchen before signing in. A free Apple or Google sign-in gives you access to the recipe library, saved recipes, pantry, grocery list and meal planner. You get <strong>10 chef messages in total</strong>, one recipe adaptation, one voice cooking session and the same allergen flags as Pro. Each month you can scan five barcodes and take three fridge photos.</p>
-          <p>Pro lifts the starter limits on chat, voice cooking and recipe adaptations, and the monthly limits on barcode and fridge scans. It adds receipt scanning, weekly meal planning by Saffra and recipe imports from supported websites, cookbook photos or pasted text. Chat and the premium voice have daily limits.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Can I explore a kitchen before signing in?<span class="faq-icon">+</span></button><div class="faq-a"><p>Yes. Open “Try Saffra” to explore a sample kitchen and browse recipes. Sign in with Apple or Google to add your own ingredients, save recipes and plan meals.</p></div></div>
 
       <div class="faq-item"><button class="faq-q">How are Saffra's flagship recipes made?<span class="faq-icon">+</span></button><div class="faq-a"><p>The recipes are written in advance. In aglio e olio, for example, the instructions tell you to slice the garlic thinly and cook it until it turns pale gold. To try an illustrated recipe, choose “Try Saffra,” search for Guava Duff and tap “Let’s cook.” The sample kitchen includes 760 step illustrations across 200 recipes.</p></div></div>
 
       <div class="faq-item"><button class="faq-q">Is Saffra available now?<span class="faq-icon">+</span></button><div class="faq-a"><p>Yes. Saffra is out now on the App Store for iPhone and needs iOS 18.6 or later. No timing has been announced for other platforms.</p></div></div>
 
-      <div class="faq-item"><button class="faq-q">What about my data?<span class="faq-icon">+</span></button><div class="faq-a"><p>Try a sample kitchen without signing in. In your own kitchen, you can search by title or ingredient and manage lists with AI sharing off. If you allow sharing, our server sends OpenAI the content needed for the feature, such as chef messages, pantry details, selected photos or reviewed cookbook text. In 1.5, speech recognition and premium narration are separate choices that start off. Apple may process microphone audio. OpenAI also transcribes cooking questions and unclear commands. Premium narration sends text to ElevenLabs or OpenAI. Turn off AI sharing in Me → Settings → Privacy &amp; Data. Read the full <a href="privacy.html" style="color:#F5C088;text-decoration:underline">Privacy Policy</a>.</p></div></div>
+      <div class="faq-item"><button class="faq-q">What about my data?<span class="faq-icon">+</span></button><div class="faq-a"><p>Try a sample kitchen without signing in. In your own kitchen, you can search by title or ingredient and manage lists with AI sharing off. If you allow sharing, our server sends OpenAI the content needed for the feature, such as chef messages, pantry details, selected photos or reviewed cookbook text. In 1.5, speech recognition and online narration are separate choices that start off. Apple may process microphone audio. OpenAI also transcribes cooking questions and unclear commands. Online narration sends text to ElevenLabs or OpenAI. Turn off AI sharing in Me → Settings → Privacy &amp; Data. Read the full <a href="privacy.html" style="color:#F5C088;text-decoration:underline">Privacy Policy</a>.</p></div></div>
     </div>
   </div>
 </section>
@@ -1868,11 +1806,11 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
 <section class="cta-section" id="signup">
   <div class="container">
     <h2 class="section-title anim">What's for dinner <span class="gradient-text-warm">tonight?</span></h2>
-    <p class="section-desc anim" style="margin:16px auto 0;text-align:center">Try the sample kitchen without signing in. Create a free account to add your own ingredients and ask Saffra what to cook.</p>
+    <p class="section-desc anim" style="margin:16px auto 0;text-align:center">Try the sample kitchen without signing in. Sign in to add your own ingredients and ask Saffra what to cook.</p>
     <div class="signup-form anim" style="justify-content:center">
         <a href="https://apps.apple.com/app/id6792760857" class="btn-warm" target="_blank" rel="noopener">Download on the App Store</a>
       </div>
-    <p class="anim" style="margin-top:12px;font-size:0.75rem;color:rgba(154,142,128,0.85);position:relative;z-index:1">Requires iOS 18.6 or later. Free to download.</p>
+    <p class="anim" style="margin-top:12px;font-size:0.75rem;color:rgba(154,142,128,0.85);position:relative;z-index:1">Requires iOS 18.6 or later.</p>
   </div>
 </section>
 
@@ -1891,7 +1829,7 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
         </a>
         <p>An AI cooking assistant for iPhone. Find recipes for what you have and follow along hands-free.</p>
       </div>
-      <div class="footer-col"><h2>Product</h2><ul><li><a href="#concept">Inside the App</a></li><li><a href="#time-aware">Meal ideas</a></li><li><a href="#intelligence">The AI</a></li><li><a href="#cooking-mode">Cooking Mode</a></li><li><a href="#pantry">Pantry</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div class="footer-col"><h2>Product</h2><ul><li><a href="#concept">Inside the App</a></li><li><a href="#time-aware">Meal ideas</a></li><li><a href="#intelligence">The AI</a></li><li><a href="#cooking-mode">Cooking Mode</a></li><li><a href="#pantry">Pantry</a></li><li><a href="#dinner">Dinner</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div class="footer-col"><h2>Legal</h2><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="support.html">Support</a></li></ul></div>
       <div class="footer-col"><h2>Contact</h2><ul><li><a href="mailto:support@hypersage.ai">support@hypersage.ai</a></li><li><a href="https://x.com/ChefSaffra" rel="me">@ChefSaffra on X</a></li><li><a href="https://www.instagram.com/chefsaffra/" rel="me noreferrer" aria-label="Instagram for Saffra" style="display:inline-flex;align-items:center;min-height:44px">Instagram</a></li><li><a href="https://hypersage.ai/#social" style="display:inline-flex;align-items:center;min-height:44px">All social profiles</a></li></ul></div>
     </div>
@@ -1968,36 +1906,6 @@ a.watch-tour:is(:hover,:focus-visible) span {background:color-mix(in srgb, curre
     window.addEventListener('scroll', function() {
       scrollBtn.classList.toggle('show', window.scrollY > 400);
     }, { passive: true });
-  }
-
-  // Pricing toggle. Yearly is the default — best-value framing for the
-  // featured Pro card.
-  var monthlyPrices = ['$0', '$4.99'];
-  var yearlyPrices = ['$0', '$29.99'];
-  var monthlyPeriods = ['forever', '/month'];
-  var yearlyPeriods = ['forever', '/year'];
-  function setPricing(mode) {
-    var cards = document.querySelectorAll('.price-card');
-    var prices = mode === 'yearly' ? yearlyPrices : monthlyPrices;
-    var periods = mode === 'yearly' ? yearlyPeriods : monthlyPeriods;
-    cards.forEach(function(card, i) {
-      var amt = card.querySelector('.price-amount');
-      var per = card.querySelector('.price-period');
-      if (amt) amt.textContent = prices[i];
-      if (per) per.textContent = periods[i];
-    });
-    // The 7-day free trial exists on the ANNUAL plan only (terms 9.1/9.3),
-    // so the badge and feature line must not show while Monthly is selected.
-    var trialBadge = document.getElementById('proTrialBadge');
-    var trialLine = document.getElementById('proTrialLine');
-    if (trialBadge) trialBadge.style.display = mode === 'yearly' ? '' : 'none';
-    if (trialLine) trialLine.textContent = mode === 'yearly' ? '7-day trial for eligible new subscribers' : 'Cancel anytime';
-    ['Monthly', 'Yearly'].forEach(function (label) {
-      var button = document.getElementById('toggle' + label);
-      var active = mode === label.toLowerCase();
-      button.classList.toggle('active', active);
-      button.setAttribute('aria-pressed', String(active));
-    });
   }
 
 </script>
