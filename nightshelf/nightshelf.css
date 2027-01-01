@@ -493,3 +493,29 @@ html:has(.motion-viewer[open]){overflow:hidden}
  .hero .hero-grid h1 { font-size:clamp(2rem,5.8svh,2.5rem) }
 }
 @media(max-width:600px) and (max-height:530px){ .hero .hero-reader { min-width:215px } }
+
+/* The tour uses the release panels. Full images load only in the viewer. */
+#screens .tour-link {
+ display:inline-flex; align-items:center; justify-content:center; gap:22px;
+ padding:10px 4px; margin-top:10px; color:var(--gold); font-weight:600;
+ line-height:1.35; text-align:left; text-decoration:none;
+}
+.tour-link small { display:block; font-size:.84rem; color:#c2bfd2; font-weight:400; margin-top:4px }
+.tour-link:is(:hover,:focus-visible) strong { text-decoration:underline; text-underline-offset:4px }
+.tour-pages { display:flex; padding-inline:6px; flex-shrink:0; isolation:isolate }
+.tour-pages img[hidden] { display:none }
+.tour-pages img:not([hidden]) { width:36px; height:auto; border-radius:4px; border:1px solid #938261; box-shadow:0 5px 12px #05041499 }
+.tour-pages img:first-child { z-index:2; transform:rotate(-8deg) translateY(3px) }
+.tour-pages img:nth-child(3) { z-index:1; margin-inline:-10px }
+.tour-pages img:nth-child(5) { transform:rotate(8deg) translateY(3px) }
+@media(max-width:420px) { #screens .tour-link {gap:13px; font-size:.95rem} }
+/* Keep all eight touch targets inside the dialog on small phones. */
+dialog.preview-box .preview-strip:not([hidden]) {
+ display:grid; grid-template-columns:repeat(8,minmax(44px,64px));
+ gap:clamp(3px,calc(5vw - 16.5px),12px);
+}
+dialog.preview-box .preview-strip button { width:100% }
+@media(max-width:384px) {
+ dialog.preview-box .preview-strip:not([hidden]) { grid-template-columns:repeat(4,54px); gap:4px }
+ dialog.preview-box .preview-strip button { height:48px }
+}
