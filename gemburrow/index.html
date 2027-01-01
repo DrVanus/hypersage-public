@@ -32,8 +32,8 @@
   <link rel="preload" href="fonts/baloo-2-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="/assets/preview.css?v=20261230map">
-  <script defer src="/assets/preview.js?v=20261230map"></script>
+  <link rel="stylesheet" href="/assets/preview.css?v=eda1901d51ab">
+  <script defer src="/assets/preview.js?v=09764e7c5775"></script>
   <style>
 
 @font-face{font-family:Baloo;src:url('fonts/baloo-2-latin.woff2') format('woff2');font-weight:500 800;font-style:normal;font-display:swap}
@@ -92,6 +92,13 @@ nav.site .links a:hover{color:var(--lantern)}
 .hero-scene{position:relative;max-width:420px;width:100%;margin:auto;padding:10px 25px}
 .phone{display:block;position:relative;width:280px;max-width:100%;margin:0 auto;border-radius:34px;padding:8px;background:linear-gradient(140deg,#7b5734,#302014 30%,#17100b 65%,#5a422a);border:1px solid #cba16180;box-shadow:0 32px 60px #0009,0 0 70px #daa75020}
 .phone img{display:block;width:100%;border-radius:26px}
+.jar-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 4px;max-width:280px;margin:0 auto 8px}
+.jar-steps .phone{grid-area:1/1/2/-1}
+.jar-steps input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+.jar-steps label{display:grid;place-items:center;min-height:44px;padding:6px;border:1px solid var(--border-strong);border-radius:20px;background:var(--bg-2);color:var(--muted-fg);font-size:.88rem;font-weight:700;text-align:center;cursor:pointer}
+.jar-steps input:checked+label{background:var(--lantern);color:#30200d}
+.jar-steps input:focus-visible+label{outline:3px solid var(--lantern);outline-offset:3px}
+#jar-before:checked~.chain-view,#jar-chain:checked~.pair-view{display:none}
 .scene-gem{position:absolute;width:60px;height:60px;z-index:2;pointer-events:none}
 .scene-gem.ruby{top:54px;right:8px;transform:rotate(15deg)}
 .scene-gem.emerald{bottom:100px;left:3px;transform:rotate(-16deg)}
@@ -270,9 +277,18 @@ main{container:burrow / inline-size}
       </div>
       <div>
         <div class="hero-scene">
-          <a class="phone" data-preview="Free Dig · iPhone 1.3" aria-label="Enlarge the blue Heartstone in Free Dig on iPhone" href="shots/heartstone-13.webp"><img src="shots/heartstone-13.webp" srcset="shots/heartstone-13-sm.webp 430w, shots/heartstone-13.webp 860w" sizes="(max-width: 560px) 230px, 280px" width="860" height="1864" loading="eager" alt="A blue Heartstone sits below two linked pairs of amber gems in Free Dig.">
-            <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
-          </a>
+          <div class="jar-steps" role="group" aria-label="Compare one swing in Free Dig with iPhone rules">
+            <input type="radio" id="jar-before" name="jar-step"><label for="jar-before">Before the swing</label>
+            <input type="radio" id="jar-chain" name="jar-step" checked><label for="jar-chain">Chain ×8</label>
+            <a class="phone pair-view" data-preview="Linked sapphires" data-preview-note="Free Dig · iPhone rules replay" aria-label="Enlarge the linked sapphires" href="shots/sapphire-pair.webp">
+              <img src="shots/sapphire-pair-sm.webp" srcset="shots/sapphire-pair-sm.webp 432w, shots/sapphire-pair.webp 1080w" sizes="(max-width: 560px) 212px, 262px" width="432" height="768" fetchpriority="low" alt="Two sapphire pairs marked ×2 sit above a blue Heartstone. All seven bag slots are empty.">
+              <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+            </a>
+            <a class="phone chain-view" data-preview="An eight-pair chain" data-preview-note="Free Dig · iPhone rules replay" aria-label="Enlarge the eight-pair chain" href="shots/heartstone-chain.webp">
+              <img src="shots/heartstone-chain-sm.webp" srcset="shots/heartstone-chain-sm.webp 432w, shots/heartstone-chain.webp 1080w" sizes="(max-width: 560px) 212px, 262px" width="432" height="768" fetchpriority="high" alt="The eighth pair adds 160 points beside the blue Heartstone. Two sapphires sit in the seven-slot bag.">
+              <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+            </a>
+          </div>
           <img class="scene-gem ruby" src="demo/ruby.png" alt="" width="120" height="120" aria-hidden="true">
           <img class="scene-gem emerald" src="demo/emerald.png" alt="" width="120" height="120" aria-hidden="true">
           <span class="glint one" aria-hidden="true">✦</span><span class="glint two" aria-hidden="true">✧</span>

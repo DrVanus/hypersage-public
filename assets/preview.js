@@ -69,7 +69,8 @@
   function draw() {
     const large = scale > 1;
     stage.classList.toggle('is-large', large);
-    if (locator.hidden === large) {
+    const headerChanged = locator.hidden === large;
+    if (headerChanged) {
       locator.hidden = !large;
       const note = find('.preview-note');
       if (large) note.textContent = 'Drag to pan · Fit to reset';
@@ -87,6 +88,9 @@
     fit.disabled = !large;
     fit.setAttribute('aria-label', 'Fit screen, ' + Math.round(scale * 100) + '% of fitted size');
     if (!image) return;
+    // The zoom hint can be shorter than the caption. Fit the new stage now,
+    // before ResizeObserver delivers its next notification.
+    if (headerChanged) measureStage();
     const w = image.naturalWidth * base * scale, h = image.naturalHeight * base * scale;
     x = w <= width ? (width - w) / 2 : clamp(x, width - w, 0);
     y = h <= height ? (height - h) / 2 : clamp(y, height - h, 0);
@@ -95,14 +99,17 @@
     image.style.height = h + 'px';
     image.style.transform = 'translate(' + x + 'px,' + y + 'px)';
   }
-  function layout() {
-    if (!dialog.open || !image) return;
+  function measureStage() {
     const w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
     const factor = Math.min(w / image.naturalWidth, h / image.naturalHeight);
     x = w / 2 + (x - width / 2) * factor / base;
     y = h / 2 + (y - height / 2) * factor / base;
     width = w; height = h; base = factor;
+  }
+  function layout() {
+    if (!dialog.open || !image) return;
+    measureStage();
     draw();
   }
   function zoom(value, px = width / 2, py = height / 2, toX = px, toY = py) {
@@ -220,7 +227,7 @@
     if (selector) {
       links = [...group.querySelectorAll(selector)].map(img => ({
         url:img.dataset.full ? new URL(img.dataset.full,document.baseURI).href : img.src, thumb:img.dataset.thumb || img.currentSrc || img.src, picker:!!img.dataset.thumb, alt:img.alt,
-        title:img.dataset.title || img.dataset.caption || link.dataset.preview, note:link.dataset.previewNote
+        title:img.dataset.title || img.dataset.caption || link.dataset.preview, note:img.dataset.previewNote || link.dataset.previewNote
       }));
     } else {
       links = [...group.querySelectorAll('a[data-preview]')].filter(a =>

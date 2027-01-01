@@ -588,6 +588,14 @@
     }
     .screen-fig::before { left: -12px; transform: rotate(-42deg); }
     .screen-fig::after  { right: -12px; transform: rotate(42deg); }
+    .picnic-example { margin-top: clamp(56px, 7vw, 84px); }
+    .picnic-example h3 { font-size: clamp(1.8rem, 3vw, 2.3rem); line-height: 1.15; margin-bottom: 14px; }
+    .picnic-example .lede { margin: 0 auto; max-width: 44ch; color: var(--fg); text-wrap: pretty; }
+    @media (min-width: 901px) {
+      .picnic-example { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 20px; text-align: left; }
+      .picnic-example .screens-row { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .picnic-example .lede { margin: 0; max-width: 36ch; }
+    }
     /* The live take, taped in at the top of the screens spread. */
     .tend-stage { display: flex; justify-content: center; margin-top: clamp(32px, 4vw, 48px); }
     .tend-stage .screen-fig { max-width: 300px; width: 100%; --tilt: -0.5deg; }
@@ -829,8 +837,8 @@
   </script>
   <link rel="stylesheet" href="/assets/walkthrough.css?v=20261212b">
   <script src="/assets/walkthrough.js?v=20261212b" defer></script>
-  <link rel="stylesheet" href="/assets/preview.css?v=20261230map">
-  <script defer src="/assets/preview.js?v=20261230map"></script>
+  <link rel="stylesheet" href="/assets/preview.css?v=eda1901d51ab">
+  <script defer src="/assets/preview.js?v=09764e7c5775"></script>
 <style>
 .screens-row .screen-fig { --tilt:0deg !important; }
 .screens-row a img { border-radius:11% / 5%; }
@@ -1065,6 +1073,26 @@
           <div role="status"></div>
           <figcaption id="tend-caption"><span data-position aria-hidden="true"></span><span data-legend aria-live="polite">Check four corrections. Approve them or tap Skip.</span></figcaption>
         </figure>
+      </div>
+      <div class="picnic-example">
+        <div>
+          <h3>What’s left to pack?</h3>
+          <p class="lede">Type “blanket, sandwiches, peaches, lemonade” on one line. Tidy suggests a checklist on your iPhone. Approve it, then check things off as you pack.</p>
+        </div>
+        <div class="screens-row" tabindex="0" role="region" aria-label="Beach picnic checklist. Scroll horizontally on small screens.">
+          <figure class="screen-fig">
+            <a data-preview="Review the picnic checklist" href="shots/picnic-review.webp" aria-label="Enlarge the suggested picnic checklist">
+              <img src="shots/picnic-review-sm.webp" width="456" height="991" loading="lazy" decoding="async" alt="The Beach picnic note above Tidy’s on-device preview of four checkboxes, with Approve and Skip below.">
+            </a>
+            <figcaption>Preview the list before you approve it</figcaption>
+          </figure>
+          <figure class="screen-fig">
+            <a data-preview="Two of four items packed" href="shots/picnic-packed.webp" aria-label="Enlarge the picnic checklist with two items packed">
+              <img src="shots/picnic-packed-sm.webp" width="456" height="991" loading="lazy" decoding="async" alt="Blanket and sandwiches are checked off. Peaches and lemonade remain. View original and Undo tidy are still available.">
+            </a>
+            <figcaption>Just peaches and lemonade to go</figcaption>
+          </figure>
+        </div>
       </div>
       <div class="screens-row" tabindex="0" role="region" aria-label="Loam app screens. Scroll horizontally on small screens.">
         <figure class="screen-fig">

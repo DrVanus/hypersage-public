@@ -139,8 +139,8 @@
   }
   </script>
 
-  <link rel="stylesheet" href="/assets/preview.css?v=20261230map">
-  <script defer src="/assets/preview.js?v=20261230map"></script>
+  <link rel="stylesheet" href="/assets/preview.css?v=eda1901d51ab">
+  <script defer src="/assets/preview.js?v=09764e7c5775"></script>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -440,6 +440,9 @@
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
     @media (max-width: 900px) { .split { grid-template-columns: 1fr; gap: 32px; } }
     .split img { width: 100%; height: auto; display: block; border-radius: var(--radius-lg); border: 1px solid var(--border-strong); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+    .igloo-party { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,.462fr); gap: 12px; align-items: center; min-width: 0; }
+    .igloo-party .bonkberg img { border-radius: var(--radius); }
+    .igloo-party a.bonkberg[data-preview]::after { left: 50%; bottom: 74%; transform: translate(-50%,50%); width: 28px; height: 28px; }
     .split-points { list-style: none; margin-top: 20px; }
     .split-points li { position: relative; padding: 9px 0 9px 26px; color: var(--muted-fg); font-size: 0.98rem; }
     .split-points li::before { content: ''; position: absolute; left: 0; top: calc(9px + 0.62em); transform: translateY(-50%); width: 7px; height: 7px; border-radius: 50%; background: var(--beak); }
@@ -671,15 +674,15 @@
       </div>
 
       <figure class="island-show" data-preview-gallery aria-label="Waddleton browser gameplay">
-        <a href="shots/waddleton-boat-20261215.webp" class="island-frame" data-preview="Boat to the Iceberg" data-preview-note="Browser gameplay" data-preview-frames=".island-selector img" aria-label="Enlarge Boat to the Iceberg">
+        <a href="shots/waddleton-boat-20261215.webp" class="island-frame" data-preview="Boat to the Iceberg" data-preview-note="Browser gameplay · Includes staged players" data-preview-frames=".island-selector img" aria-label="Enlarge Boat to the Iceberg">
           <img src="shots/waddleton-boat-20261215.webp" width="1200" height="800" fetchpriority="high" alt="Two penguins in matching pom-pom hats and scarves wave from a little boat under the northern lights.">
         </a>
         <div class="island-selector" role="group" aria-label="Choose a screenshot">
           <a href="shots/waddleton-boat-20261215.webp" aria-label="Show Boat to the Iceberg" aria-current="true"><img src="/assets/showcase/thumbs/waddleton-7b6d6cbb8f.webp" alt="Two penguins in matching pom-pom hats and scarves wave from a little boat under the northern lights." data-title="Boat to the Iceberg" data-full="shots/waddleton-boat-20261215.webp" width="320" height="213" decoding="async" fetchpriority="low"></a>
+          <a href="shots/gondola-chat.webp" aria-label="Show Chat above the island"><img src="/assets/showcase/thumbs/waddleton-47f679c90d.webp" alt="Maple spots their igloo from the gondola and Pip replies “Amazing!” on the ride to Mountain Peak." data-title="Chat above the island" data-full="shots/gondola-chat.webp" width="320" height="200" decoding="async" fetchpriority="low"></a>
           <a href="shots/waddleton-igloo-20261215.webp" aria-label="Show Cocoa with a friend"><img src="/assets/showcase/thumbs/waddleton-e23034c359.webp" alt="Two penguins share a couch by the fire with hot cocoa and cookies on an ice table." data-title="Cocoa with a friend" data-full="shots/waddleton-igloo-20261215.webp" width="320" height="200" decoding="async" fetchpriority="low"></a>
           <a href="shots/ipad-aurora-20261213.webp" aria-label="Show Aurora City"><img src="/assets/showcase/thumbs/waddleton-77ed824140.webp" alt="Three penguins gather next to the fountain in Aurora City under the northern lights." data-title="Aurora City" data-full="shots/ipad-aurora-20261213.webp" width="320" height="240" decoding="async" fetchpriority="low"></a>
           <a href="shots/chess-20261228.webp" aria-label="Show Glacier Chess"><img src="/assets/showcase/thumbs/waddleton-7094820046.webp" alt="A bishop’s possible moves glow on a red and green dragon chessboard." data-title="Glacier Chess" data-full="shots/chess-20261228.webp" width="320" height="240" decoding="async" fetchpriority="low"></a>
-          <a href="shots/waddleton-gondola-20261215.webp" aria-label="Show Gondola to the summit"><img src="/assets/showcase/thumbs/waddleton-ea13235dbd.webp" alt="Two penguins ride a red gondola over the snowy village and a moonlit bay." data-title="Gondola to the summit" data-full="shots/waddleton-gondola-20261215.webp" width="320" height="213" decoding="async" fetchpriority="low"></a>
         </div>
         <figcaption aria-live="polite" aria-atomic="true"><strong>Boat to the Iceberg</strong><span>1 / 5</span></figcaption>
       </figure>
@@ -980,9 +983,14 @@
   <section class="section-block" id="together">
     <div class="container">
       <div class="split" style="margin-bottom: 46px;">
-        <a href="shots/waddleton-igloo-20261215.webp" data-preview="Cocoa with a friend" aria-label="Enlarge a visit to a friend’s igloo">
-          <img src="shots/waddleton-igloo-20261215.webp" width="1152" height="720" alt="Two penguins share a couch beside the fireplace, with mugs of cocoa and cookies on an ice table." loading="lazy">
-        </a>
+        <div class="igloo-party" data-preview-gallery>
+          <a href="shots/waddleton-igloo-20261215.webp" data-preview="Cocoa with a friend" data-preview-note="Browser gameplay" aria-label="Enlarge a visit to a friend’s igloo">
+            <img src="shots/waddleton-igloo-20261215.webp" width="1152" height="720" alt="Two penguins share a couch beside the fireplace, with mugs of cocoa and cookies on an ice table." loading="lazy">
+          </a>
+          <a href="shots/bonkberg-aim.webp" class="bonkberg" data-preview="Bonkberg · Aim your slide" data-preview-note="Browser gameplay · Staged players" aria-label="Enlarge a round of Bonkberg">
+            <img src="shots/bonkberg-aim-sm.webp" width="430" height="931" alt="Four penguins face off on an iceberg. An arrow aims the blue penguin at Bonko with 99% power." loading="lazy" decoding="async">
+          </a>
+        </div>
         <div>
           <div class="section-eyebrow">Together</div>
           <h2>Save me a seat <em>by the fire.</em></h2>
