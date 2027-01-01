@@ -15,7 +15,7 @@
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.55 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, figure, ol { margin: 0; }
 h1, h2, h3, .brand { font: 700 1.3rem/1.15 var(--display); letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere; }
-h1 { font-size: clamp(3rem, 6.05vw, 5.2rem); line-height: 1.015; letter-spacing: -.059em; }
+h1 { font-size: clamp(2.55rem, 4.9vw, 4.25rem); line-height: 1.015; letter-spacing: -.059em; }
 h2 { font-size: clamp(2.25rem, 4vw, 3.6rem); line-height: 1.07; letter-spacing: -.052em; }
 em { font-style: normal; color: var(--gold); }
 strong { font-weight: 620; color: var(--ink); }
@@ -171,7 +171,7 @@ body:has(dialog[open]) { overflow:hidden; }
   .choices button { padding-inline:14px; }
   .duo { gap:5%; }
   .opening { grid-template-columns:1fr 1fr; gap:4%; min-height:auto; padding-block:64px; }
-  h1 { font-size:5.9vw; }
+  h1 { font-size:4.8vw; }
   .actions { gap:16px; }
   .badge img { width:146px; }
   .eyebrow, .demo-link { font-size:.91rem; }

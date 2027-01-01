@@ -302,7 +302,7 @@ dialog.preview-box[open] { display: grid; grid-template-rows: auto minmax(0,1fr)
       .hero .action { padding-inline: .8rem; }
     }
   </style>
-  <script src="/assets/films.js?v=2c743ea75113" defer></script>
+  <script src="/assets/films.js?v=82b25c529a94" defer></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">Skip to content</a>
@@ -332,12 +332,12 @@ dialog.preview-box[open] { display: grid; grid-template-rows: auto minmax(0,1fr)
         <p class="tiny">iPhone preview with fictional entries</p>
       </div>
       <figure class="tour" aria-label="Alder preview with fictional entries">
-        <a href="shots/29/today.webp" class="phone" data-view aria-label="Enlarge Today">
-          <img src="shots/29/today.webp" width="780" height="1688" fetchpriority="high" alt="Alder shows a 23-day stretch, a saved check-in and a shortcut to the craving log.">
+        <a href="shots/29/wave.webp" class="phone" data-view aria-label="Enlarge Urge surfing">
+          <img src="shots/29/wave.webp" width="780" height="1688" fetchpriority="high" alt="A breathing circle with 15 minutes and 37 seconds left on the optional timer.">
         </a>
         <figcaption class="controls" hidden>
           <button class="round" aria-label="Previous screen" data-slide="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
-          <span id="caption" aria-live="polite" aria-atomic="true"><span class="count">01 / 09</span>Today</span>
+          <span id="caption" aria-live="polite" aria-atomic="true"><span class="count">01 / 08</span>Urge surfing</span>
           <button class="round" aria-label="Next screen" data-slide="1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
         </figcaption>
       </figure>
@@ -457,7 +457,6 @@ dialog.preview-box[open] { display: grid; grid-template-rows: auto minmax(0,1fr)
 (() => {
   const $ = s => document.querySelector(s);
   const screens = [
-    ["today", "Today", "Alder shows a 23-day stretch, a saved check-in and a shortcut to the craving log."],
     ["wave", "Urge surfing", "A breathing circle with 15 minutes and 37 seconds left on the optional timer."],
     ["plan", "Support", "A saved plan to walk after dinner and buttons to call or text Sam."],
     ["input", "Craving log", "Alex rates an urge three out of five and notes that it started while washing up after dinner."],

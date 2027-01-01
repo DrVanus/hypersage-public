@@ -12,6 +12,13 @@
       [6, 'The cover', 'Look for the lantern reflected in the river.'],
       [10.3, 'The reader', 'Follow Clara as the sleep timer counts down.']
     ]],
+    'coffee-date.mp4': ['wingmate', '#ffca73', [
+      [0, 'The message', 'Emma’s up for coffee. How do you pick a day?'],
+      [2.7, 'Marcus’s advice', 'Offer this weekend or next week.'],
+      [6.6, 'Try a reply', 'Practice asking what day works for her.'],
+      [9.6, 'Be specific', '“I’m in. Saturday at 11?”'],
+      [12, 'Keep it playful', 'She picks the café. You pick the pastries.']
+    ]],
     'tones.mp4': ['wingmate', '#e1b8ff', [
       [0, 'The question', '“So… was that a date?”'],
       [1.4, 'Reply ideas', 'Compare three replies in the keyboard.'],
@@ -52,9 +59,9 @@
       [23.8, 'Ember Titan', 'Take on the Ember Titan.']
     ]],
     'heartstone.mp4': ['gemburrow', '#8ce3ff', [
-      [0, 'One swing', 'One tap frees two sapphires.'],
-      [1.9, 'Chain reaction', 'Matching pairs pop in three waves.'],
-      [5.65, 'Heartstone', '40 more gems pop. Watch the blue heart drop.']
+      [0, 'The first pair', 'Two sapphires land in the bag.'],
+      [2.03, 'Chain ×8', 'Eight pairs pop for 720 points.'],
+      [5.2, 'Heartstone', 'Watch the blue heart drop as 40 gems pop.']
     ]],
     'ride-together.mp4': ['waddleton', '#93e8ff', [
       [0, 'Mountain Peak', 'Maple and Pip ride the gondola together.'],
