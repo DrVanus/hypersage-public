@@ -5,6 +5,7 @@
   const status = preview.querySelector('[role=status]');
   const audio = new Audio();
   audio.preload = 'none';
+  document.addEventListener('studio-film-open', () => audio.pause());
   let current;
 
   function render(button, state) {

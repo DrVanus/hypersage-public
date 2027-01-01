@@ -1,70 +1,347 @@
-// Product demos are ordinary MP4 links. Enhance on demand so a visit to the
-// product page downloads neither video nor poster, even on slower connections.
+// The MP4 remains a regular link. Load media only after the visitor chooses it.
+// Cue times refer to the specific edit, so older links can't pick up new timing.
 (() => {
-  const links = [...document.querySelectorAll('a[data-product-film]')];
+  'use strict';
+  const links = document.querySelectorAll('a[data-product-film], a[data-studio-film], a[data-hunt-video]');
   if (!links.length || !window.HTMLDialogElement?.prototype.showModal) return;
+  const icons = new URL('../icons/', document.currentScript.src);
+  const guides = {
+    'river-bank.mp4': ['nightshelf', '#ffcf87', [
+      [0, 'Home', 'Watch the covers move on the shelf.'],
+      [3.92, 'Continue', 'Pick up The Wind in the Willows.'],
+      [7.06, 'The cover', 'Look for the lantern reflected in the river.'],
+      [10.45, 'The reader', 'Read along with Clara and a 15-minute timer.']
+    ]],
+    'tones.mp4': ['wingmate', '#e1b8ff', [
+      [0, 'The question', '“So… was that a date?”'],
+      [1.4, 'Reply ideas', 'Compare three replies in the keyboard.'],
+      [4.2, 'Draft', 'Choose “Yes. Want a second one?”'],
+      [6.7, 'Personal touch', 'Add “Friday?” before you send it.']
+    ]],
+    'pasta-1230.mp4': ['saffra', '#ffc483', [
+      [0, 'Dinner', 'Pick aglio e olio for tonight.'],
+      [7.95, 'Cooking mode', 'Start with a pot of salted water.'],
+      [12.5, 'Garlic oil', 'While the pasta cooks, warm the garlic.'],
+      [16.85, 'Pasta', 'Toss the spaghetti in the pan.'],
+      [20.7, 'Finish', 'Stir in the chopped parsley.']
+    ]],
+    'wonderland-1230.mp4': ['storyvault', '#e2bafe', [
+      [0, 'Library', 'Open Pride and Prejudice.'],
+      [6.6, 'The reader', 'Turn the page to Chapter 2.'],
+      [10.3, 'Theme', 'Switch from sepia to dark mode.'],
+      [17.55, 'Adventure', 'Return to a saved Dracula adventure.'],
+      [21.1, 'The inn', 'Read how the landlord reacts to the Count’s name.'],
+      [24.4, 'Your choice', 'Go upstairs, write to Mina or follow the sound?']
+    ]],
+    'headache.mp4': ['rowan', '#c6b2ff', [
+      [0, 'Quick log', 'Choose Headache in the symptom log.'],
+      [3.2, 'Severity', 'Record how it feels on a scale of 1 to 10.'],
+      [6.7, 'Highlight', 'Flag this entry for the next visit.'],
+      [12.85, 'Visit brief', 'The headache now appears under Highlights.']
+    ]],
+    'heat-map.mp4': ['cryptosage', '#81dfc2', [
+      [0, 'Sentiment', 'The sentiment gauge reads 44, in Fear.'],
+      [3.65, '24-hour map', 'Spot the green bar among the declines.']
+    ]],
+    'hunt.mp4': ['hexhunter', '#ffc37d', [
+      [0, 'Survival', 'Keep moving as the horde closes in.'],
+      [5.8, 'Crowd control', 'Cut a path through the swarm.'],
+      [11.8, 'Evolution', 'Watch Lyra evolve her weapon.'],
+      [17.4, 'Loadout', 'Six weapons fire together.'],
+      [19.9, 'Frost Lich', 'Dodge the Frost Lich’s attack.'],
+      [23.8, 'Ember Titan', 'Take on the Ember Titan.']
+    ]],
+    'heartstone.mp4': ['gemburrow', '#8ce3ff', [
+      [0, 'One swing', 'One tap frees two sapphires.'],
+      [1.9, 'Chain reaction', 'Matching pairs pop in three waves.'],
+      [5.65, 'Heartstone', '40 more gems pop. Watch the blue heart drop.']
+    ]],
+    'ride-together.mp4': ['waddleton', '#93e8ff', [
+      [0, 'Mountain Peak', 'Maple and Pip ride the gondola together.'],
+      [7.45, 'The shore', 'Pip invites Maple onto the boat.'],
+      [9.9, 'The iceberg', 'Wave under the northern lights.'],
+      [14, 'Boat chat', 'Send a “Noot noot!” back.']
+    ]],
+    'twin-throats.mp4': ['hoardling', '#ffc780', [
+      [0, 'Wave 19', 'Wick breathes fire on the left flank.'],
+      [4.2, 'Two entrances', 'The towers hold off raiders as Wick flies across.'],
+      [8.6, 'Dragon fire', 'A second blast hits the other side.'],
+      [13.6, 'The hoard', 'Can Wick keep all 60 coins?']
+    ]],
+    'pine-orbit.mp4': ['fleet', '#75dec4', [
+      [0, '28 days', '852,348 first-time downloads in 28 days.'],
+      [2.87, 'Proceeds', 'Orbit Notes accounted for $992K of $1.48M in estimated proceeds.'],
+      [5.7, 'November 5', 'What drove the spike on November 5?'],
+      [8.12, 'Trail Journal', 'Trail Journal jumped from 7,163 to 40,703 downloads.'],
+      [11.17, 'Daily report', 'Together the apps hit 60,290 downloads that day.'],
+      [13.52, 'Devices', '33,283 Trail Journal downloads came from iPhones.'],
+      [16.5, 'Overview', 'Downloads rose 32% over the previous 28 days.']
+    ]],
+    'picnic.mp4': ['loam', '#96e7b5', [
+      [0, 'Picnic note', 'Jot down what to pack, separated by commas.'],
+      [3.35, 'Review', 'Loam spots a list. Open the suggestion.'],
+      [7.7, 'Preview', 'Preview the same four items on separate lines.'],
+      [10.5, 'Approve', 'Approve the change to get a checklist.'],
+      [12.1, 'Pack', 'Tick off the blanket and sandwiches as you pack.']
+    ]],
+    'breathe-1230.mp4': ['quietoak', '#88e1ca', [
+      [0, 'Breathe in', 'Follow the circle as it expands.'],
+      [7.1, 'Breathe out', 'Let the exhale last a little longer.']
+    ]],
+    'recall.mp4': ['studyden', '#ffd488', [
+      [0, 'First try', 'Is remembering a name storage or retrieval?'],
+      [4.7, 'Feedback', 'Retrieval brings a stored memory to mind.'],
+      [8.4, 'Try again', 'How about recalling a formula?'],
+      [11.4, 'Answer', 'That’s retrieval, too.']
+    ]],
+    'stock-check.mp4': ['holohound', '#9ec5ff', [
+      [0, 'Market', 'Open Hound from the card market.'],
+      [3.2, 'Store stock', 'Start a stock check across two stores.'],
+      [6.9, 'Matches', 'Watch the first matches come in.'],
+      [11.3, 'Results', 'Hound compared 318 listings in this search.']
+    ]],
+    'support-plan.mp4': ['alder', '#f8c477', [
+      [0, 'Support plan', 'Keep your plan and contacts together.'],
+      [2.7, 'Urge surfing', 'Open a guided 20-minute exercise.'],
+      [5.6, 'Check in', 'The optional scale lets you track the urge.']
+    ]],
+    'silent-bell.mp4': ['mythkin', '#ffbd89', [
+      [0, 'The mystery', 'The rope moved. Why didn’t the bell ring?'],
+      [3.8, 'Testimony', 'Compare the three witness accounts.'],
+      [7.2, 'Timeline', 'Put the clues in order, then check the timeline.'],
+      [12, 'Deduction', 'Which clue explains the silence?']
+    ]]
+  };
 
+  // A shadow root keeps product-specific styles out of the controls.
   const host = document.createElement('div');
-  const root = host.attachShadow({ mode: 'open' });
-  root.innerHTML = '<style>'+
-    ':host{display:contents}*{box-sizing:border-box}'+
-    'dialog{margin:auto;padding:0;color:#f7f6f4;background:#101119;border:1px solid #ffffff2a;border-radius:17px;'+
-      'font:500 14px/1.35 system-ui,sans-serif;overscroll-behavior:contain;width:min(96vw,var(--limit,425px));max-width:96vw;max-height:96vh;max-height:96dvh}'+
-    'dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#03040ae8}'+
-    'header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 13px;flex:none}'+
-    'h2{margin:0;font:600 1.08em/1.24 system-ui,sans-serif}footer{font-size:.92em;color:#cacbda}'+
-    'button,a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;flex:none;'+
-      'border-radius:9px;background:none;color:inherit;font:inherit;cursor:pointer;text-underline-offset:4px}'+
-    'button{border:1px solid #fff3;background:#ffffff0b}a{color:white}button:hover{background:#ffffff21}'+
-    'video{display:block;min-height:0;flex:0 1 auto;width:100%;max-height:calc(96vh - 122px);max-height:calc(96dvh - 122px);object-fit:contain;background:#05060b}'+
-    '@media(max-height:500px){header,footer{padding-block:2px}video{max-height:calc(96dvh - 98px)}}'+
-    '</style><dialog aria-labelledby="movie-title" aria-describedby="movie-note">'+
-    '<header><h2 id="movie-title"></h2><button autofocus type="button" aria-label="Close video">'+
-    '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></header>'+
-    '<video playsinline muted controls preload="none"></video>'+
-    '<footer><span role="status" id="movie-note"></span><a>Open MP4 ↗</a></footer></dialog>';
+  const root = host.attachShadow({mode: 'open'});
+  root.innerHTML = `
+    <style>
+      :host{display:contents;color-scheme:dark}*{box-sizing:border-box}
+      dialog{--accent:#fcd8aa;--panel:#14151e;--space:96dvh;--rail:min(42vw,352px);
+        font:500 15px/1.36 system-ui,sans-serif;letter-spacing:normal;text-align:left;
+        padding:0;margin:auto;max-width:96vw;max-height:96vh;max-height:var(--space);
+        width:min(96vw,460px);color:#f8f8fb;border:1px solid #ffffff24;border-radius:20px;
+        background:var(--panel);box-shadow:0 30px 95px #0009;overscroll-behavior:contain}
+      dialog::backdrop{background:#03050bea;backdrop-filter:blur(9px)}
+      dialog[open]{display:flex;flex-direction:column}
+      header,footer,.guide,.transport{display:flex;align-items:center;gap:10px;padding:5px 14px;flex:none}
+      header{background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 9%,var(--panel)),var(--panel))}
+      header img{border-radius:9px;width:33px;height:33px}
+      h2{font:650 15px/1.28 system-ui,sans-serif;margin:0;flex:1;text-wrap:balance}
+      button,a{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;
+        flex:none;color:inherit;min-height:44px;min-width:44px;background:none;border-radius:12px;
+        font:inherit;text-decoration:none;padding:0}
+      button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+      button:hover,a:hover{background:#ffffff10}button:disabled{opacity:.25;cursor:default;background:none}
+      button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+      [hidden]{display:none}
+      .transport{padding:0 8px;gap:4px;color:var(--accent);background:#11121a}
+      .transport span{font-size:12px;font-variant-numeric:tabular-nums;color:#f3f3f8;white-space:nowrap}
+      .transport input{margin:0 6px;flex:1;width:100%;min-width:44px;height:44px;cursor:pointer;accent-color:var(--accent)}
+      .transport input:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:9px}
+      .transport [aria-label="Play"] .pause,.transport [aria-label="Pause"] .play,
+      .transport [aria-label="Mute"] .off,.transport [aria-label="Unmute"] .on{display:none}
+      .media video{cursor:pointer}
+      .guide{padding:0 6px;gap:3px;background:#1b1d28;min-height:64px;text-align:center;color:var(--accent)}
+      .guide p{flex:1;margin:0;padding:5px 0;font-size:15px;font-weight:600;text-wrap:balance}
+      .media{display:grid;place-items:center;min-height:0;overflow:hidden;background:#06070a}
+      video{display:block;width:100%;max-height:calc(96vh - 212px);max-height:calc(var(--space) - 212px);
+        aspect-ratio:var(--ratio);object-fit:contain;min-height:0}
+      video:fullscreen{max-height:100%;width:100%;height:100%}
+      footer{padding-block:0;justify-content:space-between;font-size:12px;color:#c5c7d6}
+      a{color:var(--accent);font-size:13px;padding:0 4px;gap:5px}
+      nav{display:none}dialog.wide{width:min(96vw,1280px,calc((var(--space) - 212px) * var(--ratio) + 2px))}
+      .wide .guide p{font-size:clamp(15px,2vw,19px)}
+      @media(min-width:720px) and (min-height:490px){
+        dialog.portrait[open]{display:grid;grid-template-columns:minmax(0,1fr) var(--rail);
+          grid-template-rows:auto minmax(0,1fr) auto auto;width:min(96vw,calc(min(900px,var(--space) - 2px) * var(--ratio) + var(--rail)))}
+        .portrait .media{grid-area:1/1/5/2}
+        .portrait video{max-height:min(900px,var(--space) - 2px)}
+        .portrait header{padding:13px 18px}.portrait footer{padding:3px 14px}
+        .portrait header{border-bottom:1px solid #ffffff12}
+        .portrait footer{border-top:1px solid #ffffff12}
+        .portrait .guide{display:none}
+        .portrait nav{display:flex;flex-direction:column;padding:14px;gap:5px;overflow:auto;min-height:0;max-height:calc(var(--space) - 194px)}
+        nav button:first-child{margin-top:auto}nav button:last-child{margin-bottom:auto}
+        nav button{width:100%;padding:13px 12px;gap:14px;text-align:left;justify-content:flex-start;
+          line-height:1.4;color:#bdc0cf;border:1px solid transparent}
+        nav small{display:block;font-size:12px;letter-spacing:.02em;font-weight:650;margin-bottom:3px;color:var(--accent)}
+        nav time{font-size:12px;font-variant-numeric:tabular-nums;color:#aaaebe}
+        nav [aria-current]{background:color-mix(in srgb,var(--accent) 10%,var(--panel));
+          border-color:color-mix(in srgb,var(--accent) 32%,var(--panel));color:white}
+        nav [aria-current] time{color:var(--accent)}
+      }
+      @media(max-width:420px){
+        dialog{--space:98dvh;max-width:98vw;border-radius:14px}
+        header,footer{padding:2px 10px;gap:7px}h2,.guide p{font-size:14px}
+        .guide{min-height:60px;padding:0;gap:0}
+        video{max-height:calc(var(--space) - 202px)}
+        dialog.wide{width:98vw}
+      }
+      @media(max-height:489px){
+        dialog{border-radius:12px}
+        header,footer{padding:0 8px}header img{height:26px;width:26px}
+        .guide{min-height:44px}.guide p,.wide .guide p,h2{font-size:13px}
+        video{max-height:calc(var(--space) - 178px)}
+        dialog.wide{width:min(96vw,calc((var(--space) - 178px) * var(--ratio) + 2px));min-width:min(96vw,360px)}
+      }
+    </style>
+    <dialog id="hunt-player" aria-labelledby="film-title" aria-describedby="film-note">
+      <header><img alt=""><h2 id="film-title"></h2>
+        <button autofocus aria-label="Close video"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+      </header>
+      <div class="guide">
+        <button aria-label="Previous scene"><svg viewBox="0 0 20 20"><path d="M13 4l-6 6 6 6"/></svg></button>
+        <p aria-live="polite" aria-atomic="true"></p>
+        <button aria-label="Next scene"><svg viewBox="0 0 20 20"><path d="M7 4l6 6-6 6"/></svg></button>
+      </div>
+      <div class="media"><video playsinline muted controls preload="none"></video></div>
+      <nav aria-label="Jump to a scene"></nav>
+      <div class="transport" role="group" aria-label="Video controls">
+        <button aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="play" fill="currentColor" d="M5 3l11 7-11 7z"/><path class="pause" stroke-width="4" d="M6 4v12m8-12v12"/></svg></button>
+        <input type="range" min="0" max="1" step="0.1" value="0" aria-label="Playback position">
+        <span></span>
+        <button aria-label="Unmute"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h3l5-4v14l-5-4H2z"/><path class="off" d="M14 8l4 4m0-4l-4 4"/><path class="on" d="M13 7q3 3 0 6m3-9q5 6 0 12"/></svg></button>
+        <button aria-label="Full screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M7 17H3v-4m10 0v4h-4"/></svg></button>
+      </div>
+      <footer><span id="film-note" role="status"></span><a target="_blank" rel="noopener">Open MP4 ↗</a></footer>
+    </dialog>`;
+  document.body.append(host);
+  const get = selector => root.querySelector(selector);
+  const dialog = get('dialog'), video = get('video'), nav = get('nav');
+  const [prev, next] = root.querySelectorAll('.guide button');
+  let opener, scroll, cues, current;
+  // Keep the bottom of the app (especially the keyboard) readable even on pause.
+  // Let the platform handle its own controls when taking the video full screen.
+  const [play, sound, expand] = root.querySelectorAll('.transport button');
+  const progress = get('.transport input'), clock = get('.transport span');
+  const stamp = t => '0:' + String(Math.floor(t)).padStart(2, '0');
+  function transport() {
+    play.setAttribute('aria-label', video.paused || video.ended ? 'Play' : 'Pause');
+    sound.setAttribute('aria-label', video.muted ? 'Unmute' : 'Mute');
+    const duration = Number.isFinite(video.duration) ? video.duration : 0;
+    progress.disabled = !duration;
+    progress.max = duration || 1;
+    progress.value = video.currentTime;
+    progress.setAttribute('aria-valuetext', Math.floor(video.currentTime) + ' of ' + Math.round(duration) + ' seconds');
+    clock.textContent = stamp(video.ended ? Math.round(duration) : video.currentTime) + ' / ' + stamp(Math.round(duration));
+  }
+  video.controls = false;
+  play.onclick = video.onclick = () => {
+    if (video.controls || !dialog.open) return;
+    if (video.paused || video.ended) video.play().catch(() => {});
+    else video.pause();
+  };
+  sound.onclick = () => { video.muted = !video.muted; };
+  progress.oninput = () => { video.currentTime = Number(progress.value); sync(); };
+  for (const name of ['play','pause','ended','timeupdate','volumechange','loadedmetadata','emptied']) video.addEventListener(name, transport);
+  expand.hidden = !(document.fullscreenEnabled && video.requestFullscreen || video.webkitEnterFullscreen);
+  expand.onclick = async () => {
+    video.controls = true;
+    try {
+      if (document.fullscreenEnabled && video.requestFullscreen) await video.requestFullscreen();
+      else video.webkitEnterFullscreen();
+    } catch { video.controls = false; }
+  };
+  video.addEventListener('fullscreenchange', () => { video.controls = root.fullscreenElement === video; });
+  video.addEventListener('webkitendfullscreen', () => { video.controls = false; });
+  function sync() {
+    if (!dialog.open || !cues.length) return;
+    let index = 0;
+    while (index + 1 < cues.length && video.currentTime + 0.01 >= cues[index + 1][0]) index++;
+    if (index === current) return;
+    current = index;
+    get('.guide p').textContent = cues[index][2];
+    prev.disabled = index === 0;
+    next.disabled = index === cues.length - 1;
+    for (const button of nav.children) button.removeAttribute('aria-current');
+    const active = nav.children[index];
+    active.setAttribute('aria-current', 'step');
+    if (nav.clientHeight && nav.scrollHeight > nav.clientHeight) active.scrollIntoView({block:'nearest'});
+  }
+  function seek(index) {
+    if (!cues[index]) return;
+    const resume = video.ended;
+    video.currentTime = cues[index][0];
+    transport();
+    sync();
+    if (resume) video.play().catch(() => {});
+  }
+  prev.onclick = () => seek(current - 1);
+  next.onclick = () => seek(current + 1);
+  for (const name of ['timeupdate', 'seeked', 'loadedmetadata', 'play']) video.addEventListener(name, sync);
 
-  const get = name => root.querySelector(name);
-  const dialog = get('dialog');
-  const video = get('video');
-  const note = get('[role=status]');
-  let opener, scroll;
+  function open(link) {
+    // The rotating spotlight points to the same movie as its product card.
+    const card = link.classList.contains('spotlight-film')
+      ? Array.from(document.querySelectorAll('.hunt-preview a')).find(a => a.href === link.href) : link;
+    const meta = (card || link).dataset;
+    const [id, color, steps] = guides[link.pathname.split('/').pop()] || [null, '#ffcf87', []];
+    opener = link;
+    document.dispatchEvent(new Event('studio-film-open'));
+    document.querySelectorAll('audio').forEach(media => media.pause());
+    get('h2').textContent = meta.title || 'Product tour';
+    const icon = get('header img');
+    icon.hidden = !id;
+    if (id) icon.src = new URL(id + '.webp', icons).href;
+    get('#film-note').textContent = meta.note || '';
+    get('a').href = link.href;
+    video.setAttribute('aria-label', meta.description || get('h2').textContent);
+    video.controls = false;
+    video.muted = true;
+    sound.hidden = id !== 'gemburrow' && id !== 'hexhunter';
+    video.poster = meta.poster || new URL('poster.webp',link.href).href;
+    const ratio = Number(meta.ratio) || 0.46;
+    dialog.style.setProperty('--ratio', ratio);
+    dialog.style.setProperty('--accent', color);
+    dialog.className = ratio > 1 ? 'wide' : 'portrait';
+    cues = steps;
+    current = -1;
+    nav.replaceChildren();
+    get('.guide').hidden = !steps.length;
+    steps.forEach(([time, label, text], index) => {
+      const button = document.createElement('button');
+      const position = document.createElement('time');
+      position.textContent = stamp(time);
+      position.dateTime = 'PT' + time + 'S';
+      const copy = document.createElement('span'), name = document.createElement('small');
+      name.textContent = label;
+      copy.append(name, text);
+      button.append(position, copy);
+      button.onclick = () => seek(index);
+      nav.append(button);
+    });
+    scroll = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    dialog.showModal();
+    video.src = link.href;
+    sync();
+    transport();
+    video.play().catch(transport);
+  }
   for (const link of links) {
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', event => {
-      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || dialog.open) return;
+      if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || dialog.open) return;
       event.preventDefault();
-      if (!host.isConnected) document.body.append(host);
-      opener = link;
-      const info = link.dataset;
-      get('h2').textContent = info.title;
-      note.textContent = info.note;
-      video.setAttribute('aria-label', info.description || info.title);
-      get('a').href = link.href;
-      video.muted = true;
-      const ratio = Number(info.ratio) || .46;
-      dialog.style.setProperty('--limit', ratio > 1 ? '1200px' : ratio > .65 ? '720px' : '450px');
-      video.style.aspectRatio = String(ratio);
-      if (info.poster) video.poster = info.poster;
-      scroll = document.documentElement.style.overflow;
-      document.documentElement.style.overflow = 'hidden';
-      dialog.showModal();
-      video.src = link.href;
-      video.play().catch(() => {}); // Native controls are available on autoplay refusal.
+      open(link);
     });
   }
   video.addEventListener('loadedmetadata', () => {
-    if (video.videoHeight) video.style.aspectRatio = video.videoWidth + '/' + video.videoHeight;
+    if (video.videoHeight) dialog.style.setProperty('--ratio', video.videoWidth / video.videoHeight);
   });
   video.addEventListener('error', () => {
-    if (dialog.open) note.textContent = 'Playback unavailable. Try the MP4 link.';
+    if (dialog.open) get('#film-note').textContent = 'Playback unavailable. Try the MP4 link.';
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); });
-  get('button').addEventListener('click', () => dialog.close());
+  window.addEventListener('pagehide', () => { if (dialog.open) dialog.close(); });
+  get('header button').onclick = () => dialog.close();
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
   });
   dialog.addEventListener('close', () => {
     video.pause();
@@ -73,5 +350,6 @@
     video.load();
     document.documentElement.style.overflow = scroll;
     opener?.focus({preventScroll:true});
+    document.dispatchEvent(new Event('studio-film-close'));
   });
 })();

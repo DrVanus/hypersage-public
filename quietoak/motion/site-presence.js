@@ -265,6 +265,7 @@ if(guided&&gb&&grow){
  // or missing markup, the original native audio controls remain available.
  grow.hidden=false;guided.controls=false;guided.hidden=true;
 }
+document.addEventListener('studio-film-open',()=>{stopSample();pauseGuided();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopSample();pauseGuided();}sync();});
 window.addEventListener('pagehide',()=>{stopSample();pauseGuided();if(raf!==null)cancelAnimationFrame(raf);raf=null;for(const s of surfaces){try{s.clock.pause();}catch(_){}}});
 window.addEventListener('pageshow',sync);

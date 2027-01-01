@@ -55,7 +55,7 @@
     });
     const error = player.querySelector('[role=status]');
     const nowPlaying = document.getElementById('now-playing');
-    for (const link of document.querySelectorAll('.film, [data-first], [data-recording]')) {
+    for (const link of document.querySelectorAll('.film, [data-recording]')) {
       link.setAttribute('aria-haspopup', 'dialog');
       link.addEventListener('click', e => {
         if (!standardClick(e)) return;
@@ -93,6 +93,7 @@
   }
   // A single player keeps the four bundled coach introductions mutually exclusive.
   const audio = new Audio();
+  document.addEventListener('studio-film-open', () => { audio.pause(); reset(); });
   const status = document.getElementById('audio-status');
   let active;
   function reset() {

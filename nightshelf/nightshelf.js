@@ -214,6 +214,9 @@ update();
  const limited = () => connection?.saveData || ['slow-2g','2g','3g'].includes(connection?.effectiveType);
  let motion = !reduce.matches && !limited();
  let visible = !('IntersectionObserver' in window);
+ let studioOpen = false;
+ document.addEventListener('studio-film-open', () => { studioOpen = true; sync(); });
+ document.addEventListener('studio-film-close', () => { studioOpen = false; sync(); });
  let selected = 0;
  let seekTo = null;
  film.muted = true;
@@ -240,7 +243,7 @@ update();
  }
  function sync() {
   render();
-  if (!motion || !visible || document.hidden || dialog.open) { film.pause(); return; }
+  if (!motion || !visible || document.hidden || dialog.open || studioOpen) { film.pause(); return; }
   if (!film.getAttribute('src')) film.src = film.dataset.src;
   else if (film.error) film.load();
   seek();
@@ -293,15 +296,12 @@ update();
    opener = link;
    const covers = link.classList.contains('living-frame');
    const start = covers ? (seekTo ?? film.currentTime) : 0;
-   const bedtime = link.classList.contains('hero-film');
-   dialog.toggleAttribute('data-phone', !covers && !bedtime);
-   dialog.toggleAttribute('data-bedtime', bedtime);
-   if (bedtime) document.querySelectorAll('audio').forEach(audio => audio.pause());
+   dialog.toggleAttribute('data-phone', !covers);
    dialog.querySelector('h3').textContent = link.dataset.motionView;
    dialog.querySelector('a').href = link.href;
    const video = document.createElement('video');
    video.setAttribute('aria-label', link.getAttribute('aria-label'));
-   video.muted = !bedtime;
+   video.muted = true;
    if (link.dataset.poster) video.poster = link.dataset.poster;
    video.playsInline = true;
    video.controls = true;
