@@ -7,10 +7,10 @@
   const icons = new URL('../icons/', document.currentScript.src);
   const guides = {
     'river-bank.mp4': ['nightshelf', '#ffcf87', [
-      [0, 'Home', 'Watch the covers move on the shelf.'],
-      [3.92, 'Continue', 'Pick up The Wind in the Willows.'],
-      [7.06, 'The cover', 'Look for the lantern reflected in the river.'],
-      [10.45, 'The reader', 'Read along with Clara and a 15-minute timer.']
+      [0, 'Home', 'See your place beneath the moving covers.'],
+      [3.33, 'Continue', 'Find The Wind in the Willows in your list.'],
+      [6, 'The cover', 'Look for the lantern reflected in the river.'],
+      [10.3, 'The reader', 'Read along with Clara and a 15-minute timer.']
     ]],
     'tones.mp4': ['wingmate', '#e1b8ff', [
       [0, 'The question', '“So… was that a date?”'],
